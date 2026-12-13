@@ -49,6 +49,21 @@ flowchart LR
 | Animazioni a "molla" con curve Bézier con overshoot, non `SpringAnimation` | Durate fisse e prevedibili, sono i token ufficiali M3 Expressive, ed è facile ridurle ("Riduci animazioni") |
 | Transizione dei colori con un `Behavior` per ogni ruolo in `Theme` | Ogni componente che usa `Theme.x` si anima gratis, senza codice dedicato |
 
+## Tutto a eventi: chi avvisa chi
+
+Nessun servizio interroga il sistema a intervalli (polling); ognuno si iscrive a una fonte che avvisa quando qualcosa cambia:
+
+| Servizio | Fonte di eventi |
+|---|---|
+| `Workspaces` | socket eventi di Hyprland (modulo nativo) |
+| `Audio` | Pipewire (modulo nativo) |
+| `Battery`, `PowerProfile` | D-Bus di UPower / power-profiles-daemon (modulo nativo) |
+| `Brightness` | `udevadm monitor` (processo sempre attivo, una riga per ogni cambio) |
+| tray | D-Bus StatusNotifierItem (modulo nativo) |
+| `Settings`, `Characters`, palette | inotify sui file (`FileView.watchChanges`) |
+
+Conseguenza pratica: l'OSD compare per *qualunque* modifica, non solo per quelle fatte dalla shell.
+
 ## Il tema: dal colore seme allo schermo
 
 ```mermaid

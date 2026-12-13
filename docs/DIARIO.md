@@ -68,3 +68,31 @@ moduli `qs.*`, singleton, `FileView` + `JsonAdapter`, `Process`, `PanelWindow`, 
 - Scroll veloce sui workspace che "perdeva" passi: un evento poteva valere più tacche ma ne veniva usata una sola, e la
   posizione di partenza era il workspace attivo non ancora aggiornato da Hyprland. Ora si consumano tutte le tacche e si
   parte dall'ultima destinazione richiesta; si va direttamente al numero (`focus(n)`), fermandosi agli estremi.
+
+## Fase 2 — Indicatori di sistema e OSD (2026-12-13)
+
+**Fatto**
+- Servizi `Audio` (Pipewire nativo), `Brightness` (brightnessctl + eventi udev), `Battery` (UPower nativo),
+  `PowerProfile` (power-profiles-daemon nativo), con comandi IPC per provarli da terminale.
+- Barra: pill degli indicatori (volume, luminosità, batteria con percentuale) e system tray con menu M3 e sottomenu.
+- OSD verticale "alla Android" per volume e luminosità, sul monitor col focus, senza intercettare il mouse.
+- Tasti multimediali spostati in `shell.lua` (`hl.unbind` + `hl.bind`).
+- Nuovi componenti: `StatusIcon`; `MaterialIcon` ora fa un "pop" quando cambia icona.
+
+**Problemi e soluzioni**
+- *Luminosità senza polling:* il file sysfs della retroilluminazione non notifica i cambiamenti (inotify non funziona
+  su sysfs). Ma il kernel emette un evento udev `change` a ogni modifica, anche da firmware: verificato con
+  `udevadm monitor` + `brightnessctl`. Il servizio tiene aperto `udevadm monitor` e rilegge il valore a ogni riga.
+- *Tasti doppi:* definire gli stessi `XF86…` in `shell.lua` li avrebbe fatti scattare due volte (+10% invece di +5%).
+  Il wiki di Hyprland documenta `hl.unbind(tasto)`, che rimuove i binding registrati prima: `shell.lua` è caricato per
+  ultimo, quindi li toglie e li ridefinisce. Verificato con `hyprctl binds` (un solo binding per tasto).
+- *Comandi multipli molto rapidi* (`audio up` ×3 in fila): verificato che si sommano correttamente (+15%).
+- *Icone mancanti nei menu della tray* (quadrato magenta e warning "Could not load icon"): senza tema di icone Qt usa
+  solo `hicolor`. Risolto con `//@ pragma IconTheme breeze` in `shell.qml`.
+- *Collaudo della tray senza poter cliccare:* avviato `rog-control-center --background` (ha un'icona in tray) e aggiunto
+  temporaneamente un comando IPC di debug per aprire il menu; rimossi entrambi dopo la verifica.
+- *Finestrella "Config reloaded" in alto a sinistra:* è l'avviso di Quickshell a ogni ricaricamento, non un bug.
+
+**Concetti nuovi:** `Scope`, Pipewire e `PwObjectTracker`, `Process` di lunga durata con `SplitParser`, layer Wayland
+(`WlrLayershell.layer`), maschera di input (`mask: Region {}`), `PopupWindow` e ancoraggio, `HyprlandFocusGrab`,
+`QsMenuOpener`, `IconImage`, `SequentialAnimation` infinita, pragma `IconTheme`.

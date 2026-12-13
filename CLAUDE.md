@@ -29,11 +29,16 @@ Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "
 - Figli di `FileView` finiscono in `adapter`: altri oggetti vanno dichiarati come proprietà.
 - Un binding che legge una proprietà con `Behavior` ottiene il valore intermedio: calcolare dalle destinazioni.
 - `FolderListModel` non vede cartelle create dopo l'avvio.
+- Tasti già definiti in `hyprland.lua`: in `shell.lua` fare `hl.unbind(key)` prima di `hl.bind` (altrimenti scattano due volte).
+- Luminosità: sysfs non notifica; si usano gli eventi `udevadm monitor --subsystem-match=backlight`.
+- Singleton creati al primo accesso: il primo `qs ipc call … get` può restituire valori di default.
 
 ## Componenti di base
 `common/`: `Theme` (colori M3 animati + token shape/spacing/font/weight/icon/bar), `Motion` + `SpatialAnim`/`EffectAnim`/`ColorAnim`,
 `Settings` (config/settings.json), `Characters`, `GlobalStates` (`openPanel`). `components/`: `Pill`, `StateLayer`, `StyledText`,
 `MaterialIcon`, `MaterialShape`, `CharacterAvatar`. IPC tutto in `modules/ShellIpc.qml`.
+`services/`: `Workspaces`, `PaletteGenerator`, `Audio`, `Brightness`, `Battery`, `PowerProfile`. `modules/osd/`: OSD (layer Overlay, mask vuota).
+Schermo col focus: `GlobalStates.focusedScreen`.
 
 ## Verifica prima di chiudere una fase
 Avvio in background, log senza errori/warning, `qs ipc call …` + screenshot `grim` in `docs/screenshot/`, `hyprctl binds`.

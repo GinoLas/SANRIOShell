@@ -6,3 +6,5 @@ Un documento per ogni modulo della shell.
 |---|---|
 | [tema.md](tema.md) — tema, personaggi, animazioni (`common/`) | 1 |
 | [barra.md](barra.md) — la barra in alto (`modules/bar/`) | 1 |
+| [indicatori.md](indicatori.md) — volume, luminosità, batteria, system tray | 2 |
+| [osd.md](osd.md) — OSD di volume e luminosità | 2 |

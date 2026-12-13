@@ -8,6 +8,7 @@ Una barra in alto **su ogni monitor**, fatta di pill separate che "galleggiano" 
 | sinistra | **Personaggio** (`CharacterButton`) | clic = personaggio successivo, con transizione dei colori |
 | sinistra | **Workspace** (`WorkspacesPill` + `WorkspaceSlot`) | clic = vai al workspace; rotellina su = successivo, giù = precedente (si ferma al primo e all'ultimo slot mostrato, senza ricominciare dal fondo) |
 | centro | (vuoto: musica in Fase 4) | — |
+| destra | **Tray** e **indicatori** (volume, luminosità, batteria): vedi [indicatori.md](indicatori.md) | rotellina, clic |
 | destra | **Ora e data** (`ClockPill`) | — (calendario in Fase 3) |
 
 ## File

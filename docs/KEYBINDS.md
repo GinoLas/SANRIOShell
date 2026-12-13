@@ -33,6 +33,19 @@ Nota: i tasti multimediali `XF86Audio*` / `XF86MonBrightness*` sono già definit
 | Cronologia appunti | `SUPER + SHIFT + V` | 7 | — |
 | Chiudi pannello | `Esc` | 3 | — |
 
+## Tasti multimediali (Fase 2)
+
+Erano già in `hyprland.lua`; `shell.lua` li rimuove con `hl.unbind` e li ridefinisce (stessi comandi), così sono in un posto solo.
+Funzionano anche a schermo bloccato e si ripetono tenendo premuto.
+
+| Tasto | Comando | Effetto visibile |
+|---|---|---|
+| `XF86AudioRaiseVolume` / `LowerVolume` | `wpctl set-volume … 5%+/-` (max 100%) | OSD volume |
+| `XF86AudioMute` | `wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle` | OSD volume (grigio) |
+| `XF86AudioMicMute` | `wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle` | — |
+| `XF86MonBrightnessUp` / `Down` | `brightnessctl -e4 -n2 set 5%+/-` | OSD luminosità |
+| `XF86AudioPlay/Pause/Next/Prev` | `playerctl …` (ancora in `hyprland.lua`, Fase 4) | — |
+
 ## Mouse (Fase 1)
 
 | Dove | Azione | Effetto |
@@ -40,3 +53,6 @@ Nota: i tasti multimediali `XF86Audio*` / `XF86MonBrightness*` sono già definit
 | Icona del personaggio | clic | personaggio successivo |
 | Pill dei workspace | clic su un pallino | vai a quel workspace |
 | Pill dei workspace | rotellina su / giù | workspace successivo / precedente |
+| Icona volume | rotellina / clic | volume ±5% / muto |
+| Icona luminosità | rotellina | luminosità ±5% |
+| Icona nella tray | sinistro / destro / centrale / rotellina | azione dell'app / menu / azione secondaria / inoltrata all'app |

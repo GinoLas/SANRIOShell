@@ -293,3 +293,100 @@ Se A dipende da B e B (anche indirettamente) da A, QML non sa quale calcolare pr
 "Binding loop detected". Esempio vero del progetto: la misura dell'avatar dipendeva da "l'immagine è caricata", ma
 cambiare misura ricaricava l'immagine. Rimedio: spezzare la catena, cioè far dipendere le misure solo da dati
 stabili (il file esiste) e lo stato di caricamento solo da ciò che si vede.
+
+---
+
+# Concetti introdotti in Fase 2
+
+## `Scope`
+
+Un contenitore "invisibile" di Quickshell: raggruppa oggetti (timer, finestre, connessioni) senza disegnare nulla.
+`Osd.qml` è uno `Scope` che contiene la logica e la sua finestra. Paragone C: un modulo `.c` con le sue variabili statiche.
+
+https://quickshell.org/docs/types/Quickshell/Scope
+
+## Pipewire e `PwObjectTracker`
+
+`Pipewire.defaultAudioSink` è il dispositivo di uscita predefinito (`PwNode`); `node.audio.volume` e `node.audio.muted`
+si leggono **e si scrivono** direttamente: assegnare `sink.audio.volume = 0.5` cambia davvero il volume di sistema.
+Per risparmiare risorse Pipewire non invia questi dati finché qualcuno non "tiene d'occhio" il nodo:
+```qml
+PwObjectTracker { objects: [root.sink, root.source] }
+```
+https://quickshell.org/docs/types/Quickshell.Services.Pipewire/Pipewire
+
+## `Process` sempre attivo + `SplitParser`
+
+Un `Process` può restare in esecuzione e consegnare l'output **riga per riga** mentre arriva:
+```qml
+Process {
+    running: true
+    command: ["udevadm", "monitor", "--kernel", "--subsystem-match=backlight"]
+    stdout: SplitParser { onRead: line => { if (line.includes(" change ")) root.refresh() } }
+}
+```
+Paragone C: un `popen()` letto con `fgets()` in un ciclo, ma senza bloccare: ogni riga arriva come evento.
+Per output brevi da leggere tutti insieme si usa invece `StdioCollector` (`onStreamFinished: … text …`).
+
+https://quickshell.org/docs/types/Quickshell.Io/SplitParser
+
+## Layer Wayland (`WlrLayershell.layer`)
+
+Le finestre della shell stanno su "strati" sopra o sotto le app: `Background`, `Bottom`, `Top` (default, la barra),
+`Overlay` (sopra tutto, anche le app a schermo intero: l'OSD). `WlrLayershell.namespace` dà un nome alla finestra,
+visibile in `hyprctl layers` e utile per le regole di Hyprland.
+
+https://quickshell.org/docs/types/Quickshell.Wayland/WlrLayershell
+
+## Maschera di input (`mask` + `Region`)
+
+Una finestra riceve i clic su tutta la sua area, anche dove è trasparente. `mask` dice quale parte deve davvero
+riceverli; `Region {}` vuota = nessuna: i clic "attraversano" la finestra. In Fase 3 la maschera coprirà solo le
+pill e i pannelli aperti di una finestra grande e quasi tutta trasparente.
+
+https://quickshell.org/docs/types/Quickshell/Region
+
+## `PopupWindow` e ancoraggio
+
+Una finestra figlia di un'altra (come un menu a tendina), posizionata rispetto a un elemento:
+```qml
+PopupWindow {
+    anchor.item: iconaCliccata          // rispetto a cosa
+    anchor.edges: Edges.Bottom          // da quale bordo dell'elemento
+    anchor.gravity: Edges.Bottom        // in che direzione si apre
+    anchor.adjustment: PopupAdjustment.Slide | PopupAdjustment.FlipY   // se non c'è spazio: scorri o capovolgi
+}
+```
+https://quickshell.org/docs/types/Quickshell/PopupWindow
+
+## `HyprlandFocusGrab` (chiudere cliccando fuori)
+
+Chiede a Hyprland di dare il focus solo alle finestre indicate; appena clicchi altrove emette `cleared`.
+È il modo standard per i menu: `onCleared: root.close()`.
+
+https://quickshell.org/docs/types/Quickshell.Hyprland/HyprlandFocusGrab
+
+## `QsMenuOpener` (leggere un menu D-Bus)
+
+Le app della tray descrivono il loro menu via D-Bus. `QsMenuOpener { menu: item.menu }` lo apre e ne espone le voci in
+`children`, che diventano il modello di un `Repeater`. Ogni voce (`QsMenuEntry`) ha `text`, `icon`, `enabled`,
+`isSeparator`, `buttonType`, `checkState`, `hasChildren` e la funzione `triggered()`.
+
+https://quickshell.org/docs/types/Quickshell/QsMenuOpener
+
+## `IconImage` e temi di icone
+
+`IconImage` (da `Quickshell.Widgets`) mostra un'icona per nome o URL alla dimensione giusta. I nomi ("application-exit")
+vengono cercati nel tema di icone scelto con `//@ pragma IconTheme <nome>`.
+
+## Animazioni in sequenza e infinite
+
+```qml
+SequentialAnimation on opacity {        // "on opacity" = anima questa proprietà dell'oggetto che la contiene
+    running: Battery.charging           // parte e si ferma da sola seguendo il binding
+    loops: Animation.Infinite
+    NumberAnimation { to: 0.55; duration: Motion.breathDuration }
+    NumberAnimation { to: 1;    duration: Motion.breathDuration }
+}
+```
+`SequentialAnimation` esegue le animazioni una dopo l'altra, `ParallelAnimation` tutte insieme.

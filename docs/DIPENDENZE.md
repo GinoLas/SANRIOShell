@@ -51,6 +51,13 @@ yay -S --needed ttf-roboto-flex ttf-material-symbols-variable-git
 | `grim`, `slurp` | extra | ✅ | Screenshot (usati per la verifica delle fasi) | tutte |
 | `git` | extra | ✅ | Versionamento del progetto | 0 |
 
+## Note emerse in Fase 2
+
+- **`udevadm`** (parte di `systemd`, già presente) serve al servizio luminosità per ricevere gli eventi del kernel.
+- **Tema icone Breeze** (`breeze-icons`, già installato) usato per le icone dei menu della tray.
+- `powerprofilesctl` da terminale non funziona (manca il modulo Python `gi`, pacchetto `python-gobject`).
+  **Alla shell non serve** (parla direttamente via D-Bus); se vuoi il comando: `sudo pacman -S python-gobject`.
+
 ## Moduli nativi di Quickshell disponibili (0.3.2)
 
 Presenti in `/usr/lib/qt6/qml/Quickshell/`: `Hyprland`, `Io`, `Wayland` (layer shell, session lock, idle, screencopy…),
