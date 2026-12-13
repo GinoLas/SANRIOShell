@@ -1,0 +1,56 @@
+pragma Singleton
+// Audio tramite il modulo nativo Pipewire di Quickshell: volume e muto dell'uscita
+// predefinita (sink) e muto del microfono predefinito (source). Si aggiorna a eventi:
+// qualunque cosa cambi il volume (tasti, wpctl, pavucontrol…) si riflette qui.
+import QtQuick
+import Quickshell
+import Quickshell.Services.Pipewire
+
+Singleton {
+    id: root
+
+    readonly property PwNode sink: Pipewire.defaultAudioSink
+    readonly property PwNode source: Pipewire.defaultAudioSource
+
+    // I dati audio di un nodo sono disponibili solo quando è "ready" e tracciato.
+    readonly property bool ready: sink?.ready ?? false
+    readonly property real volume: sink?.audio?.volume ?? 0
+    readonly property bool muted: sink?.audio?.muted ?? false
+    readonly property bool micMuted: source?.audio?.muted ?? false
+
+    // Volume massimo raggiungibile dalla shell (1.0 = 100%, come "wpctl -l 1" nei tasti).
+    readonly property real maxVolume: 1.0
+    readonly property real step: 0.05
+
+    readonly property string icon: muted || volume <= 0.001 ? "volume_off" : volume < 0.34 ? "volume_mute" : volume < 0.67 ? "volume_down" : "volume_up"
+    readonly property string micIcon: micMuted ? "mic_off" : "mic"
+
+    function setVolume(value: real): void {
+        if (!sink?.audio)
+            return;
+        // Arrotondiamo a passi del 5%: niente 0.30000000004 e scroll "a scatti" regolari.
+        const v = Math.round(Math.max(0, Math.min(maxVolume, value)) / step) * step;
+        sink.audio.volume = v;
+        if (v > 0 && sink.audio.muted)
+            sink.audio.muted = false;
+    }
+
+    function changeVolume(delta: real): void {
+        setVolume(volume + delta);
+    }
+
+    function toggleMute(): void {
+        if (sink?.audio)
+            sink.audio.muted = !sink.audio.muted;
+    }
+
+    function toggleMicMute(): void {
+        if (source?.audio)
+            source.audio.muted = !source.audio.muted;
+    }
+
+    // Senza tracker Pipewire non invia volume e muto dei nodi (risparmio di risorse).
+    PwObjectTracker {
+        objects: [root.sink, root.source]
+    }
+}

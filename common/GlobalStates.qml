@@ -5,9 +5,13 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
 
 Singleton {
     id: root
+
+    // Lo schermo col focus di Hyprland: lì si aprono OSD, pannelli e popup.
+    readonly property ShellScreen focusedScreen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0] ?? null
 
     // Nome del pannello aperto ("" = nessuno). Es. "calendar", "audio", "quicksettings".
     property string openPanel: ""

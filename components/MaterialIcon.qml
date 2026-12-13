@@ -1,6 +1,7 @@
 // Icona del font Material Symbols Rounded: il nome dell'icona è il testo stesso
 // (es. "wifi", "volume_up"), il font lo trasforma in simbolo tramite le "ligature".
 // `fill` (0→1) usa l'asse variabile FILL del font: pieno per gli stati attivi, animato.
+// Delight: quando l'icona cambia (es. volume → muto) fa un piccolo "pop" elastico.
 import QtQuick
 import qs.common
 
@@ -10,6 +11,7 @@ Text {
     property string icon: ""
     property real fill: 0
     property int size: Theme.icon.medium
+    property bool animateChanges: true
 
     text: icon
     color: Theme.onSurface
@@ -26,5 +28,20 @@ Text {
 
     Behavior on fill {
         EffectAnim {}
+    }
+
+    onIconChanged: if (animateChanges)
+        pop.restart()
+
+    NumberAnimation {
+        id: pop
+
+        target: root
+        property: "scale"
+        from: 0.6
+        to: 1
+        duration: Motion.spatialFastDuration
+        easing.type: Easing.BezierSpline
+        easing.bezierCurve: Motion.spatialFastCurve
     }
 }

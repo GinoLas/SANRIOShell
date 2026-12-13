@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.common
+import qs.services
 
 Scope {
     IpcHandler {
@@ -44,6 +45,62 @@ Scope {
 
         function close(): void {
             GlobalStates.close();
+        }
+    }
+
+    IpcHandler {
+        target: "audio"
+
+        function up(): void {
+            Audio.changeVolume(Audio.step);
+        }
+        function down(): void {
+            Audio.changeVolume(-Audio.step);
+        }
+        function mute(): void {
+            Audio.toggleMute();
+        }
+        function micMute(): void {
+            Audio.toggleMicMute();
+        }
+        function get(): string {
+            return `${Math.round(Audio.volume * 100)}%${Audio.muted ? " (muto)" : ""}`;
+        }
+    }
+
+    IpcHandler {
+        target: "brightness"
+
+        function up(): void {
+            Brightness.changeBrightness(Brightness.step);
+        }
+        function down(): void {
+            Brightness.changeBrightness(-Brightness.step);
+        }
+        function get(): string {
+            return `${Math.round(Brightness.brightness * 100)}% (${Brightness.device})`;
+        }
+    }
+
+    IpcHandler {
+        target: "battery"
+
+        function get(): string {
+            return `${Math.round(Battery.percentage * 100)}% ${Battery.charging ? "in carica" : Battery.pluggedIn ? "collegato" : "a batteria"} icona=${Battery.icon}`;
+        }
+    }
+
+    IpcHandler {
+        target: "power"
+
+        function get(): string {
+            return PowerProfile.profile;
+        }
+        function set(name: string): void {
+            PowerProfile.set(name);
+        }
+        function cycle(): void {
+            PowerProfile.cycle();
         }
     }
 }

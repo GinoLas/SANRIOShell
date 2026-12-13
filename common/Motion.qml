@@ -22,6 +22,10 @@ Singleton {
     readonly property int effectsFastDuration: Math.round(150 * factor)
     readonly property int effectsDefaultDuration: Math.round(200 * factor)
     readonly property int effectsSlowDuration: Math.round(300 * factor)
+    // "Respiro" lento (es. batteria in carica): un ciclo completo dura il doppio.
+    readonly property int breathDuration: 1200
+    // Quanto resta visibile l'OSD dopo l'ultimo cambiamento.
+    readonly property int osdHideDelay: 1500
     // Cambio di personaggio: una dissolvenza di colori lunga e morbida, ben visibile.
     readonly property int themeDuration: Math.round(800 * factor)
 

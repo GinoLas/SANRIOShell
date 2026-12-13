@@ -207,6 +207,22 @@ Singleton {
         readonly property int large: 28
     }
 
+    // ── OSD (volume / luminosità) ───────────────────────────────────────
+    readonly property QtObject osd: QtObject {
+        readonly property int width: 56
+        readonly property int height: 220
+        // Distanza dal bordo destro dello schermo.
+        readonly property int margin: root.spacing.lg
+    }
+
+    // ── Menu (tray) ───────────────────────────────────────────────────────
+    readonly property QtObject menu: QtObject {
+        readonly property int minWidth: 200
+        readonly property int itemHeight: 40
+        readonly property int padding: root.spacing.sm
+        readonly property int radius: root.shape.large
+    }
+
     // ── Barra ────────────────────────────────────────────────────────────
     readonly property QtObject bar: QtObject {
         readonly property int height: Settings.bar.height

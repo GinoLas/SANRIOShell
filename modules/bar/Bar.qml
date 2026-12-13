@@ -36,6 +36,16 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         spacing: Theme.bar.gap
 
-        ClockPill {}
+        TrayPill {
+            anchors.verticalCenter: parent.verticalCenter
+        }
+
+        StatusPill {
+            anchors.verticalCenter: parent.verticalCenter
+        }
+
+        ClockPill {
+            anchors.verticalCenter: parent.verticalCenter
+        }
     }
 }

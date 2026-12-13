@@ -2,11 +2,14 @@
 // Qui si istanziano soltanto i moduli: tutta la logica vive in common/, services/,
 // components/ e modules/.
 //@ pragma UseQApplication
+// Tema di icone per tray e menu: senza, Qt trova solo "hicolor" e molte icone mancano.
+//@ pragma IconTheme breeze
 
 import QtQuick
 import Quickshell
 import qs.modules
 import qs.modules.bar
+import qs.modules.osd
 
 ShellRoot {
     // Una barra per ogni monitor: Variants crea un BarWindow per ogni elemento del
@@ -16,6 +19,9 @@ ShellRoot {
 
         BarWindow {}
     }
+
+    // OSD di volume e luminosità (uno solo, sul monitor col focus).
+    Osd {}
 
     ShellIpc {}
 }
