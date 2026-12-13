@@ -577,3 +577,35 @@ scatta con Invio. `StyledTextField` gli aggiunge sfondo, bordo e segnaposto del 
 
 `Rectangle` accetta `topLeftRadius`, `topRightRadius`, `bottomLeftRadius`, `bottomRightRadius`: così il gruppo di
 pulsanti del profilo energetico ha angoli grandi all'esterno e piccoli tra un pulsante e l'altro (stile Expressive).
+
+---
+
+# Concetti introdotti in Fase 6
+
+## D-Bus e "nomi" dei servizi
+
+D-Bus è il sistema con cui i programmi del desktop si parlano. Un servizio si registra con un nome
+(`org.freedesktop.Notifications`); chi vuole mandare una notifica chiama quel nome. **Un nome ha un solo
+proprietario alla volta**: per questo la shell e mako non possono essere entrambi il server delle notifiche.
+Paragone C: come due programmi che vogliono fare `bind()` sulla stessa porta TCP.
+
+## `ScriptModel`
+
+Un modello (fornito da Quickshell) costruito da un array JavaScript che, quando l'array cambia, calcola le differenze:
+gli elementi rimasti tengono il loro delegato (con timer e animazioni in corso), solo i nuovi vengono creati e solo
+quelli tolti distrutti. Con `objectProp: "appName"` riconosce come "lo stesso" due oggetti diversi con lo stesso nome.
+
+## `DragHandler`
+
+Rende trascinabile l'elemento che lo contiene (qui solo in orizzontale: `yAxis.enabled: false`). Al rilascio
+(`active` torna falso) si decide: oltre la soglia il toast esce, altrimenti torna al suo posto con la molla.
+
+## Transizioni di `Column` (`move`)
+
+`Column { move: Transition { … } }` anima gli elementi che si **spostano** perché un altro è entrato o uscito:
+i toast sotto risalgono con la molla invece di saltare.
+
+## `Text.StyledText`
+
+Formato di testo con un sottoinsieme di HTML (`<b>`, `<i>`, `<a href>`…): le notifiche possono contenere testo
+formattato e link (`onLinkActivated`).

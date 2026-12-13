@@ -9,7 +9,8 @@ Una barra in alto **su ogni monitor**, fatta di pill separate che "galleggiano" 
 | sinistra | **Workspace** (`WorkspacesPill` + `WorkspaceSlot`) | clic = vai al workspace; rotellina su = successivo, giù = precedente (non ricomincia dal fondo; in su, dopo l'ultimo workspace con finestre, ne crea **uno** nuovo) |
 | centro | **Musica** (`MediaPill`): vedi [musica.md](musica.md) | clic, rotellina, clic centrale |
 | destra | **Tray** e **indicatori** (rete, Bluetooth, volume, luminosità, batteria): vedi [indicatori.md](indicatori.md); si espandono nei [quick settings](quicksettings.md) | rotellina, clic |
-| destra | **Ora e data** (`ClockPill`) | — (calendario in Fase 3) |
+| destra | **Ora e data** (`ClockPill`) | clic = calendario |
+| destra (in fondo) | **Campanella** (`NotificationPill`): vedi [notifiche.md](notifiche.md) | clic = centro notifiche, clic destro = Non disturbare |
 
 ## File
 | File | Ruolo |

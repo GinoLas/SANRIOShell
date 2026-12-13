@@ -128,3 +128,14 @@ Lo sfondo resta disegnato da **hyprpaper** (già in uso): la shell gli dice solo
 (`services/Wallpaper.qml`, via `hyprctl hyprpaper`). Alternativa scartata: disegnare lo sfondo in una finestra
 Quickshell sul layer Background, che permetterebbe transizioni animate ma duplicherebbe hyprpaper (che l'utente avvia
 da `hyprland.lua`, file che non tocchiamo). Si può riconsiderare nella Fase 10 (rifinitura).
+
+## Notifiche (Fase 6)
+
+`NotificationService` contiene il `NotificationServer` nativo e tutto lo stato (cronologia = notifiche "tracked",
+toast = sottoinsieme in `popups`). Due viste lo leggono:
+- **Toast**: una `PanelWindow` separata (layer Overlay, `exclusionMode: Normal` per stare sotto la barra, maschera
+  di input sui soli toast) perché devono apparire anche quando nessun pannello della barra è aperto e sopra le finestre.
+- **Centro notifiche**: un normale pannello che si espande dalla campanella (`ExpandingPill`).
+
+Le liste usano `ScriptModel` (Quickshell): quando l'array cambia aggiorna solo gli elementi aggiunti/tolti, invece di
+ricreare tutto (un `Repeater` su un array semplice ricreerebbe i toast, facendo ripartire timer e animazioni).

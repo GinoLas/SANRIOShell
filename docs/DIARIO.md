@@ -222,3 +222,18 @@ focus da tastiera e `Keys`, `Region` legata a un item, `WlrLayershell.keyboardFo
   dal pannello e `listactive` mostrava ancora quello vecchio.
 - Notifica verificata con `makoctl list`.
 - `hyprpaper.conf` non è stato toccato (regola: in `~/.config/hypr/` solo `shell.lua`).
+
+## Fase 6 — Notifiche (2026-12-13)
+
+**Fatto**
+- La shell è il server delle notifiche (`NotificationService`): cronologia, toast, gruppi per app, non lette.
+- Toast in alto a destra: azioni, risposta in linea, chiusura con ✕ o swipe, durata per urgenza (critiche fisse),
+  pausa al passaggio del mouse, entrata/uscita animate e "risalita" degli altri.
+- Centro notifiche dalla nuova campanella (`SUPER+N`): Non disturbare, cancella tutto/per gruppo, "Mostra altre".
+- Non disturbare ora ha effetto (anche dal riquadro dei quick settings).
+
+**Problemi e soluzioni**
+- *mako occupava il nome D-Bus:* è attivato da D-Bus (non dal login) ed era già partito. Il server di Quickshell
+  avvisa nel log e ritenta da solo quando il nome si libera.
+- *Repeater su array:* ricreerebbe tutti i toast a ogni arrivo (timer e animazioni da capo) → `ScriptModel`.
+- *Testo doppio* "Nessuna notifica" (sottotitolo + stato vuoto): tolto il sottotitolo quando la cronologia è vuota.

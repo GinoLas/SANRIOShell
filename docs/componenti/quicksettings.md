@@ -23,7 +23,7 @@ Spento: superficie tonale a pillola. Acceso: `primaryContainer` con angoli più 
 |---|---|
 | Wi-Fi | accende/spegne la scheda (NetworkManager) |
 | Bluetooth | accende/spegne l'adattatore; se il servizio di sistema è spento apre la pagina, che lo spiega |
-| Non disturbare | salvato in `settings.json` (`notifications.doNotDisturb`); **lo userà il centro notifiche della Fase 6** |
+| Non disturbare | nasconde i toast (tranne i critici); stesso interruttore del centro notifiche |
 | Luce notturna | avvia/termina `hyprsunset -t 4000` (temperatura in `settings.json`, `nightLight.temperature`) |
 
 **Profilo energetico**: gruppo di tre pulsanti connessi (Silenzioso · Bilanciato · Prestazioni).

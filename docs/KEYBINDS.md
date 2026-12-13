@@ -22,7 +22,7 @@ Nota: i tasti multimediali `XF86Audio*` / `XF86MonBrightness*` sono già definit
 |---|---|---|---|
 | Launcher | `SUPER + Spazio` | 7 | — |
 | Quick settings | `SUPER + A` | 5 | ✅ |
-| Centro notifiche | `SUPER + N` | 6 | — |
+| Centro notifiche | `SUPER + N` | 6 | ✅ |
 | Pill musica | `SUPER + SHIFT + M` | 4 | ✅ |
 | Pannello Wi-Fi | `SUPER + W` | 5 | ✅ |
 | Pannello Bluetooth | `SUPER + B` | 5 | ✅ |
@@ -61,6 +61,8 @@ Funzionano anche a schermo bloccato e si ripetono tenendo premuto.
 | Pannello musica | Spazio / ← → | play-pausa / brano precedente-successivo |
 | Pill di stato | clic / clic su un'icona | quick settings / pagina di quell'icona (Wi-Fi, Bluetooth, Suono) |
 | Campo password Wi-Fi | Invio | connetti |
+| Campanella | clic / clic destro | centro notifiche / Non disturbare |
+| Toast | clic / trascina di lato / ✕ | azione predefinita / chiudi / chiudi |
 | Fuori da un pannello aperto, o sulla sua intestazione | clic | chiude il pannello |
 | Icona luminosità | rotellina | luminosità ±5% |
 | Icona nella tray | sinistro / destro / centrale / rotellina | azione dell'app / menu / azione secondaria / inoltrata all'app |
