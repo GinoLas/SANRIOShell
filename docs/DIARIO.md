@@ -355,3 +355,6 @@ navigazione con Tab dentro i quick settings.
   (`hl.layer_rule`, `no_anim` per `quickshell:bar`), senza toccare `hyprland.lua`.
 - Nota sulle misure: la CPU della shell sale mentre si usa il PC (workspace, mouse sulle pill). Le misure "a riposo"
   vanno fatte controllando che il cursore sia fermo (`hyprctl cursorpos`).
+- **Musica e pannelli laterali:** l'angolo dei temi (~780 punti) e i quick settings arrivano al centro e coprivano la
+  pill della musica. Scelta dell'utente fra 5 opzioni: la pill svanisce finché un pannello laterale è aperto.
+- **OSD** ridisegnato come lo slider dei quick settings, in verticale.

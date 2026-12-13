@@ -74,3 +74,7 @@ qs ipc call media toggle | playPause | next | previous | get
 ## Personalizzare
 `Theme.media` (larghezza del pannello, misure dei pulsanti, onda), `Motion` (`marqueeSpeed`, `waveDuration`,
 `equalizerInterval`).
+
+## Con un pannello laterale aperto
+Angolo dei temi, quick settings, calendario e notifiche sono larghi e possono arrivare al centro: mentre uno di loro è
+aperto sullo stesso schermo la pill svanisce (`MediaPill.yielding`) e non riceve clic; torna alla chiusura.

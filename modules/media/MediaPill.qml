@@ -1,7 +1,8 @@
 // Pill della musica al centro della barra: copertina piccola, titolo · artista che scorre
 // se troppo lungo, barrette animate mentre suona. Nascosta se non c'è nessun lettore.
 // Clic (o SUPER+SHIFT+M) = si espande nel pannello multimediale; rotellina = cambia lettore;
-// clic centrale = play/pausa.
+// clic centrale = play/pausa. Mentre un pannello laterale è aperto su questo schermo la pill
+// svanisce, perché i pannelli larghi (temi, quick settings) arrivano fino al centro.
 import QtQuick
 import Quickshell
 import qs.common
@@ -13,7 +14,16 @@ ExpandingPill {
 
     required property ShellScreen screen
 
+    // Pannello aperto su questo schermo che non parte dal centro (media e launcher sono al centro).
+    readonly property bool yielding: GlobalStates.openPanel !== "" && GlobalStates.panelScreen === screen && !["media", "launcher"].includes(GlobalStates.openPanel)
+
     visible: Media.hasPlayer
+    opacity: yielding ? 0 : 1
+    enabled: !yielding
+
+    Behavior on opacity {
+        EffectAnim {}
+    }
     expanded: GlobalStates.isOpen("media", screen)
     anchorSide: "center"
     hoverable: true
