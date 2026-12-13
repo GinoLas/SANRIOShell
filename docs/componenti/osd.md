@@ -27,3 +27,5 @@ Reagisce al **cambiamento del valore**, non al tasto: funziona con i tasti del p
 ## Come personalizzarlo
 - Dimensioni e distanza dal bordo: `Theme.osd` in `common/Theme.qml`.
 - Durata: `Motion.osdHideDelay` in `common/Motion.qml`.
+
+![OSD della luminosità](../screenshot/osd.png)
