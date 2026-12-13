@@ -237,3 +237,11 @@ focus da tastiera e `Keys`, `Region` legata a un item, `WlrLayershell.keyboardFo
   avvisa nel log e ritenta da solo quando il nome si libera.
 - *Repeater su array:* ricreerebbe tutti i toast a ogni arrivo (timer e animazioni da capo) → `ScriptModel`.
 - *Testo doppio* "Nessuna notifica" (sottotitolo + stato vuoto): tolto il sottotitolo quando la cronologia è vuota.
+- *Notifiche cancellate da sole dopo pochi secondi* (anche le critiche) e "Cannot close destroyed notification" nel log:
+  succedeva solo nell'istanza ricaricata più volte mentre mako teneva il nome, poi registrata in ritardo quando mako
+  si è fermato. Dopo un riavvio pulito, e anche dopo un ricaricamento, il comportamento è corretto (verificato
+  secondo per secondo con un IPC di debug, poi rimosso). All'avvio normale la shell prende subito il nome.
+- *Gruppi vuoti nel centro:* `ScriptModel.values` accetta solo array JS; una `list<Notification>` lo lasciava vuoto.
+- *Icona a scacchi:* `notify-send -i nome` mette l'icona anche nel campo `image` come `image://icon/nome`; ora è
+  trattata come icona dell'app e verificata con `Quickshell.iconPath(nome, true)` ("" se manca → campanella).
+- mako disattivato con `systemctl --user mask --now mako.service` (con il permesso dell'utente).

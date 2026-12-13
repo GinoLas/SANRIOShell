@@ -13,15 +13,19 @@ Item {
     required property Notification notification
     property int size: Theme.notifications.iconSize
 
+    // `image` può essere una foto vera oppure solo un'icona del tema ("image://icon/<nome>",
+    // es. con `notify-send -i`): nel secondo caso la trattiamo come icona dell'app.
+    readonly property bool imageIsIcon: notification.image.startsWith("image://icon/")
     readonly property string appIconSource: {
-        const icon = notification.appIcon || (DesktopEntries.byId(notification.desktopEntry)?.icon ?? "");
+        const icon = (imageIsIcon ? notification.image.slice(13).split("?")[0] : "") || notification.appIcon || (DesktopEntries.byId(notification.desktopEntry)?.icon ?? "");
         if (icon === "")
             return "";
         if (icon.startsWith("/") || icon.includes("://"))
             return icon.startsWith("/") ? `file://${icon}` : icon;
+        // Con `true`: "" se l'icona non esiste nel tema (invece del riquadro a scacchi di Qt).
         return Quickshell.iconPath(icon, true);
     }
-    readonly property bool hasImage: notification.image !== ""
+    readonly property bool hasImage: notification.image !== "" && !imageIsIcon
 
     implicitWidth: size
     implicitHeight: size

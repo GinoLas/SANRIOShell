@@ -15,7 +15,8 @@ Column {
     readonly property string appName: modelData.appName
     readonly property list<Notification> notifications: modelData.notifications
     property bool showAll: false
-    readonly property list<Notification> shown: showAll ? notifications : notifications.slice(0, Theme.notifications.perGroup)
+    // Array JS, non list<>: ScriptModel accetta solo array JavaScript (con una list<> resta vuoto).
+    readonly property var shown: showAll ? Array.from(notifications) : notifications.slice(0, Theme.notifications.perGroup)
 
     spacing: Theme.spacing.xxs
 

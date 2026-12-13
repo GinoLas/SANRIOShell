@@ -41,6 +41,8 @@ volta; **barrata** con Non disturbare. **Clic destro** = Non disturbare on/off.
 | `modules/notifications/NotificationCenter.qml`, `NotificationGroup.qml` | Centro notifiche |
 
 ## Disattivare mako (o un altro demone)
+**Già fatto (13/12):** `mako` è stato fermato e "mascherato".
+
 Un solo programma alla volta può essere il server delle notifiche. Su questo sistema `mako` non parte al login: viene
 avviato da D-Bus la prima volta che arriva una notifica. Siccome la shell parte prima, di solito vince lei; per
 esserne sicuri:

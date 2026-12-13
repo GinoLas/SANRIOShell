@@ -43,6 +43,8 @@ Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "
 - `Quickshell.Bluetooth` si aggancia a BlueZ solo all'avvio: se `bluetooth.service` parte dopo la shell, serve riavviare qs.
 - hyprpaper 0.8: `hyprctl hyprpaper wallpaper` col monitor vuoto risponde ok ma non cambia nulla: un comando per monitor.
 - Sfondi in `~/Pictures/Wallpapers` (W maiuscola); scelta in `settings.json` → `wallpaper.{mode,path}`.
+- `ScriptModel.values` vuole un array JS (una `list<T>` lo lascia vuoto: usare `var` o `Array.from`).
+- `Quickshell.iconPath(nome, true)` → "" se l'icona manca; `image://icon/…` di un'icona mancante dà il riquadro a scacchi.
 - Liste di oggetti che cambiano: `ScriptModel` (con `objectProp` se gli oggetti sono ricreati), non array nudi nei Repeater.
 - mako è attivato da D-Bus: finché gira, il NotificationServer non registra il nome (warning nel log, ritenta da solo).
 - Monitor eDP-1 scalato 1.2: coordinate `grim -g` logiche (1600×900).
