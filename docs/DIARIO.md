@@ -200,3 +200,9 @@ focus da tastiera e `Keys`, `Region` legata a un item, `WlrLayershell.keyboardFo
 - *Richiesta utente:* pulsante ↻ per riavviare la ricerca Bluetooth quando si ferma (compare al posto dei puntini).
 - *Richiesta utente:* indicatore di batteria dei dispositivi Bluetooth (icona + %) nella riga e nel riquadro.
   Non verificato con un dispositivo a batteria (l'unico collegato, un Echo Dot, è alimentato a rete).
+- *Dispositivo Bluetooth che si disconnetteva subito:* il registro di `bluetoothd` diceva "Authentication attempt without
+  agent" → "Access denied"; l'Echo Dot risultava fidato ma non associato. Quickshell non registra un agente BlueZ:
+  ora la shell tiene `bluetoothctl` come agente e risponde "sì" solo nei 60 s dopo un'associazione chiesta
+  dall'utente. I dispositivi memorizzati vengono anche segnati come fidati alla connessione.
+- *Richiesta utente:* sezioni "memorizzate / disponibili" nel Wi-Fi; nel Bluetooth "associati" → "memorizzati".
+- Avviso "discovery already in progress" dopo un ricaricamento: si cambia la ricerca solo se serve.

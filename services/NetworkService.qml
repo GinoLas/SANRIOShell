@@ -22,6 +22,9 @@ Singleton {
         const list = wifiDevice ? wifiDevice.networks.values.filter(n => n.name !== "") : [];
         return list.sort((a, b) => (b.connected - a.connected) || (b.known - a.known) || (b.signalStrength - a.signalStrength));
     }
+    // Memorizzate (con la connessa in cima) e disponibili (mai usate).
+    readonly property list<var> knownNetworks: networks.filter(n => n.known || n.connected)
+    readonly property list<var> otherNetworks: networks.filter(n => !n.known && !n.connected)
     readonly property var activeNetwork: networks.find(n => n.connected) ?? null
     readonly property string ssid: activeNetwork?.name ?? ""
     readonly property real signal: activeNetwork?.signalStrength ?? 0

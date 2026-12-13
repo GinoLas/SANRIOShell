@@ -49,7 +49,7 @@ Column {
         spacing: Theme.spacing.xs
 
         SectionLabel {
-            text: "Dispositivi associati"
+            text: "Dispositivi memorizzati"
         }
 
         Repeater {

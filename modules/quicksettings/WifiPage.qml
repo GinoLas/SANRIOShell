@@ -43,16 +43,18 @@ Column {
         bottomPadding: Theme.spacing.lg
     }
 
-    ListView {
+    // Due sezioni (memorizzate / disponibili) in un'unica area che scorre oltre l'altezza massima.
+    Flickable {
         id: list
+
+        readonly property int count: NetworkService.networks.length
 
         visible: NetworkService.wifiEnabled && NetworkService.wifiAvailable
         width: parent.width
         height: Math.min(contentHeight, Theme.quickSettings.listMaxHeight)
+        contentHeight: sections.implicitHeight
         clip: true
-        spacing: Theme.spacing.xxs
         boundsBehavior: Flickable.StopAtBounds
-        model: NetworkService.networks
 
         Behavior on height {
             SpatialAnim {
@@ -60,21 +62,58 @@ Column {
             }
         }
 
-        delegate: WifiNetworkRow {
-            required property var modelData
+        Column {
+            id: sections
 
             width: list.width
-            network: modelData
-            expanded: root.expandedName === modelData.name
-            onToggleExpanded: root.expandedName = expanded ? "" : modelData.name
-        }
-    }
+            spacing: Theme.spacing.xs
 
-    StyledText {
-        visible: list.visible && list.count === 0
-        width: parent.width
-        text: "Ricerca delle reti…"
-        color: Theme.onSurfaceVariant
-        horizontalAlignment: Text.AlignHCenter
+            SectionLabel {
+                visible: NetworkService.knownNetworks.length > 0
+                text: "Reti memorizzate"
+            }
+
+            Repeater {
+                model: NetworkService.knownNetworks
+
+                WifiNetworkRow {
+                    required property var modelData
+
+                    width: sections.width
+                    network: modelData
+                    expanded: root.expandedName === modelData.name
+                    onToggleExpanded: root.expandedName = expanded ? "" : modelData.name
+                }
+            }
+
+            SectionLabel {
+                topPadding: NetworkService.knownNetworks.length > 0 ? Theme.spacing.sm : 0
+                text: "Reti disponibili"
+            }
+
+            Repeater {
+                model: NetworkService.otherNetworks
+
+                WifiNetworkRow {
+                    required property var modelData
+
+                    width: sections.width
+                    network: modelData
+                    expanded: root.expandedName === modelData.name
+                    onToggleExpanded: root.expandedName = expanded ? "" : modelData.name
+                }
+            }
+
+            // La scansione impiega qualche secondo: nel frattempo lo diciamo.
+            StyledText {
+                visible: NetworkService.otherNetworks.length === 0
+                width: sections.width
+                text: "Ricerca delle reti…"
+                color: Theme.onSurfaceVariant
+                font.pixelSize: Theme.font.bodyMedium
+                leftPadding: Theme.spacing.lg
+                bottomPadding: Theme.spacing.sm
+            }
+        }
     }
 }

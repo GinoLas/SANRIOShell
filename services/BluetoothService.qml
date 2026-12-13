@@ -2,9 +2,14 @@ pragma Singleton
 // Bluetooth tramite il modulo nativo Quickshell.Bluetooth (BlueZ via D-Bus).
 // Se il servizio di sistema bluetoothd non è attivo non c'è nessun adattatore: `available` è
 // falso e l'interfaccia lo dice. Associazione: pair() → trusted → connect() appena associato.
+// Agente: Quickshell non registra un "agente" BlueZ (chi risponde a "accetti l'associazione?",
+// "autorizzi questo servizio?"); senza, l'associazione fallisce e i dispositivi si staccano subito.
+// Teniamo quindi in vita `bluetoothctl` come agente e rispondiamo noi: "sì" solo per poco
+// dopo che l'utente ha chiesto un'associazione, "no" in ogni altro caso (sicurezza).
 import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
+import Quickshell.Io
 
 Singleton {
     id: root
@@ -23,6 +28,40 @@ Singleton {
 
     // Dispositivi in attesa di connessione dopo l'associazione.
     property list<BluetoothDevice> _connectAfterPair: []
+
+    // Finestra in cui l'agente accetta le richieste: aperta da un'associazione chiesta dall'utente.
+    readonly property bool pairingWindow: pairingTimer.running
+    property string _agentBuffer: ""
+
+    Timer {
+        id: pairingTimer
+
+        interval: 60000
+    }
+
+    Process {
+        id: agent
+
+        running: root.available
+        command: ["bluetoothctl"]
+        stdinEnabled: true
+        // bluetoothctl registra da solo un agente all'avvio; lo rendiamo quello predefinito.
+        onStarted: write("default-agent\n")
+        // Le domande ("… (yes/no): ") non finiscono con un a capo: niente divisione per righe,
+        // si accumula l'output e si cerca la domanda.
+        stdout: SplitParser {
+            splitMarker: ""
+            onRead: data => root._agentOutput(data)
+        }
+    }
+
+    function _agentOutput(data: string): void {
+        _agentBuffer = (_agentBuffer + data).slice(-512);
+        if (_agentBuffer.includes("(yes/no)")) {
+            agent.write(pairingWindow ? "yes\n" : "no\n");
+            _agentBuffer = "";
+        }
+    }
 
     readonly property string icon: !enabled ? "bluetooth_disabled" : connectedDevices.length > 0 ? "bluetooth_connected" : "bluetooth"
     readonly property string statusText: {
@@ -47,21 +86,26 @@ Singleton {
     }
 
     function setDiscovering(on: bool): void {
-        if (adapter && adapter.enabled)
+        // Già nello stato chiesto (es. dopo un ricaricamento): BlueZ risponderebbe con un errore.
+        if (adapter && adapter.enabled && adapter.discovering !== on)
             adapter.discovering = on;
     }
 
     // Clic su un dispositivo: associato → collega/scollega; nuovo → associa e poi collega.
     function activate(device: BluetoothDevice): void {
         if (device.paired || device.bonded) {
-            if (device.connected)
+            if (device.connected) {
                 device.disconnect();
-            else
+            } else {
+                // Fidato = BlueZ non chiede il permesso a ogni riconnessione (audio, ecc.).
+                device.trusted = true;
                 device.connect();
+            }
         } else if (device.pairing) {
             device.cancelPair();
         } else {
             _connectAfterPair = [..._connectAfterPair, device];
+            pairingTimer.restart();
             device.pair();
         }
     }
@@ -133,6 +177,8 @@ Singleton {
                 modelData.trusted = true;
                 modelData.connect();
                 root._connectAfterPair = root._connectAfterPair.filter(d => d !== modelData);
+                if (root._connectAfterPair.length === 0)
+                    pairingTimer.stop();
             }
         }
     }

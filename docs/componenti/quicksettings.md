@@ -30,7 +30,8 @@ Spento: superficie tonale a pillola. Acceso: `primaryContainer` con angoli più 
 **Menu sessione** (pulsante ⏻ in alto): disattivato fino alla Fase 8.
 
 ### Wi-Fi
-- Reti in ordine: connessa, salvate, poi per segnale. Lucchetto = protetta.
+- Due sezioni: **Reti memorizzate** (la connessa in cima) e **Reti disponibili** (per segnale; "Ricerca delle reti…"
+  nei primi secondi, finché la scansione non risponde). Lucchetto = protetta.
 - Clic su una rete aperta o salvata → si connette. Clic su una rete protetta nuova → sotto la riga compare il campo
   **password** (Invio o "Connetti"; almeno 8 caratteri).
 - Freccia ⌄ sulle reti salvate/connessa → **Disconnetti** / **Connetti** e **Dimentica**.
@@ -40,12 +41,18 @@ Spento: superficie tonale a pillola. Acceso: `primaryContainer` con angoli più 
 ### Bluetooth
 - La **ricerca** parte da sola quando apri la pagina e si ferma quando la chiudi (tre puntini = in corso).
   Se si ferma prima (BlueZ la interrompe da sé), al posto dei puntini compare **↻** per farla ripartire.
-- Clic su un dispositivo associato → collega/scollega. Cestino → dimentica.
+- Sezioni **Dispositivi memorizzati** (associati) e **Dispositivi disponibili** (trovati dalla ricerca).
+- Clic su un dispositivo memorizzato → collega/scollega (e lo segna come fidato). Cestino → dimentica.
 - Clic su un dispositivo trovato → **associa**, lo segna come fidato e lo **collega** appena l'associazione riesce.
 - **Batteria** dei dispositivi che la comunicano: icona a tacche + percentuale a destra della riga (rossa sotto il 15%),
   e la percentuale anche nel riquadro Bluetooth dei quick settings ("Cuffie · 80%").
   Se le cuffie non la mostrano: molte la inviano tramite PipeWire, che su alcune versioni di BlueZ richiede
   `Experimental = true` in `/etc/bluetooth/main.conf` (serve `sudo`, poi riavviare `bluetooth.service` e la shell).
+- **Agente BlueZ:** Quickshell non ne registra uno, e senza agente l'associazione fallisce ("Authentication attempt
+  without agent") e i dispositivi si staccano subito. `BluetoothService` tiene in vita `bluetoothctl` come agente
+  predefinito e risponde alle sue domande: **"sì" solo nei 60 s dopo che hai cliccato un dispositivo da associare**,
+  "no" in ogni altro caso, così nessuno nelle vicinanze può associarsi di nascosto. I dispositivi che chiedono di
+  digitare un PIN (rari, es. vecchie tastiere) per ora non sono supportati.
 - **Serve il servizio di sistema `bluetooth.service`** (vedi DIPENDENZE.md). Senza, la pagina lo dice.
 
 ## File
