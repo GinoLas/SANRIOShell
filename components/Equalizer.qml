@@ -14,7 +14,7 @@ Row {
     property int maxHeight: 14
     property var levels: [0.3, 0.6, 0.4]
 
-    spacing: 2
+    spacing: Theme.spacing.xxs
 
     Timer {
         running: root.playing && root.visible && !Motion.reduced

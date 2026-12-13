@@ -64,9 +64,9 @@ Column {
             height: width
             radius: Settings.user.avatarShape === "square" ? width * 0.28 : width / 2
             color: "transparent"
-            border.width: 2
+            border.width: Theme.borderWidth
             border.color: Theme.media.onImage
-            opacity: 0.8
+            opacity: Theme.opacity.secondary
         }
 
         MouseArea {

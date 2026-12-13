@@ -38,7 +38,7 @@ Item {
         anchors.centerIn: parent
         implicitSize: Theme.icon.small
         source: root.modelData.icon
-        scale: mouse.pressed ? 0.85 : 1
+        scale: mouse.pressed ? Theme.pressedScale : 1
 
         Behavior on scale {
             SpatialAnim {

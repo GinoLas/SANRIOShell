@@ -54,7 +54,7 @@ Item {
         anchors.leftMargin: Theme.spacing.md
         anchors.verticalCenter: parent.verticalCenter
         spacing: Theme.spacing.md
-        opacity: root.enabledEntry ? 1 : 0.38
+        opacity: root.enabledEntry ? 1 : Theme.opacity.disabled
 
         // Casella o radio: icona piena se selezionata.
         MaterialIcon {

@@ -170,3 +170,29 @@ I servizi che lanciano processi (`Calculator` → qalc, `Clipboard` → cliphist
   impostazioni (nessuno stato da "riapplicare" all'avvio).
 - **Forme della foto profilo:** `UserAvatar` disegna il contenuto in una texture e lo ritaglia con una maschera
   (`MultiEffect`), così qualunque forma (anche quelle M3 Expressive) funziona allo stesso modo.
+
+## Prestazioni (Fase 10)
+
+Misure prima → dopo (musica in pausa, nessun pannello aperto, schermo a 144 Hz):
+CPU **25 % → 0 %**, memoria **1,6 GB → 0,45 GB**.
+
+- **Il costo è il fotogramma, non l'area:** a 144 Hz qualsiasi animazione continua costa ~20 % di CPU anche se
+  muove pochi pixel (il tempo va soprattutto nei thread Wayland, non nel disegno). Quindi: nessuna animazione
+  infinita a riposo. Batteria: tre "respiri" solo all'inizio della carica vera (prima respirava per sempre col
+  limite di carica raggiunto). Titolo nella barra: una passata al cambio brano e poi solo col mouse sopra.
+  Equalizzatore: scatti ogni 500 ms con un movimento di 150 ms.
+- **Grafica integrata:** `//@ pragma Env __EGL_VENDOR_LIBRARY_FILENAMES=…50_mesa.json` in `shell.qml`. Senza, la
+  libreria EGL caricava il driver NVIDIA (~1 GB di memoria e scheda dedicata sveglia), mentre Hyprland disegna con
+  la Intel.
+- **Barra bassa a riposo:** la finestra della barra è a tutto schermo solo con un pannello aperto (e per la durata
+  dell'animazione di chiusura).
+- **Caricamento pigro:** pannelli (`Loader` in `ExpandingPill`), impostazioni (`LazyLoader`), blocco schermo
+  (superfici create solo a sessione bloccata).
+- **Immagini:** sfondo decodificato alla misura dello schermo, sfondo del blocco a metà (tanto è sfocato).
+- **Niente polling:** tutto a eventi (Pipewire, UPower, NetworkManager, BlueZ, Hyprland, udev per la luminosità);
+  i timer rimasti sono a scatto singolo.
+
+## Robustezza del blocco
+
+All'avvio `LockService` chiede `hyprctl locked`: se la sessione è già bloccata (shell riavviata o andata in crash a
+schermo bloccato) riprende subito il blocco, che grazie a `misc.allow_session_lock_restore` subentra al vecchio.

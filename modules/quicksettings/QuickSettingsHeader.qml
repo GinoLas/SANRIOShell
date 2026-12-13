@@ -35,7 +35,7 @@ Item {
 
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
-        scale: avatarMouse.pressed ? 0.9 : 1
+        scale: avatarMouse.pressed ? Theme.pressedScale : 1
 
         Behavior on scale {
             SpatialAnim {
@@ -43,7 +43,7 @@ Item {
             }
         }
 
-        overlayOpacity: avatarMouse.containsMouse ? 0.45 : 0
+        overlayOpacity: avatarMouse.containsMouse ? Theme.opacity.scrim : 0
         overlayIcon: "edit"
 
         Behavior on overlayOpacity {

@@ -54,7 +54,7 @@ GridView {
                     characterId: cell.modelData.id
                     name: cell.modelData.name
                     shape: cell.modelData.shape ?? "cookie9"
-                    scale: mouse.pressed ? 0.9 : 1
+                    scale: mouse.pressed ? Theme.pressedScale : 1
 
                     Behavior on scale {
                         SpatialAnim {

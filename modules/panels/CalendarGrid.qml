@@ -104,7 +104,7 @@ Column {
                 StyledText {
                     anchors.centerIn: parent
                     text: day.date.getDate()
-                    opacity: day.inMonth ? 1 : 0.38
+                    opacity: day.inMonth ? 1 : Theme.opacity.disabled
                     color: day.isToday ? Theme.onPrimary : day.weekend ? Theme.tertiary : Theme.onSurface
                     font.weight: day.isToday ? Theme.weight.bold : Theme.weight.regular
                 }

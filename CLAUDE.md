@@ -1,7 +1,7 @@
 # CLAUDE.md — convenzioni del progetto
 
 Shell desktop Quickshell (QML) per Hyprland, tema Sanrio × Material 3 Expressive. Specifica completa: `PROMPT.md`.
-Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "procedi". Tag git `fase-N`.
+Sviluppo a fasi (0–10, tutte completate): a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "procedi". Tag git `fase-N`.
 
 ## Ambiente
 - Quickshell **0.3.2**, Hyprland **0.57.2** con config **Lua** (`hl.*` API; mai `hyprland.conf`), Qt 6.12. Verificare le API sulla doc della versione installata.
@@ -74,7 +74,7 @@ Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "
 ## Componenti di base
 `common/`: `Theme` (colori M3 animati + token shape/spacing/font/weight/icon/bar), `Motion` + `SpatialAnim`/`EffectAnim`/`ColorAnim`,
 `Settings` (config/settings.json), `Characters`, `GlobalStates` (`openPanel`). `components/`: `Pill`, `StateLayer`, `StyledText`,
-`MaterialIcon`, `MaterialShape`, `CharacterAvatar`. IPC tutto in `modules/ShellIpc.qml`.
+`MaterialIcon`, `MaterialShape`, `CharacterAvatar`. IPC in `modules/ShellIpc.qml` → `IpcSystem`, `IpcHardware`, `IpcContent`. Token: `Theme.opacity.*`, `Theme.pressedScale`, `Theme.borderWidth`.
 `services/`: `Workspaces`, `PaletteGenerator`, `Audio`, `Brightness`, `Battery`, `PowerProfile`, `Media`, `NetworkService`, `BluetoothService`, `NightLight`, `User`. `modules/media/`: pill e pannello musica. `modules/notifications/`: server (servizio `NotificationService`), toast, centro, campanella. `modules/lock/` + `services/LockService` (blocco, PAM `config/pam/lockscreen`), `modules/session/` + `services/Session` (menu sessione, `GlobalStates.sessionMenuOpen`). `modules/settings/` (menu della shell, `GlobalStates.settingsOpen/settingsSection`), `modules/background/` (sfondo, livello Bottom). `modules/launcher/`: launcher (servizi `AppSearch`, `Calculator`, `Emoji`, `Clipboard`). `modules/themes/`: angolo dei temi (personaggi + sfondi, servizio `Wallpaper`). `modules/osd/`: OSD (layer Overlay, mask vuota).
 Schermo col focus: `GlobalStates.focusedScreen`.
 **Pannelli:** `components/ExpandingPill.qml` (pill → pannello animando `progress`); `BarWindow` = finestra a tutto schermo

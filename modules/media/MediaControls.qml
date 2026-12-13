@@ -37,7 +37,7 @@ Row {
         readonly property color fg: root.onImage ? (primary ? Theme.scrim : Theme.media.onImage) : (primary ? Theme.onPrimary : Theme.onSecondaryContainer)
 
         color: root.onImage ? (primary ? Theme.media.onImage : Theme.media.imageButton) : (primary ? Theme.primary : Theme.secondaryContainer)
-        opacity: enabledButton ? 1 : 0.38
+        opacity: enabledButton ? 1 : Theme.opacity.disabled
 
         Behavior on implicitWidth {
             SpatialAnim {

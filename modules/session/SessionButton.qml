@@ -21,7 +21,7 @@ Item {
 
     implicitWidth: Theme.session.buttonSize
     implicitHeight: Theme.session.buttonSize
-    opacity: enabled ? 1 : 0.38
+    opacity: enabled ? 1 : Theme.opacity.disabled
 
     Rectangle {
         id: bg
@@ -29,7 +29,7 @@ Item {
         anchors.fill: parent
         radius: root.current || root.confirming ? Theme.shape.extraLarge : width / 2
         color: root.confirming ? Theme.error : root.current ? Theme.primary : Theme.surfaceContainerHighest
-        scale: mouse.pressed ? 0.92 : 1
+        scale: mouse.pressed ? Theme.pressedScale : 1
 
         Behavior on radius {
             SpatialAnim {
@@ -78,7 +78,7 @@ Item {
         anchors.margins: Theme.spacing.lg
         text: root.shortcut
         color: root.fg
-        opacity: 0.6
+        opacity: Theme.opacity.hint
         font.family: "monospace"
         font.pixelSize: Theme.font.labelMedium
     }

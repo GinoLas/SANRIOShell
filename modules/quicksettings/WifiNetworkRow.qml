@@ -50,7 +50,7 @@ ListRow {
         icon: "lock"
         size: Theme.icon.small
         color: root.fg
-        opacity: 0.7
+        opacity: Theme.opacity.hint
     }
 
     // Opzioni della rete nota (anche non connessa): apribili dalla freccia.

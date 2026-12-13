@@ -24,7 +24,7 @@ Column {
         IconButton {
             icon: "arrow_upward"
             enabled: root.folder !== User.picturesRoot
-            opacity: enabled ? 1 : 0.38
+            opacity: enabled ? 1 : Theme.opacity.disabled
             onClicked: root.folder = root.folder.slice(0, root.folder.lastIndexOf("/"))
         }
 

@@ -85,7 +85,7 @@ Rectangle {
             text: root.subtitle
             elide: Text.ElideRight
             color: root.current ? Theme.onPrimaryContainer : Theme.onSurfaceVariant
-            opacity: 0.85
+            opacity: Theme.opacity.secondary
             font.pixelSize: Theme.font.labelMedium
         }
     }

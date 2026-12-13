@@ -44,7 +44,7 @@ Rectangle {
             elide: Text.ElideRight
             text: root.query.trim() === "" ? "Scrivi un'espressione, es. 2+2*3, 15% * 80, sqrt(2), 100 EUR to USD" : root.query
             color: Theme.onPrimaryContainer
-            opacity: 0.8
+            opacity: Theme.opacity.secondary
             font.pixelSize: Theme.font.bodyMedium
         }
 
@@ -63,7 +63,7 @@ Rectangle {
             visible: Calculator.result !== "" && root.query.trim() !== ""
             text: "Invio per copiare"
             color: Theme.onPrimaryContainer
-            opacity: 0.7
+            opacity: Theme.opacity.hint
             font.pixelSize: Theme.font.labelMedium
         }
     }

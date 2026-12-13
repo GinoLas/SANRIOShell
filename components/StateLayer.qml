@@ -16,7 +16,7 @@ Rectangle {
     bottomRightRadius: parent.bottomRightRadius ?? radius
     color: Theme.onSurface
     // Opacità ufficiali M3: 8% hover, 10% pressed.
-    opacity: pressed ? 0.10 : hovered ? 0.08 : 0
+    opacity: pressed ? Theme.opacity.pressed : hovered ? Theme.opacity.hover : 0
 
     Behavior on opacity {
         EffectAnim {

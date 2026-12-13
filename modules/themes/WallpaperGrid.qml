@@ -43,7 +43,7 @@ GridView {
             anchors.margins: Theme.spacing.xs
             radius: mouse.pressed ? Theme.shape.small : cell.current ? Theme.shape.extraLarge : Theme.themes.thumbRadius
             color: Theme.surfaceContainerHighest
-            scale: mouse.pressed ? 0.95 : 1
+            scale: mouse.pressed ? Theme.pressedScale : 1
 
             Behavior on radius {
                 SpatialAnim {

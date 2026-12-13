@@ -23,7 +23,7 @@ Rectangle {
     implicitHeight: Theme.quickSettings.tileHeight
     radius: mainMouse.pressed ? Theme.shape.medium : active ? Theme.shape.largeIncreased : height / 2
     color: active ? Theme.primaryContainer : Theme.surfaceContainerHighest
-    opacity: available ? 1 : 0.38
+    opacity: available ? 1 : Theme.opacity.disabled
 
     Behavior on radius {
         SpatialAnim {
@@ -91,7 +91,7 @@ Rectangle {
             visible: text !== ""
             text: root.subtitle
             color: root.fg
-            opacity: 0.8
+            opacity: Theme.opacity.secondary
             elide: Text.ElideRight
             font.pixelSize: Theme.font.labelMedium
         }

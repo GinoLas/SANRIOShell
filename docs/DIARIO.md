@@ -320,3 +320,28 @@ focus da tastiera e `Keys`, `Region` legata a un item, `WlrLayershell.keyboardFo
 - *Sezione Animazioni vuota:* proprietà `right` (riservata) → `atEnd`.
 - **Non fatto:** posizione della barra (solo in alto). L'espansione dei pannelli presuppone la barra in alto;
   portarla in basso richiede di generalizzare `ExpandingPill` e `BarWindow`. Rimandato alla Fase 10 o dopo.
+
+## Fase 10 — Rifinitura (2026-12-13)
+
+**Prestazioni** (dettagli in ARCHITETTURA.md)
+- CPU a riposo 25 % → 0 %: trovato per esclusione (spegnendo un elemento della barra alla volta). Colpevoli:
+  "respiro" infinito della batteria (stato "carica in attesa" col limite di carica all'80 %) e titolo che scorreva
+  all'infinito anche in pausa. Lo schermo a 144 Hz moltiplica il costo di ogni animazione.
+- Memoria 1,6 → 0,45 GB: la shell usava il driver EGL NVIDIA; ora Mesa (Intel), come Hyprland.
+- Barra a striscia a riposo, sfondo alla misura dello schermo, impostazioni con LazyLoader.
+- Provato e scartato: togliere la maschera di input (nessun effetto).
+
+**Revisione**
+- Opacità e "rimpicciolimento alla pressione" portati in token del tema (`Theme.opacity.*`, `Theme.pressedScale`,
+  `Theme.borderWidth`).
+- `ShellIpc.qml` (297 righe) diviso in `IpcSystem`, `IpcHardware`, `IpcContent`.
+- Contrasto: tutte le coppie testo/sfondo delle 6 palette ≥ 6,1:1 (AA richiede 4,5).
+- Impostazioni: ↑ ↓ cambiano sezione. KEYBINDS e README riscritti per lo stato finale.
+
+**Incidente**
+- Durante le misure hypridle ha bloccato la sessione per inattività e io ho riavviato la shell: Hyprland ha mostrato
+  per qualche secondo lo schermo rosso. Ripreso il blocco con `qs ipc call lock lock`. Ora la shell lo fa da sola
+  all'avvio, e prima di riavviare si controlla `hyprctl locked`.
+
+**Rimasto fuori** (vedi resoconto): barra in basso, selettore file di sistema (serve python-gobject),
+navigazione con Tab dentro i quick settings.

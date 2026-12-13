@@ -122,7 +122,7 @@ Column {
                 // Cerchio come la foto profilo; premuto si "schiaccia" verso il quadrato arrotondato.
                 radius: mouse.pressed ? Theme.shape.large : width / 2
                 color: Theme.surfaceContainerHighest
-                scale: mouse.pressed ? 0.92 : 1
+                scale: mouse.pressed ? Theme.pressedScale : 1
 
                 Behavior on radius {
                     SpatialAnim {

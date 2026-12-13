@@ -1,7 +1,7 @@
 // Menu della shell (SUPER+,): finestra delle impostazioni, flottante e centrata (regola in
 // ~/.config/hypr/shell.lua). A sinistra le sezioni, a destra la sezione scelta che scorre.
-// Tutto è salvato in config/settings.json e applicato subito. Esc chiude; Ctrl+PagSu/PagGiù
-// (o Ctrl+Tab) cambiano sezione.
+// Tutto è salvato in config/settings.json e applicato subito. Esc chiude; ↑ ↓ (o Ctrl+PagSu/PagGiù,
+// Ctrl+Tab) cambiano sezione.
 import QtQuick
 import Quickshell
 import qs.common
@@ -71,9 +71,9 @@ FloatingWindow {
             const ctrl = event.modifiers & Qt.ControlModifier;
             if (event.key === Qt.Key_Escape)
                 GlobalStates.settingsOpen = false;
-            else if (ctrl && (event.key === Qt.Key_PageDown || event.key === Qt.Key_Tab))
+            else if (event.key === Qt.Key_Down || (ctrl && (event.key === Qt.Key_PageDown || event.key === Qt.Key_Tab)))
                 root.step(1);
-            else if (ctrl && (event.key === Qt.Key_PageUp || event.key === Qt.Key_Backtab))
+            else if (event.key === Qt.Key_Up || (ctrl && (event.key === Qt.Key_PageUp || event.key === Qt.Key_Backtab)))
                 root.step(-1);
             else
                 return;

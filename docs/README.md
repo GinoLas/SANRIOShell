@@ -3,6 +3,22 @@
 Una shell desktop per **Hyprland** scritta in **QML** con **Quickshell**: barra, pannelli, notifiche,
 launcher, lockscreen… a tema con personaggi Sanrio e lo stile *Material 3 Expressive*.
 
+## Cosa c'è
+
+| Parte | Come si apre | Documento |
+|---|---|---|
+| Barra con pill: personaggio, workspace, launcher, musica, tray, stato, orologio, notifiche | sempre visibile | [barra](componenti/barra.md) |
+| Angolo dei temi: personaggi (palette) e sfondi | `SUPER + .` · icona del personaggio | [temi](componenti/temi.md) |
+| Musica: copertina, controlli, avanzamento, due layout | `SUPER + SHIFT + M` · pill centrale | [musica](componenti/musica.md) |
+| Quick settings: Wi-Fi, Bluetooth, suono, luminosità, profili, luce notturna, foto | `SUPER + A` / `W` / `B` | [quicksettings](componenti/quicksettings.md) |
+| Notifiche: toast e centro con cronologia | `SUPER + N` · campanella | [notifiche](componenti/notifiche.md) |
+| Launcher: app, `=` calcoli, `:` emoji, `;` appunti | `SUPER + Spazio` · `SUPER + SHIFT + V` | [launcher](componenti/launcher.md) |
+| Menu sessione e blocco schermo, inattività | `SUPER + Esc` · `SUPER + L` | [blocco](componenti/blocco.md) |
+| Menu della shell (impostazioni), foto profilo, sfondo | `SUPER + ,` | [impostazioni](componenti/impostazioni.md) |
+| OSD di volume e luminosità | tasti multimediali | [osd](componenti/osd.md) |
+
+Tutte le scorciatoie: [KEYBINDS.md](KEYBINDS.md). Screenshot in `docs/screenshot/`.
+
 ## Come si avvia
 
 - **Automaticamente** all'avvio di Hyprland, grazie a `~/.config/hypr/shell.lua`.
@@ -12,7 +28,7 @@ launcher, lockscreen… a tema con personaggi Sanrio e lo stile *Material 3 Expr
   ```
   (il `--log-rules` nasconde un avviso innocuo di Qt che compare quando si apre un pannello).
 - **Riavviarla:** `qs kill -p ~/.config/quickshell && qs -p ~/.config/quickshell -d --log-rules "qt.qpa.wayland.textinput.warning=false"`
-  (`-d` la stacca dal terminale).
+  (`-d` la stacca dal terminale). Se lo schermo è bloccato, la nuova istanza riprende il blocco da sola.
 - **Vedere il log** di un'istanza già avviata: `qs log -p ~/.config/quickshell`
 - **Provare che risponda:** `qs ipc call shell ping` → deve stampare `pong`.
 - **Elenco dei comandi IPC:** `qs ipc show` (pannello aperto ora: `qs ipc call panel current`). Esempi: `qs ipc call character next`, `qs ipc call character set kuromi`.
@@ -49,6 +65,14 @@ Quickshell ricarica da solo i file `.qml` quando li salvi: non serve riavviare p
 | [DIPENDENZE.md](DIPENDENZE.md) | Pacchetti necessari e a cosa servono |
 | [DIARIO.md](DIARIO.md) | Cosa è stato fatto in ogni fase, problemi e soluzioni |
 | [componenti/](componenti/) | Un documento per ogni modulo |
+
+## Prestazioni
+
+Misurate a fine Fase 10 (schermo a 144 Hz, musica in pausa, nessun pannello aperto): **CPU 0 %**, memoria
+~450 MB (di cui ~200 MB propri; il resto sono librerie condivise). Le regole che lo rendono possibile:
+nessuna animazione infinita a riposo (ogni fotogramma a 144 Hz costa), pannelli e impostazioni creati solo quando
+si aprono, finestra della barra bassa a riposo, sfondo decodificato alla misura dello schermo, grafica Intel invece
+della NVIDIA. Con la musica in riproduzione l'equalizzatore si muove a piccoli scatti per lo stesso motivo.
 
 ## Autocompletamento in VS Code
 

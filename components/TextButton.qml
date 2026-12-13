@@ -19,7 +19,7 @@ Rectangle {
     implicitHeight: Theme.iconButtonSize
     radius: mouse.pressed ? Theme.shape.small : height / 2
     color: tonal ? Theme.secondaryContainer : Theme.primary
-    opacity: enabledButton ? 1 : 0.38
+    opacity: enabledButton ? 1 : Theme.opacity.disabled
 
     Behavior on radius {
         SpatialAnim {

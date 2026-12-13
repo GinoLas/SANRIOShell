@@ -26,73 +26,141 @@ Singleton {
     // su quelle proprietà non funzionano (il Behavior manda addirittura in crash il motore).
     // Per questo i ruoli "on…" vengono collegati in Component.onCompleted.
     property color _primary: paletteData.adapter.primary
-    Behavior on _primary { ThemeColorAnim {} }
+    Behavior on _primary {
+        ThemeColorAnim {}
+    }
     property color _onPrimary: paletteData.adapter.on_primary
-    Behavior on _onPrimary { ThemeColorAnim {} }
+    Behavior on _onPrimary {
+        ThemeColorAnim {}
+    }
     property color _primaryContainer: paletteData.adapter.primary_container
-    Behavior on _primaryContainer { ThemeColorAnim {} }
+    Behavior on _primaryContainer {
+        ThemeColorAnim {}
+    }
     property color _onPrimaryContainer: paletteData.adapter.on_primary_container
-    Behavior on _onPrimaryContainer { ThemeColorAnim {} }
+    Behavior on _onPrimaryContainer {
+        ThemeColorAnim {}
+    }
     property color _secondary: paletteData.adapter.secondary
-    Behavior on _secondary { ThemeColorAnim {} }
+    Behavior on _secondary {
+        ThemeColorAnim {}
+    }
     property color _onSecondary: paletteData.adapter.on_secondary
-    Behavior on _onSecondary { ThemeColorAnim {} }
+    Behavior on _onSecondary {
+        ThemeColorAnim {}
+    }
     property color _secondaryContainer: paletteData.adapter.secondary_container
-    Behavior on _secondaryContainer { ThemeColorAnim {} }
+    Behavior on _secondaryContainer {
+        ThemeColorAnim {}
+    }
     property color _onSecondaryContainer: paletteData.adapter.on_secondary_container
-    Behavior on _onSecondaryContainer { ThemeColorAnim {} }
+    Behavior on _onSecondaryContainer {
+        ThemeColorAnim {}
+    }
     property color _tertiary: paletteData.adapter.tertiary
-    Behavior on _tertiary { ThemeColorAnim {} }
+    Behavior on _tertiary {
+        ThemeColorAnim {}
+    }
     property color _onTertiary: paletteData.adapter.on_tertiary
-    Behavior on _onTertiary { ThemeColorAnim {} }
+    Behavior on _onTertiary {
+        ThemeColorAnim {}
+    }
     property color _tertiaryContainer: paletteData.adapter.tertiary_container
-    Behavior on _tertiaryContainer { ThemeColorAnim {} }
+    Behavior on _tertiaryContainer {
+        ThemeColorAnim {}
+    }
     property color _onTertiaryContainer: paletteData.adapter.on_tertiary_container
-    Behavior on _onTertiaryContainer { ThemeColorAnim {} }
+    Behavior on _onTertiaryContainer {
+        ThemeColorAnim {}
+    }
     property color _error: paletteData.adapter.error
-    Behavior on _error { ThemeColorAnim {} }
+    Behavior on _error {
+        ThemeColorAnim {}
+    }
     property color _onError: paletteData.adapter.on_error
-    Behavior on _onError { ThemeColorAnim {} }
+    Behavior on _onError {
+        ThemeColorAnim {}
+    }
     property color _errorContainer: paletteData.adapter.error_container
-    Behavior on _errorContainer { ThemeColorAnim {} }
+    Behavior on _errorContainer {
+        ThemeColorAnim {}
+    }
     property color _onErrorContainer: paletteData.adapter.on_error_container
-    Behavior on _onErrorContainer { ThemeColorAnim {} }
+    Behavior on _onErrorContainer {
+        ThemeColorAnim {}
+    }
     property color _surface: paletteData.adapter.surface
-    Behavior on _surface { ThemeColorAnim {} }
+    Behavior on _surface {
+        ThemeColorAnim {}
+    }
     property color _onSurface: paletteData.adapter.on_surface
-    Behavior on _onSurface { ThemeColorAnim {} }
+    Behavior on _onSurface {
+        ThemeColorAnim {}
+    }
     property color _surfaceVariant: paletteData.adapter.surface_variant
-    Behavior on _surfaceVariant { ThemeColorAnim {} }
+    Behavior on _surfaceVariant {
+        ThemeColorAnim {}
+    }
     property color _onSurfaceVariant: paletteData.adapter.on_surface_variant
-    Behavior on _onSurfaceVariant { ThemeColorAnim {} }
+    Behavior on _onSurfaceVariant {
+        ThemeColorAnim {}
+    }
     property color _surfaceDim: paletteData.adapter.surface_dim
-    Behavior on _surfaceDim { ThemeColorAnim {} }
+    Behavior on _surfaceDim {
+        ThemeColorAnim {}
+    }
     property color _surfaceBright: paletteData.adapter.surface_bright
-    Behavior on _surfaceBright { ThemeColorAnim {} }
+    Behavior on _surfaceBright {
+        ThemeColorAnim {}
+    }
     property color _surfaceContainerLowest: paletteData.adapter.surface_container_lowest
-    Behavior on _surfaceContainerLowest { ThemeColorAnim {} }
+    Behavior on _surfaceContainerLowest {
+        ThemeColorAnim {}
+    }
     property color _surfaceContainerLow: paletteData.adapter.surface_container_low
-    Behavior on _surfaceContainerLow { ThemeColorAnim {} }
+    Behavior on _surfaceContainerLow {
+        ThemeColorAnim {}
+    }
     property color _surfaceContainer: paletteData.adapter.surface_container
-    Behavior on _surfaceContainer { ThemeColorAnim {} }
+    Behavior on _surfaceContainer {
+        ThemeColorAnim {}
+    }
     property color _surfaceContainerHigh: paletteData.adapter.surface_container_high
-    Behavior on _surfaceContainerHigh { ThemeColorAnim {} }
+    Behavior on _surfaceContainerHigh {
+        ThemeColorAnim {}
+    }
     property color _surfaceContainerHighest: paletteData.adapter.surface_container_highest
-    Behavior on _surfaceContainerHighest { ThemeColorAnim {} }
+    Behavior on _surfaceContainerHighest {
+        ThemeColorAnim {}
+    }
     property color _inverseSurface: paletteData.adapter.inverse_surface
-    Behavior on _inverseSurface { ThemeColorAnim {} }
+    Behavior on _inverseSurface {
+        ThemeColorAnim {}
+    }
     property color _inverseOnSurface: paletteData.adapter.inverse_on_surface
-    Behavior on _inverseOnSurface { ThemeColorAnim {} }
+    Behavior on _inverseOnSurface {
+        ThemeColorAnim {}
+    }
     property color _inversePrimary: paletteData.adapter.inverse_primary
-    Behavior on _inversePrimary { ThemeColorAnim {} }
+    Behavior on _inversePrimary {
+        ThemeColorAnim {}
+    }
     property color _outline: paletteData.adapter.outline
-    Behavior on _outline { ThemeColorAnim {} }
+    Behavior on _outline {
+        ThemeColorAnim {}
+    }
     property color _outlineVariant: paletteData.adapter.outline_variant
-    Behavior on _outlineVariant { ThemeColorAnim {} }
+    Behavior on _outlineVariant {
+        ThemeColorAnim {}
+    }
     property color _shadow: paletteData.adapter.shadow
-    Behavior on _shadow { ThemeColorAnim {} }
+    Behavior on _shadow {
+        ThemeColorAnim {}
+    }
     property color _scrim: paletteData.adapter.scrim
-    Behavior on _scrim { ThemeColorAnim {} }
+    Behavior on _scrim {
+        ThemeColorAnim {}
+    }
 
     readonly property color primary: _primary
     property color onPrimary
@@ -355,6 +423,26 @@ Singleton {
         readonly property color scrimMiddle: Qt.rgba(0, 0, 0, 0.15)
         readonly property color scrimBottom: Qt.rgba(0, 0, 0, 0.78)
     }
+
+    // ── Opacità ──────────────────────────────────────────────────────────
+    readonly property QtObject opacity: QtObject {
+        // Elementi disattivati (valore M3).
+        readonly property real disabled: 0.38
+        // Testo secondario sopra un colore pieno (es. su primaryContainer).
+        readonly property real secondary: 0.8
+        // Suggerimenti e scorciatoie, ancora più tenui.
+        readonly property real hint: 0.65
+        // Velo scuro sopra un'immagine (es. matita sulla foto profilo).
+        readonly property real scrim: 0.45
+        // "State layer" M3: passaggio del mouse e pressione.
+        readonly property real hover: 0.08
+        readonly property real pressed: 0.10
+    }
+
+    // Quanto si rimpicciolisce un elemento mentre è premuto (feedback "fisico").
+    readonly property real pressedScale: 0.92
+    // Bordo sottile (contorni, anelli di selezione).
+    readonly property int borderWidth: 2
 
     // ── Pulsanti icona ────────────────────────────────────────────────────
     readonly property int iconButtonSize: 40

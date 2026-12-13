@@ -698,3 +698,23 @@ la sorgente solo dove la maschera è opaca: si ottiene un ritaglio di forma qual
 
 Alcune proprietà di base di `Item` (es. `right`, `left`) non si possono ridichiarare: dichiarare
 `property bool right` in un `Rectangle` impedisce il caricamento del file.
+
+---
+
+# Concetti introdotti in Fase 10
+
+## `LazyLoader`
+
+Come `Loader`, ma per finestre intere (Quickshell): con `active: false` la finestra non esiste proprio e non occupa
+memoria. Le impostazioni si creano quando le apri e si distruggono quando le chiudi.
+
+## `sourceSize` delle immagini
+
+Dice a Qt a che misura decodificare un'immagine. Senza, una foto 3000×2500 occupa ~30 MB in memoria anche se viene
+mostrata piccola. Paragone C: allocare il buffer della misura che serve, non di quella del file.
+
+## Perché le animazioni "costano"
+
+Finché un'animazione è in corso, Qt ridisegna la finestra a ogni aggiornamento dello schermo (qui 144 volte al
+secondo) e la manda al compositor. Un'animazione ferma non costa nulla. Per questo le animazioni della shell sono
+brevi e partono solo in risposta a qualcosa.
