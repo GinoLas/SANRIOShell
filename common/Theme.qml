@@ -1,0 +1,221 @@
+pragma Singleton
+// Il tema della shell: colori M3 del personaggio attivo + token di forma, spazio e testo.
+// Tutti i componenti prendono da qui i valori di design (mai numeri o colori scritti a mano).
+// I colori hanno un Behavior: quando cambia personaggio sfumano verso la nuova palette.
+
+import QtQuick
+import Quickshell
+
+Singleton {
+    id: root
+
+    // Scuro se forzato dalle impostazioni, oppure (in "auto") se lo prevede il personaggio.
+    readonly property bool dark: Settings.colorMode === "dark" || (Settings.colorMode === "auto" && Characters.darkMode)
+
+    PaletteData {
+        id: paletteData
+        characterId: Characters.currentId
+        dark: root.dark
+    }
+
+    // ── Ruoli colore Material 3 ────────────────────────────────────────────
+    // Ogni ruolo ha una copia interna "_ruolo" che si anima (Behavior) verso il valore
+    // della palette; la proprietà pubblica "ruolo" la rispecchia.
+    // Perché non un Behavior direttamente sul ruolo? In QML un nome "on" + Maiuscola
+    // (onPrimary…) viene letto come gestore di segnale: un Behavior o un valore iniziale
+    // su quelle proprietà non funzionano (il Behavior manda addirittura in crash il motore).
+    // Per questo i ruoli "on…" vengono collegati in Component.onCompleted.
+    property color _primary: paletteData.adapter.primary
+    Behavior on _primary { ThemeColorAnim {} }
+    property color _onPrimary: paletteData.adapter.on_primary
+    Behavior on _onPrimary { ThemeColorAnim {} }
+    property color _primaryContainer: paletteData.adapter.primary_container
+    Behavior on _primaryContainer { ThemeColorAnim {} }
+    property color _onPrimaryContainer: paletteData.adapter.on_primary_container
+    Behavior on _onPrimaryContainer { ThemeColorAnim {} }
+    property color _secondary: paletteData.adapter.secondary
+    Behavior on _secondary { ThemeColorAnim {} }
+    property color _onSecondary: paletteData.adapter.on_secondary
+    Behavior on _onSecondary { ThemeColorAnim {} }
+    property color _secondaryContainer: paletteData.adapter.secondary_container
+    Behavior on _secondaryContainer { ThemeColorAnim {} }
+    property color _onSecondaryContainer: paletteData.adapter.on_secondary_container
+    Behavior on _onSecondaryContainer { ThemeColorAnim {} }
+    property color _tertiary: paletteData.adapter.tertiary
+    Behavior on _tertiary { ThemeColorAnim {} }
+    property color _onTertiary: paletteData.adapter.on_tertiary
+    Behavior on _onTertiary { ThemeColorAnim {} }
+    property color _tertiaryContainer: paletteData.adapter.tertiary_container
+    Behavior on _tertiaryContainer { ThemeColorAnim {} }
+    property color _onTertiaryContainer: paletteData.adapter.on_tertiary_container
+    Behavior on _onTertiaryContainer { ThemeColorAnim {} }
+    property color _error: paletteData.adapter.error
+    Behavior on _error { ThemeColorAnim {} }
+    property color _onError: paletteData.adapter.on_error
+    Behavior on _onError { ThemeColorAnim {} }
+    property color _errorContainer: paletteData.adapter.error_container
+    Behavior on _errorContainer { ThemeColorAnim {} }
+    property color _onErrorContainer: paletteData.adapter.on_error_container
+    Behavior on _onErrorContainer { ThemeColorAnim {} }
+    property color _surface: paletteData.adapter.surface
+    Behavior on _surface { ThemeColorAnim {} }
+    property color _onSurface: paletteData.adapter.on_surface
+    Behavior on _onSurface { ThemeColorAnim {} }
+    property color _surfaceVariant: paletteData.adapter.surface_variant
+    Behavior on _surfaceVariant { ThemeColorAnim {} }
+    property color _onSurfaceVariant: paletteData.adapter.on_surface_variant
+    Behavior on _onSurfaceVariant { ThemeColorAnim {} }
+    property color _surfaceDim: paletteData.adapter.surface_dim
+    Behavior on _surfaceDim { ThemeColorAnim {} }
+    property color _surfaceBright: paletteData.adapter.surface_bright
+    Behavior on _surfaceBright { ThemeColorAnim {} }
+    property color _surfaceContainerLowest: paletteData.adapter.surface_container_lowest
+    Behavior on _surfaceContainerLowest { ThemeColorAnim {} }
+    property color _surfaceContainerLow: paletteData.adapter.surface_container_low
+    Behavior on _surfaceContainerLow { ThemeColorAnim {} }
+    property color _surfaceContainer: paletteData.adapter.surface_container
+    Behavior on _surfaceContainer { ThemeColorAnim {} }
+    property color _surfaceContainerHigh: paletteData.adapter.surface_container_high
+    Behavior on _surfaceContainerHigh { ThemeColorAnim {} }
+    property color _surfaceContainerHighest: paletteData.adapter.surface_container_highest
+    Behavior on _surfaceContainerHighest { ThemeColorAnim {} }
+    property color _inverseSurface: paletteData.adapter.inverse_surface
+    Behavior on _inverseSurface { ThemeColorAnim {} }
+    property color _inverseOnSurface: paletteData.adapter.inverse_on_surface
+    Behavior on _inverseOnSurface { ThemeColorAnim {} }
+    property color _inversePrimary: paletteData.adapter.inverse_primary
+    Behavior on _inversePrimary { ThemeColorAnim {} }
+    property color _outline: paletteData.adapter.outline
+    Behavior on _outline { ThemeColorAnim {} }
+    property color _outlineVariant: paletteData.adapter.outline_variant
+    Behavior on _outlineVariant { ThemeColorAnim {} }
+    property color _shadow: paletteData.adapter.shadow
+    Behavior on _shadow { ThemeColorAnim {} }
+    property color _scrim: paletteData.adapter.scrim
+    Behavior on _scrim { ThemeColorAnim {} }
+
+    readonly property color primary: _primary
+    property color onPrimary
+    readonly property color primaryContainer: _primaryContainer
+    property color onPrimaryContainer
+    readonly property color secondary: _secondary
+    property color onSecondary
+    readonly property color secondaryContainer: _secondaryContainer
+    property color onSecondaryContainer
+    readonly property color tertiary: _tertiary
+    property color onTertiary
+    readonly property color tertiaryContainer: _tertiaryContainer
+    property color onTertiaryContainer
+    readonly property color error: _error
+    property color onError
+    readonly property color errorContainer: _errorContainer
+    property color onErrorContainer
+    readonly property color surface: _surface
+    property color onSurface
+    readonly property color surfaceVariant: _surfaceVariant
+    property color onSurfaceVariant
+    readonly property color surfaceDim: _surfaceDim
+    readonly property color surfaceBright: _surfaceBright
+    readonly property color surfaceContainerLowest: _surfaceContainerLowest
+    readonly property color surfaceContainerLow: _surfaceContainerLow
+    readonly property color surfaceContainer: _surfaceContainer
+    readonly property color surfaceContainerHigh: _surfaceContainerHigh
+    readonly property color surfaceContainerHighest: _surfaceContainerHighest
+    readonly property color inverseSurface: _inverseSurface
+    readonly property color inverseOnSurface: _inverseOnSurface
+    readonly property color inversePrimary: _inversePrimary
+    readonly property color outline: _outline
+    readonly property color outlineVariant: _outlineVariant
+    readonly property color shadow: _shadow
+    readonly property color scrim: _scrim
+
+    Component.onCompleted: {
+        onPrimary = Qt.binding(() => _onPrimary);
+        onPrimaryContainer = Qt.binding(() => _onPrimaryContainer);
+        onSecondary = Qt.binding(() => _onSecondary);
+        onSecondaryContainer = Qt.binding(() => _onSecondaryContainer);
+        onTertiary = Qt.binding(() => _onTertiary);
+        onTertiaryContainer = Qt.binding(() => _onTertiaryContainer);
+        onError = Qt.binding(() => _onError);
+        onErrorContainer = Qt.binding(() => _onErrorContainer);
+        onSurface = Qt.binding(() => _onSurface);
+        onSurfaceVariant = Qt.binding(() => _onSurfaceVariant);
+    }
+
+    // ── Forma: raggi degli angoli (dp) ───────────────────────────────────
+    readonly property QtObject shape: QtObject {
+        readonly property int none: 0
+        readonly property int extraSmall: 4
+        readonly property int small: 8
+        readonly property int medium: 12
+        readonly property int large: 16
+        readonly property int largeIncreased: 20
+        readonly property int extraLarge: 28
+        readonly property int extraLargeIncreased: 32
+        readonly property int extraExtraLarge: 48
+        // "full" = pillola/cerchio: il raggio viene limitato a metà del lato più corto.
+        readonly property int full: 9999
+    }
+
+    // ── Spaziature (dp) ──────────────────────────────────────────────────
+    readonly property QtObject spacing: QtObject {
+        readonly property int xxs: 2
+        readonly property int xs: 4
+        readonly property int sm: 8
+        readonly property int md: 12
+        readonly property int lg: 16
+        readonly property int xl: 24
+        readonly property int xxl: 32
+    }
+
+    // ── Tipografia ───────────────────────────────────────────────────────
+    readonly property string fontFamily: "Roboto Flex"
+    // I titoli usano il font del personaggio, se ne definisce uno.
+    readonly property string titleFontFamily: Characters.font !== "" ? Characters.font : fontFamily
+    readonly property string iconFontFamily: "Material Symbols Rounded"
+
+    // Scala tipografica M3 (dimensioni in px logici).
+    readonly property QtObject font: QtObject {
+        readonly property int displayLarge: 57
+        readonly property int displayMedium: 45
+        readonly property int displaySmall: 36
+        readonly property int headlineLarge: 32
+        readonly property int headlineMedium: 28
+        readonly property int headlineSmall: 24
+        readonly property int titleLarge: 22
+        readonly property int titleMedium: 16
+        readonly property int titleSmall: 14
+        readonly property int bodyLarge: 16
+        readonly property int bodyMedium: 14
+        readonly property int bodySmall: 12
+        readonly property int labelLarge: 14
+        readonly property int labelMedium: 12
+        readonly property int labelSmall: 11
+    }
+
+    readonly property QtObject weight: QtObject {
+        readonly property int regular: Font.Normal
+        readonly property int medium: Font.Medium
+        readonly property int semibold: Font.DemiBold
+        readonly property int bold: Font.Bold
+    }
+
+    // ── Icone ────────────────────────────────────────────────────────────
+    readonly property QtObject icon: QtObject {
+        readonly property int small: 18
+        readonly property int medium: 22
+        readonly property int large: 28
+    }
+
+    // ── Barra ────────────────────────────────────────────────────────────
+    readonly property QtObject bar: QtObject {
+        readonly property int height: Settings.bar.height
+        // Distanza delle pill dal bordo superiore (verticale) e dai lati dello schermo.
+        readonly property int margin: root.spacing.xs
+        readonly property int sideMargin: root.spacing.sm
+        // Altezza di una pill: la barra meno i margini sopra e sotto.
+        readonly property int pillHeight: height - margin * 2
+        readonly property int gap: root.spacing.sm
+        readonly property int pillPadding: root.spacing.sm
+    }
+}

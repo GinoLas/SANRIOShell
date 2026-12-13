@@ -1,0 +1,58 @@
+pragma Singleton
+// Impostazioni utente, salvate in config/settings.json e applicate al volo.
+// Chi vuole cambiare un'impostazione assegna la proprietà (es. Settings.character = "kuromi"):
+// il JsonAdapter se ne accorge e riscrive il file. Se il file viene modificato a mano,
+// watchChanges lo ricarica e tutta la shell si aggiorna.
+
+import QtQuick
+import Quickshell
+import Quickshell.Io
+
+Singleton {
+    id: root
+
+    // Personaggio attivo (id di config/characters.json).
+    property alias character: adapter.character
+    // "auto" = segue il darkMode del personaggio; "light" / "dark" = forzato.
+    property alias colorMode: adapter.colorMode
+    // Riduce durate e toglie il rimbalzo a tutte le animazioni (vedi Motion).
+    property alias reduceMotion: adapter.reduceMotion
+    property alias bar: adapter.bar
+    property alias clock: adapter.clock
+
+    // true dopo la prima lettura: evita di applicare valori di default "provvisori".
+    readonly property bool loaded: file.loaded
+
+    FileView {
+        id: file
+
+        path: Quickshell.shellPath("config/settings.json")
+        // Il file mancante è un caso previsto (primo avvio): niente warning nel log.
+        printErrors: false
+        watchChanges: true
+        onFileChanged: reload()
+        // Ogni modifica fatta dalla shell viene scritta subito su disco.
+        onAdapterUpdated: writeAdapter()
+        // Primo avvio: il file non esiste ancora → lo creiamo con i valori di default.
+        onLoadFailed: error => {
+            if (error === FileViewError.FileNotFound)
+                writeAdapter();
+        }
+
+        JsonAdapter {
+            id: adapter
+
+            property string character: "my-melody"
+            property string colorMode: "auto"
+            property bool reduceMotion: false
+
+            property JsonObject bar: JsonObject {
+                property int height: 44
+            }
+
+            property JsonObject clock: JsonObject {
+                property bool use24h: true
+            }
+        }
+    }
+}

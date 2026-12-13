@@ -1,0 +1,28 @@
+{
+  "characters": [
+    {
+      "id": "my-melody",
+      "name": "My Melody",
+      "seedColor": "#F4A6C4",
+      "darkMode": false,
+      "shape": "flower",
+      "scheme": "scheme-tonal-spot"
+    },
+    {
+      "id": "cinnamoroll",
+      "name": "Cinnamoroll",
+      "seedColor": "#8CCBF2",
+      "darkMode": false,
+      "shape": "cookie9",
+      "scheme": "scheme-tonal-spot"
+    },
+    {
+      "id": "kuromi",
+      "name": "Kuromi",
+      "seedColor": "#7B4FB5",
+      "darkMode": true,
+      "shape": "burst",
+      "scheme": "scheme-tonal-spot"
+    }
+  ]
+}

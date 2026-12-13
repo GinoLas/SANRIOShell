@@ -1,19 +1,21 @@
 // Punto d'ingresso della shell.
 // Qui si istanziano soltanto i moduli: tutta la logica vive in common/, services/,
-// components/ e modules/. In Fase 0 la shell è volutamente vuota.
+// components/ e modules/.
 //@ pragma UseQApplication
 
 import QtQuick
 import Quickshell
-import Quickshell.Io
+import qs.modules
+import qs.modules.bar
 
 ShellRoot {
-    // Canale IPC di diagnostica: `qs ipc call shell ping` deve rispondere "pong".
-    IpcHandler {
-        target: "shell"
+    // Una barra per ogni monitor: Variants crea un BarWindow per ogni elemento del
+    // modello (gli schermi) e lo distrugge se il monitor viene scollegato.
+    Variants {
+        model: Quickshell.screens
 
-        function ping(): string {
-            return "pong";
-        }
+        BarWindow {}
     }
+
+    ShellIpc {}
 }

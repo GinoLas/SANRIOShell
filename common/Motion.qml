@@ -1,0 +1,36 @@
+pragma Singleton
+// Preset di movimento Material 3 Expressive, usati da tutta la shell.
+// "Spatial" = posizioni e dimensioni: curve con overshoot (effetto molla, leggero rimbalzo).
+// "Effects" = colori e opacità: nessun rimbalzo.
+// Le curve sono i token ufficiali M3 Expressive espressi come cubic-bezier; con
+// Settings.reduceMotion le durate si accorciano e il rimbalzo sparisce.
+
+import QtQuick
+import Quickshell
+
+Singleton {
+    id: root
+
+    readonly property bool reduced: Settings.reduceMotion
+    // Con "Riduci animazioni" tutto dura una frazione e senza overshoot.
+    readonly property real factor: reduced ? 0.25 : 1.0
+
+    // Durate (ms).
+    readonly property int spatialFastDuration: Math.round(350 * factor)
+    readonly property int spatialDefaultDuration: Math.round(500 * factor)
+    readonly property int spatialSlowDuration: Math.round(650 * factor)
+    readonly property int effectsFastDuration: Math.round(150 * factor)
+    readonly property int effectsDefaultDuration: Math.round(200 * factor)
+    readonly property int effectsSlowDuration: Math.round(300 * factor)
+    // Cambio di personaggio: una dissolvenza di colori lunga e morbida, ben visibile.
+    readonly property int themeDuration: Math.round(800 * factor)
+
+    // Curve bezier nel formato di Easing.BezierSpline: [x1, y1, x2, y2, 1, 1].
+    // Valori y > 1 = la curva supera la destinazione e torna indietro (la "molla").
+    readonly property list<real> spatialFastCurve: reduced ? effectsCurve : [0.42, 1.67, 0.21, 0.90, 1, 1]
+    readonly property list<real> spatialDefaultCurve: reduced ? effectsCurve : [0.38, 1.21, 0.22, 1.00, 1, 1]
+    readonly property list<real> spatialSlowCurve: reduced ? effectsCurve : [0.39, 1.29, 0.35, 0.98, 1, 1]
+    readonly property list<real> effectsCurve: [0.34, 0.80, 0.34, 1.00, 1, 1]
+    // Standard emphasized (decelerate): per le transizioni lunghe di colore.
+    readonly property list<real> emphasizedCurve: [0.05, 0.7, 0.1, 1.0, 1, 1]
+}

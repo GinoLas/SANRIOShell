@@ -27,3 +27,4 @@ cache/
 *.pem
 .env
 secrets*
+!assets/characters/*/.gitkeep
