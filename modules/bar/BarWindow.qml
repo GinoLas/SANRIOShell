@@ -1,9 +1,15 @@
-// La finestra della barra: una per monitor (creata da shell.qml con Variants).
-// È una "layer surface" Wayland ancorata in alto; trasparente, così si vedono solo le pill.
-// exclusiveZone riserva lo spazio: le finestre di Hyprland non finiscono sotto la barra
-// (un po' meno dell'altezza: vedi Theme.bar.exclusiveZone).
+// La finestra della barra E dei pannelli che si espandono dalla barra: una per monitor.
+// È alta quanto lo schermo ma quasi tutta trasparente. Tre accorgimenti la rendono
+// "invisibile" quando serve:
+//  - exclusiveZone riserva solo la fascia della barra (le finestre non ci finiscono sotto);
+//  - la maschera di input (mask) copre solo le pill e i pannelli: altrove i clic passano
+//    alle finestre sotto;
+//  - con un pannello aperto, HyprlandFocusGrab dà tastiera e focus alla finestra e la
+//    avvisa quando clicchi fuori (→ chiude il pannello).
+// Perché così: docs/ARCHITETTURA.md, sezione "Espansione dalla barra".
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.common
 
@@ -12,6 +18,7 @@ PanelWindow {
 
     // Fornito da Variants: lo schermo su cui sta questa barra.
     required property ShellScreen modelData
+    readonly property bool panelOpen: GlobalStates.openPanel !== "" && GlobalStates.panelScreen === modelData
 
     screen: modelData
     anchors {
@@ -19,12 +26,37 @@ PanelWindow {
         left: true
         right: true
     }
-    implicitHeight: Theme.bar.height
+    // Non ancoriamo anche il fondo: ancorata a tutti e quattro i lati la zona esclusiva
+    // verrebbe ignorata. L'altezza la diamo noi.
+    implicitHeight: modelData.height
     exclusiveZone: Theme.bar.exclusiveZone
     color: "transparent"
     WlrLayershell.namespace: "quickshell:bar"
+    // La tastiera serve solo a pannello aperto (Esc, frecce…), mai a barra "a riposo".
+    WlrLayershell.keyboardFocus: panelOpen ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+
+    // Solo questi tre gruppi ricevono il mouse; seguono le misure (anche durante l'animazione).
+    mask: Region {
+        Region {
+            item: bar.leftGroup
+        }
+        Region {
+            item: bar.centerGroup
+        }
+        Region {
+            item: bar.rightGroup
+        }
+    }
+
+    HyprlandFocusGrab {
+        windows: [root]
+        active: root.panelOpen
+        onCleared: GlobalStates.close()
+    }
 
     Bar {
+        id: bar
+
         anchors.fill: parent
         screen: root.modelData
     }

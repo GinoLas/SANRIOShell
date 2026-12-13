@@ -1,6 +1,6 @@
-// Contenuto della barra: tre gruppi di pill (sinistra, centro, destra).
-// È un semplice Item, separato dalla finestra (BarWindow), così in Fase 3 potrà essere
-// spostato dentro la finestra più grande che ospita anche i pannelli espandibili.
+// Contenuto della barra: tre gruppi di pill (sinistra, centro, destra) allineati in alto.
+// Le pill espandibili crescono verso il basso diventando pannelli; crescendo in larghezza
+// spingono le vicine (le Row ricalcolano le posizioni a ogni fotogramma dell'animazione).
 import QtQuick
 import Quickshell
 import qs.common
@@ -9,11 +9,23 @@ Item {
     id: root
 
     required property ShellScreen screen
+    // Esposti per la maschera di input di BarWindow.
+    readonly property alias leftGroup: left
+    readonly property alias centerGroup: center
+    readonly property alias rightGroup: right
+    // Un pannello non può superare questa altezza (resta un margine dal fondo dello schermo).
+    readonly property real maxPanelHeight: height - Theme.bar.margin - Theme.panel.screenMargin
+
+    // Esc chiude il pannello aperto: arriva qui risalendo dal pannello che ha il focus.
+    Keys.onEscapePressed: GlobalStates.close()
 
     Row {
+        id: left
+
         anchors.left: parent.left
         anchors.leftMargin: Theme.bar.sideMargin
-        anchors.verticalCenter: parent.verticalCenter
+        anchors.top: parent.top
+        anchors.topMargin: Theme.bar.margin
         spacing: Theme.bar.gap
 
         CharacterButton {}
@@ -24,28 +36,34 @@ Item {
     }
 
     // Centro: qui arriverà la pill della musica (Fase 4).
-    Item {
+    Row {
         id: center
 
-        anchors.centerIn: parent
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: parent.top
+        anchors.topMargin: Theme.bar.margin
+        spacing: Theme.bar.gap
     }
 
     Row {
+        id: right
+
         anchors.right: parent.right
         anchors.rightMargin: Theme.bar.sideMargin
-        anchors.verticalCenter: parent.verticalCenter
+        anchors.top: parent.top
+        anchors.topMargin: Theme.bar.margin
         spacing: Theme.bar.gap
 
-        TrayPill {
-            anchors.verticalCenter: parent.verticalCenter
-        }
+        TrayPill {}
 
         StatusPill {
-            anchors.verticalCenter: parent.verticalCenter
+            screen: root.screen
+            maxPanelHeight: root.maxPanelHeight
         }
 
         ClockPill {
-            anchors.verticalCenter: parent.verticalCenter
+            screen: root.screen
+            maxPanelHeight: root.maxPanelHeight
         }
     }
 }

@@ -40,7 +40,10 @@ Scope {
         target: "panel"
 
         function toggle(name: string): void {
-            GlobalStates.toggle(name);
+            GlobalStates.toggle(name, null);
+        }
+        function open(name: string): void {
+            GlobalStates.open(name, null);
         }
 
         function close(): void {

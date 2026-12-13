@@ -207,6 +207,30 @@ Singleton {
         readonly property int large: 28
     }
 
+    // ── Pannelli espansi dalla barra ───────────────────────────────────────
+    readonly property QtObject panel: QtObject {
+        readonly property int padding: root.spacing.lg
+        readonly property int radius: root.shape.extraLarge
+        // Spazio verticale tra le sezioni di un pannello.
+        readonly property int sectionGap: root.spacing.lg
+        // Distanza minima del pannello dal fondo dello schermo.
+        readonly property int screenMargin: root.spacing.xl
+    }
+
+    // ── Slider M3 Expressive ──────────────────────────────────────────────
+    readonly property QtObject slider: QtObject {
+        readonly property int trackHeight: 40
+        readonly property int handleWidth: 4
+        readonly property int handlePressedWidth: 2
+        readonly property int handleGap: 6
+        readonly property int trackRadius: root.shape.medium
+        // Angoli "interni", vicino alla maniglia: piccoli, per il contrasto di forma Expressive.
+        readonly property int innerRadius: root.shape.extraSmall / 2
+    }
+
+    // ── Pulsanti icona ────────────────────────────────────────────────────
+    readonly property int iconButtonSize: 40
+
     // ── OSD (volume / luminosità) ───────────────────────────────────────
     readonly property QtObject osd: QtObject {
         readonly property int width: 56

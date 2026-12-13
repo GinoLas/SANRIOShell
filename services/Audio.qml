@@ -22,6 +22,13 @@ Singleton {
     readonly property real maxVolume: 1.0
     readonly property real step: 0.05
 
+    readonly property real micVolume: source?.audio?.volume ?? 0
+
+    // Dispositivi di uscita (casse, cuffie…): nodi "veri" (non stream) che ricevono audio.
+    readonly property list<PwNode> sinks: Pipewire.nodes.values.filter(n => !n.isStream && n.isSink && n.audio)
+    // App che stanno producendo audio: stream che emettono audio verso un dispositivo.
+    readonly property list<PwNode> appStreams: Pipewire.nodes.values.filter(n => n.isStream && !n.isSink && n.audio)
+
     readonly property string icon: muted || volume <= 0.001 ? "volume_off" : volume < 0.34 ? "volume_mute" : volume < 0.67 ? "volume_down" : "volume_up"
     readonly property string micIcon: micMuted ? "mic_off" : "mic"
 
@@ -39,6 +46,36 @@ Singleton {
         setVolume(volume + delta);
     }
 
+    function setMicVolume(value: real): void {
+        if (source?.audio)
+            source.audio.volume = Math.max(0, Math.min(1, value));
+    }
+
+    function setStreamVolume(node: PwNode, value: real): void {
+        if (node?.audio)
+            node.audio.volume = Math.max(0, Math.min(maxVolume, value));
+    }
+
+    // Cambia il dispositivo di uscita predefinito (come sceglierlo in pavucontrol).
+    function setDefaultSink(node: PwNode): void {
+        Pipewire.preferredDefaultAudioSink = node;
+    }
+
+    // Nome leggibile di un nodo: per le app il nome dell'applicazione.
+    function nodeName(node: PwNode): string {
+        return node?.properties["application.name"] ?? node?.description ?? node?.nickname ?? node?.name ?? "";
+    }
+
+    // Icona Material per un dispositivo di uscita, dedotta dal nome.
+    function deviceIcon(node: PwNode): string {
+        const d = (node?.description ?? "").toLowerCase() + (node?.name ?? "").toLowerCase();
+        if (/headphone|headset|cuffi|bluez/.test(d))
+            return "headphones";
+        if (/hdmi|displayport|monitor/.test(d))
+            return "tv";
+        return "speaker";
+    }
+
     function toggleMute(): void {
         if (sink?.audio)
             sink.audio.muted = !sink.audio.muted;
@@ -51,6 +88,6 @@ Singleton {
 
     // Senza tracker Pipewire non invia volume e muto dei nodi (risparmio di risorse).
     PwObjectTracker {
-        objects: [root.sink, root.source]
+        objects: [root.sink, root.source, ...root.sinks, ...root.appStreams]
     }
 }

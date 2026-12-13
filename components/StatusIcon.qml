@@ -13,6 +13,8 @@ Item {
     property real fill: 0
 
     signal clicked
+    // Clic centrale o destro.
+    signal secondaryClicked
     // +1 = rotellina in su, -1 = in giù (una tacca alla volta).
     signal scrolled(int steps)
 
@@ -67,8 +69,9 @@ Item {
 
         anchors.fill: parent
         hoverEnabled: true
+        acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
         cursorShape: Qt.PointingHandCursor
-        onClicked: root.clicked()
+        onClicked: event => event.button === Qt.LeftButton ? root.clicked() : root.secondaryClicked()
     }
 
     // Stessa logica dei workspace: si consumano tutte le tacche intere accumulate.

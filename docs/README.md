@@ -8,9 +8,10 @@ launcher, lockscreen… a tema con personaggi Sanrio e lo stile *Material 3 Expr
 - **Automaticamente** all'avvio di Hyprland, grazie a `~/.config/hypr/shell.lua`.
 - **A mano**, da terminale (utile per vedere il log in diretta):
   ```bash
-  qs -p ~/.config/quickshell
+  qs -p ~/.config/quickshell --log-rules "qt.qpa.wayland.textinput.warning=false"
   ```
-- **Riavviarla:** `qs kill -p ~/.config/quickshell && qs -p ~/.config/quickshell -d`
+  (il `--log-rules` nasconde un avviso innocuo di Qt che compare quando si apre un pannello).
+- **Riavviarla:** `qs kill -p ~/.config/quickshell && qs -p ~/.config/quickshell -d --log-rules "qt.qpa.wayland.textinput.warning=false"`
   (`-d` la stacca dal terminale).
 - **Vedere il log** di un'istanza già avviata: `qs log -p ~/.config/quickshell`
 - **Provare che risponda:** `qs ipc call shell ping` → deve stampare `pong`.

@@ -1,14 +1,24 @@
-// Pill con ora e data, all'estrema destra della barra.
+// Pill con ora e data, all'estrema destra della barra. Clic = si espande nel calendario.
 // SystemClock con precisione ai minuti: la shell si "sveglia" solo una volta al minuto.
 import QtQuick
 import Quickshell
 import qs.common
 import qs.components
+import qs.modules.panels
 
-Pill {
+ExpandingPill {
     id: root
 
+    required property ShellScreen screen
+
+    expanded: GlobalStates.isOpen("calendar", screen)
+    anchorSide: "right"
+    hoverable: true
     padding: Theme.spacing.md
+    panel: Component {
+        CalendarPanel {}
+    }
+    onPillClicked: GlobalStates.toggle("calendar", screen)
 
     SystemClock {
         id: clock

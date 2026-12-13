@@ -15,12 +15,24 @@ Singleton {
 
     // Nome del pannello aperto ("" = nessuno). Es. "calendar", "audio", "quicksettings".
     property string openPanel: ""
+    // Schermo su cui il pannello è aperto: ogni barra mostra solo i pannelli del proprio.
+    property ShellScreen panelScreen: null
 
-    function toggle(panel: string): void {
-        openPanel = openPanel === panel ? "" : panel;
+    function isOpen(panel: string, screen: ShellScreen): bool {
+        return openPanel === panel && panelScreen === screen;
     }
 
-    function open(panel: string): void {
+    // screen = null → monitor col focus (es. da tastiera / IPC).
+    function toggle(panel: string, screen: ShellScreen): void {
+        const target = screen ?? focusedScreen;
+        if (openPanel === panel && panelScreen === target)
+            close();
+        else
+            open(panel, target);
+    }
+
+    function open(panel: string, screen: ShellScreen): void {
+        panelScreen = screen ?? focusedScreen;
         openPanel = panel;
     }
 
