@@ -1,0 +1,87 @@
+// Intestazione dei quick settings: foto profilo e nome dell'utente, stato della batteria,
+// pulsante del menu sessione. Clic sulla parte vuota = chiudi (come ogni intestazione).
+import QtQuick
+import qs.common
+import qs.components
+import qs.services
+
+Item {
+    id: root
+
+    readonly property string batteryText: {
+        if (!Battery.available)
+            return "";
+        let s = `Batteria ${Math.round(Battery.percentage * 100)}%`;
+        if (Battery.full)
+            return s + " · carica";
+        if (Battery.charging)
+            return s + (Battery.timeToFull > 0 ? ` · piena tra ${Battery.formatDuration(Battery.timeToFull)}` : " · in carica");
+        if (Battery.timeToEmpty > 0)
+            return s + ` · ${Battery.formatDuration(Battery.timeToEmpty)} rimanenti`;
+        return s;
+    }
+
+    implicitHeight: avatar.height
+
+    MouseArea {
+        anchors.fill: parent
+        cursorShape: Qt.PointingHandCursor
+        onClicked: GlobalStates.close()
+    }
+
+    // Clic sull'avatar: in Fase 9 aprirà le impostazioni dell'account.
+    UserAvatar {
+        id: avatar
+
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+    }
+
+    Column {
+        anchors.left: avatar.right
+        anchors.leftMargin: Theme.spacing.md
+        anchors.right: power.left
+        anchors.rightMargin: Theme.spacing.sm
+        anchors.verticalCenter: parent.verticalCenter
+
+        StyledText {
+            width: parent.width
+            text: User.displayName
+            elide: Text.ElideRight
+            font.family: Theme.titleFontFamily
+            font.pixelSize: Theme.font.titleLarge
+            font.weight: Theme.weight.bold
+        }
+
+        Row {
+            visible: root.batteryText !== ""
+            spacing: Theme.spacing.xs
+
+            MaterialIcon {
+                anchors.verticalCenter: parent.verticalCenter
+                icon: Battery.icon
+                fill: 1
+                size: Theme.icon.small
+                color: Battery.low ? Theme.error : Theme.onSurfaceVariant
+            }
+
+            StyledText {
+                anchors.verticalCenter: parent.verticalCenter
+                text: root.batteryText
+                color: Battery.low ? Theme.error : Theme.onSurfaceVariant
+                font.pixelSize: Theme.font.bodyMedium
+            }
+        }
+    }
+
+    // Menu sessione: arriva in Fase 8, per ora disattivato.
+    IconButton {
+        id: power
+
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        icon: "power_settings_new"
+        opacity: 0.38
+        enabled: false
+    }
+}

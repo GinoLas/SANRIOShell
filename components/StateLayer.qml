@@ -9,6 +9,11 @@ Rectangle {
 
     anchors.fill: parent
     radius: parent.radius ?? 0
+    // Genitori con angoli diversi (gruppi di pulsanti connessi): si copiano uno per uno.
+    topLeftRadius: parent.topLeftRadius ?? radius
+    topRightRadius: parent.topRightRadius ?? radius
+    bottomLeftRadius: parent.bottomLeftRadius ?? radius
+    bottomRightRadius: parent.bottomRightRadius ?? radius
     color: Theme.onSurface
     // Opacità ufficiali M3: 8% hover, 10% pressed.
     opacity: pressed ? 0.10 : hovered ? 0.08 : 0

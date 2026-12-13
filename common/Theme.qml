@@ -229,6 +229,21 @@ Singleton {
     }
 
     // ── Musica ────────────────────────────────────────────────────────────
+    // Quick settings e pagine collegate (Suono, Wi-Fi, Bluetooth): stessa larghezza, così
+    // passando da una pagina all'altra cambia solo l'altezza.
+    readonly property QtObject quickSettings: QtObject {
+        readonly property int width: 380
+        readonly property int tileHeight: 68
+        readonly property int tileIconSize: 40
+        readonly property int avatarSize: 48
+        readonly property int rowHeight: 56
+        // Altezza massima delle liste (reti, dispositivi) prima di scorrere.
+        readonly property int listMaxHeight: 320
+        readonly property int switchWidth: 52
+        readonly property int switchHeight: 32
+        readonly property int fieldHeight: 48
+    }
+
     readonly property QtObject media: QtObject {
         // Larghezza del contenuto del pannello (la copertina grande è quadrata e la riempie).
         readonly property int panelWidth: 340

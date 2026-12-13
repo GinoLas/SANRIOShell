@@ -1,4 +1,5 @@
-// Pannello Suono e luminosità: si espande dalla pill degli indicatori.
+// Pagina Suono e luminosità dei quick settings (si apre dalla freccia del volume o cliccando
+// l'icona del volume nella barra).
 // Volume e muto dell'uscita, microfono, luminosità, dispositivo di uscita, volume per app.
 import QtQuick
 import qs.common
@@ -8,7 +9,7 @@ import qs.services
 Item {
     id: root
 
-    implicitWidth: 360
+    implicitWidth: Theme.quickSettings.width
     implicitHeight: content.implicitHeight
 
     Column {
@@ -22,6 +23,8 @@ Item {
             width: parent.width
             title: "Suono"
             subtitle: Audio.muted ? "Audio disattivato" : `Volume al ${Math.round(Audio.volume * 100)}%`
+            showBack: true
+            onBackClicked: GlobalStates.open("quicksettings", GlobalStates.panelScreen)
             onClicked: GlobalStates.close()
         }
 

@@ -20,6 +20,8 @@ Singleton {
     property alias bar: adapter.bar
     property alias clock: adapter.clock
     property alias media: adapter.media
+    property alias nightLight: adapter.nightLight
+    property alias notifications: adapter.notifications
 
     // true dopo la prima lettura: evita di applicare valori di default "provvisori".
     readonly property bool loaded: file.loaded
@@ -58,6 +60,17 @@ Singleton {
             property JsonObject media: JsonObject {
                 // "classic" = copertina sopra e controlli sotto; "immersive" = copertina a tutto pannello.
                 property string layout: "classic"
+            }
+
+            property JsonObject nightLight: JsonObject {
+                property bool enabled: false
+                // Temperatura colore in kelvin (6500 = neutro; più basso = più caldo).
+                property int temperature: 4000
+            }
+
+            property JsonObject notifications: JsonObject {
+                // Non disturbare: lo userà il centro notifiche (Fase 6).
+                property bool doNotDisturb: false
             }
         }
     }

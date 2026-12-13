@@ -132,4 +132,48 @@ Scope {
             return Media.hasPlayer ? `${Media.playerName(Media.active)}: ${Media.title} — ${Media.artist} (${Media.isPlaying ? "▶" : "⏸"})` : "nessun lettore";
         }
     }
+
+    IpcHandler {
+        target: "network"
+
+        function toggleWifi(): void {
+            NetworkService.toggleWifi();
+        }
+        function get(): string {
+            return `${NetworkService.statusText} (wifi ${NetworkService.wifiEnabled ? "on" : "off"}, ${NetworkService.networks.length} reti)`;
+        }
+    }
+
+    IpcHandler {
+        target: "bluetooth"
+
+        function toggle(): void {
+            BluetoothService.toggle();
+        }
+        function get(): string {
+            return `${BluetoothService.statusText} (disponibile: ${BluetoothService.available})`;
+        }
+    }
+
+    IpcHandler {
+        target: "nightlight"
+
+        function toggle(): void {
+            NightLight.toggle();
+        }
+        function get(): string {
+            return NightLight.enabled ? `on ${NightLight.temperature}K` : "off";
+        }
+    }
+
+    IpcHandler {
+        target: "dnd"
+
+        function toggle(): void {
+            Settings.notifications.doNotDisturb = !Settings.notifications.doNotDisturb;
+        }
+        function get(): bool {
+            return Settings.notifications.doNotDisturb;
+        }
+    }
 }
