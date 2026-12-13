@@ -206,3 +206,19 @@ focus da tastiera e `Keys`, `Region` legata a un item, `WlrLayershell.keyboardFo
   dall'utente. I dispositivi memorizzati vengono anche segnati come fidati alla connessione.
 - *Richiesta utente:* sezioni "memorizzate / disponibili" nel Wi-Fi; nel Bluetooth "associati" → "memorizzati".
 - Avviso "discovery already in progress" dopo un ricaricamento: si cambia la ricerca solo se serve.
+
+## Tra Fase 5 e 6 — Angolo dei temi e sfondi (2026-12-13, richiesta dell'utente)
+
+**Fatto**
+- La pill del personaggio diventa l'"angolo dei temi": pannello con griglia dei personaggi e griglia degli sfondi
+  di `~/Pictures/Wallpapers`, più il pulsante "Sfondo del personaggio" (`assets/characters/<id>/wallpaper.*`).
+- Servizio `Wallpaper` con hyprpaper; scelta salvata e riapplicata all'avvio; notifica se il personaggio non ha uno sfondo.
+- `SUPER + .` (era previsto per la Fase 9 come "cambia personaggio"). Rotellina sulla pill = cambia personaggio.
+
+**Problemi e soluzioni**
+- *La cartella è `~/Pictures/Wallpapers`* (W maiuscola), non `wallpapers`.
+- *hyprpaper ignorava il cambio:* `hyprctl hyprpaper wallpaper ",file,cover"` (monitor vuoto) risponde ok ma non fa
+  nulla in hyprpaper 0.8.5; si indica ogni monitor per nome. Scoperto perché l'utente aveva già scelto uno sfondo
+  dal pannello e `listactive` mostrava ancora quello vecchio.
+- Notifica verificata con `makoctl list`.
+- `hyprpaper.conf` non è stato toccato (regola: in `~/.config/hypr/` solo `shell.lua`).

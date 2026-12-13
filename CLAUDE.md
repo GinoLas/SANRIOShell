@@ -41,6 +41,8 @@ Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "
 - `Behavior` su una proprietà `readonly` = errore di caricamento: la shell non parte (la barra sparisce!). Riavviare subito dopo il fix.
 - Quickshell non registra un agente BlueZ: `BluetoothService` usa `bluetoothctl` come agente (sì solo per 60 s dopo un pair chiesto dall'utente).
 - `Quickshell.Bluetooth` si aggancia a BlueZ solo all'avvio: se `bluetooth.service` parte dopo la shell, serve riavviare qs.
+- hyprpaper 0.8: `hyprctl hyprpaper wallpaper` col monitor vuoto risponde ok ma non cambia nulla: un comando per monitor.
+- Sfondi in `~/Pictures/Wallpapers` (W maiuscola); scelta in `settings.json` → `wallpaper.{mode,path}`.
 - Monitor eDP-1 scalato 1.2: coordinate `grim -g` logiche (1600×900).
 - Pagine della pill di stato (`quicksettings`/`wifi`/`bluetooth`/`audio`) = valori di `openPanel` gestiti da `StatusPanel`.
 - Singleton creati al primo accesso: il primo `qs ipc call … get` può restituire valori di default.
@@ -49,7 +51,7 @@ Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "
 `common/`: `Theme` (colori M3 animati + token shape/spacing/font/weight/icon/bar), `Motion` + `SpatialAnim`/`EffectAnim`/`ColorAnim`,
 `Settings` (config/settings.json), `Characters`, `GlobalStates` (`openPanel`). `components/`: `Pill`, `StateLayer`, `StyledText`,
 `MaterialIcon`, `MaterialShape`, `CharacterAvatar`. IPC tutto in `modules/ShellIpc.qml`.
-`services/`: `Workspaces`, `PaletteGenerator`, `Audio`, `Brightness`, `Battery`, `PowerProfile`, `Media`, `NetworkService`, `BluetoothService`, `NightLight`, `User`. `modules/media/`: pill e pannello musica. `modules/osd/`: OSD (layer Overlay, mask vuota).
+`services/`: `Workspaces`, `PaletteGenerator`, `Audio`, `Brightness`, `Battery`, `PowerProfile`, `Media`, `NetworkService`, `BluetoothService`, `NightLight`, `User`. `modules/media/`: pill e pannello musica. `modules/themes/`: angolo dei temi (personaggi + sfondi, servizio `Wallpaper`). `modules/osd/`: OSD (layer Overlay, mask vuota).
 Schermo col focus: `GlobalStates.focusedScreen`.
 **Pannelli:** `components/ExpandingPill.qml` (pill → pannello animando `progress`); `BarWindow` = finestra a tutto schermo
 con `mask` sui gruppi di pill, `HyprlandFocusGrab`, `keyboardFocus` OnDemand a pannello aperto. Stato: `GlobalStates.openPanel`

@@ -121,3 +121,10 @@ delle sue pagine; `StatusPanel` carica la pagina con un `Loader` e anima l'altez
 Servizi di sistema nuovi, tutti con moduli nativi (niente parsing di `nmcli`/`bluetoothctl`):
 `NetworkService` (Quickshell.Networking → NetworkManager), `BluetoothService` (Quickshell.Bluetooth → BlueZ),
 `NightLight` (processo `hyprsunset`), `User` (`getent` + `~/.face`).
+
+## Sfondi (tra Fase 5 e 6)
+
+Lo sfondo resta disegnato da **hyprpaper** (già in uso): la shell gli dice solo quale immagine mostrare
+(`services/Wallpaper.qml`, via `hyprctl hyprpaper`). Alternativa scartata: disegnare lo sfondo in una finestra
+Quickshell sul layer Background, che permetterebbe transizioni animate ma duplicherebbe hyprpaper (che l'utente avvia
+da `hyprland.lua`, file che non tocchiamo). Si può riconsiderare nella Fase 10 (rifinitura).

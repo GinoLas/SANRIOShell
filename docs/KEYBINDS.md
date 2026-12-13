@@ -27,7 +27,7 @@ Nota: i tasti multimediali `XF86Audio*` / `XF86MonBrightness*` sono già definit
 | Pannello Wi-Fi | `SUPER + W` | 5 | ✅ |
 | Pannello Bluetooth | `SUPER + B` | 5 | ✅ |
 | Menu della shell | `SUPER + ,` | 9 | — |
-| Cambia personaggio | `SUPER + .` | 9 | — |
+| Angolo dei temi (personaggi e sfondi) | `SUPER + .` | 5½ | ✅ |
 | Menu sessione | `SUPER + Esc` | 8 | — |
 | Blocca schermo | `SUPER + L` | 8 | — |
 | Cronologia appunti | `SUPER + SHIFT + V` | 7 | — |
@@ -50,7 +50,7 @@ Funzionano anche a schermo bloccato e si ripetono tenendo premuto.
 
 | Dove | Azione | Effetto |
 |---|---|---|
-| Icona del personaggio | clic | personaggio successivo |
+| Icona del personaggio | clic / rotellina | angolo dei temi / personaggio successivo-precedente |
 | Pill dei workspace | clic su un pallino | vai a quel workspace |
 | Pill dei workspace | rotellina su / giù | workspace successivo / precedente |
 | Icona volume | rotellina / clic / clic centrale o destro | volume ±5% / pannello Suono / muto |

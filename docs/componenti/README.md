@@ -12,3 +12,4 @@ Un documento per ogni modulo della shell.
 | [pannelli.md](pannelli.md) — pannelli Suono e Calendario | 3 |
 | [musica.md](musica.md) — pill e pannello della musica | 4 |
 | [quicksettings.md](quicksettings.md) — quick settings, Wi-Fi, Bluetooth | 5 |
+| [temi.md](temi.md) — angolo dei temi: personaggi e sfondi | 5½ |

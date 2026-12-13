@@ -5,7 +5,7 @@ Una barra in alto **su ogni monitor**, fatta di pill separate che "galleggiano" 
 
 | Posizione | Pill | Interazione |
 |---|---|---|
-| sinistra | **Personaggio** (`CharacterButton`) | clic = personaggio successivo, con transizione dei colori |
+| sinistra | **Angolo dei temi** (`ThemePill`): vedi [temi.md](temi.md) | clic = pannello personaggi e sfondi, rotellina = cambia personaggio |
 | sinistra | **Workspace** (`WorkspacesPill` + `WorkspaceSlot`) | clic = vai al workspace; rotellina su = successivo, giù = precedente (non ricomincia dal fondo; in su, dopo l'ultimo workspace con finestre, ne crea **uno** nuovo) |
 | centro | **Musica** (`MediaPill`): vedi [musica.md](musica.md) | clic, rotellina, clic centrale |
 | destra | **Tray** e **indicatori** (rete, Bluetooth, volume, luminosità, batteria): vedi [indicatori.md](indicatori.md); si espandono nei [quick settings](quicksettings.md) | rotellina, clic |
@@ -16,7 +16,7 @@ Una barra in alto **su ogni monitor**, fatta di pill separate che "galleggiano" 
 |---|---|
 | `BarWindow.qml` | La finestra (`PanelWindow`) ancorata in alto, trasparente, con `exclusiveZone` |
 | `Bar.qml` | Il contenuto: tre gruppi di pill. Separato dalla finestra per poterlo spostare in Fase 3 |
-| `CharacterButton.qml` | Pill del personaggio: morphing del raggio alla pressione, "pop" al cambio |
+| `../themes/ThemePill.qml` | Pill del personaggio (angolo dei temi): "pop" al cambio, rotellina |
 | `WorkspacesPill.qml` | Pallini dei workspace e indicatore dell'attivo (effetto "bruco") |
 | `WorkspaceSlot.qml` | Un singolo workspace |
 | `ClockPill.qml` | Data e ora |
