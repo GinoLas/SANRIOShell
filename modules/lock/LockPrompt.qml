@@ -133,7 +133,7 @@ Column {
                 // Tiene l'ultimo testo durante la dissolvenza in uscita.
                 property string last: ""
                 text: LockService.errorText !== "" ? LockService.errorText : last
-                onTextChanged: last = text
+                onTextChanged: last = errorText.text
                 color: Theme.onErrorContainer
                 font.weight: Theme.weight.medium
             }
