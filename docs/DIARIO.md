@@ -197,3 +197,4 @@ focus da tastiera e `Keys`, `Region` legata a un item, `WlrLayershell.keyboardFo
 
 **Concetti nuovi:** `Instantiator`, `Binding`, `ListView`, `Grid`, `TextInput`, angoli diversi per lato
 (`topLeftRadius`…), operatore `??` sulle proprietà del genitore.
+- *Richiesta utente:* pulsante ↻ per riavviare la ricerca Bluetooth quando si ferma (compare al posto dei puntini).

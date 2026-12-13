@@ -71,10 +71,12 @@ Column {
 
         Item {
             width: parent.width
-            height: available.implicitHeight
+            height: Math.max(available.implicitHeight, rescan.height)
 
             SectionLabel {
                 id: available
+
+                anchors.verticalCenter: parent.verticalCenter
 
                 text: "Dispositivi disponibili"
             }
@@ -116,6 +118,20 @@ Column {
                     }
                 }
             }
+
+            // Ricerca ferma (BlueZ la interrompe da sé dopo un po'): pulsante per farla ripartire.
+            IconButton {
+                id: rescan
+
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                visible: !BluetoothService.discovering
+                flat: true
+                size: Theme.iconButtonSize - Theme.spacing.sm
+                icon: "refresh"
+                iconColor: Theme.primary
+                onClicked: BluetoothService.setDiscovering(true)
+            }
         }
 
         ListView {
@@ -145,7 +161,7 @@ Column {
         StyledText {
             visible: list.count === 0
             width: parent.width
-            text: BluetoothService.discovering ? "Ricerca in corso…" : "Nessun dispositivo trovato"
+            text: BluetoothService.discovering ? "Ricerca in corso…" : "Nessun dispositivo trovato · premi ↻ per cercare ancora"
             color: Theme.onSurfaceVariant
             horizontalAlignment: Text.AlignHCenter
             topPadding: Theme.spacing.sm

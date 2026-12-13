@@ -39,6 +39,7 @@ Spento: superficie tonale a pillola. Acceso: `primaryContainer` con angoli più 
 
 ### Bluetooth
 - La **ricerca** parte da sola quando apri la pagina e si ferma quando la chiudi (tre puntini = in corso).
+  Se si ferma prima (BlueZ la interrompe da sé), al posto dei puntini compare **↻** per farla ripartire.
 - Clic su un dispositivo associato → collega/scollega. Cestino → dimentica.
 - Clic su un dispositivo trovato → **associa**, lo segna come fidato e lo **collega** appena l'associazione riesce.
 - Se il dispositivo comunica la batteria: "Connesso · batteria 80%".
