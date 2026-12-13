@@ -1,0 +1,58 @@
+# Dipendenze
+
+Versioni rilevate il 2026-12-13 (Fase 0):
+
+| Componente | Versione |
+|---|---|
+| Quickshell | 0.3.2 (pacchetto `quickshell`, repo `extra`) |
+| Hyprland | 0.57.2 (config in Lua) |
+| Qt | 6.12.0 (`qt6-base`, `qt6-declarative`) |
+| matugen (da installare) | 4.2.0 (repo `extra`) |
+
+La documentazione di riferimento è quella di **Quickshell 0.3.x** (https://quickshell.org/docs/) e del wiki Hyprland (https://wiki.hypr.land/).
+
+## Comando unico per installare ciò che manca
+
+```bash
+sudo pacman -S --needed matugen cliphist hyprsunset jq imagemagick xdg-desktop-portal-hyprland
+yay -S --needed ttf-roboto-flex ttf-material-symbols-variable-git
+```
+
+## Elenco completo
+
+| Pacchetto | Fonte | Stato | A cosa serve | Fase |
+|---|---|---|---|---|
+| `quickshell` | extra | ✅ | Il motore della shell (comando `qs`) | 0 |
+| `qt6-svg`, `qt6-imageformats`, `qt6-5compat`, `qt6-wayland`, `qt6-shadertools`, `qt6-multimedia` | extra | ✅ | Moduli Qt usati da Quickshell (SVG, formati immagine, effetti) | 0 |
+| `matugen` | extra | ❌ **da installare** | Genera la palette Material 3 dal colore seme del personaggio | 1 |
+| `jq` | extra | ❌ **da installare** | Lettura di `characters.json` negli script `scripts/` | 1 |
+| `ttf-roboto-flex` | AUR | ❌ **da installare** | Font principale (variabile) | 1 |
+| `ttf-material-symbols-variable-git` | AUR | ❌ **da installare** | Font delle icone *Material Symbols Rounded* (variabile, asse FILL) | 1 |
+| `brightnessctl` | extra | ✅ | Regolazione luminosità dello schermo | 2 |
+| `pipewire`, `wireplumber` | extra | ✅ | Audio (letto dal modulo nativo `Quickshell.Services.Pipewire`) | 2 |
+| `upower` | extra | ✅ | Batteria (modulo nativo `Quickshell.Services.UPower`) | 2 |
+| `power-profiles-daemon` | extra | ✅ | Profili energetici | 2, 5 |
+| `asusctl`, `rog-control-center` | extra | ✅ | Funzioni specifiche ASUS ROG | 2, 5 |
+| `playerctl` | extra | ✅ | Usato dai keybind multimediali già presenti in `hyprland.lua` (la shell usa Mpris nativo) | 4 |
+| `networkmanager` | extra | ✅ | Wi-Fi (modulo nativo `Quickshell.Networking`) | 5 |
+| `bluez`, `bluez-utils` | extra | ✅ | Bluetooth (modulo nativo `Quickshell.Bluetooth`) | 5 |
+| `hyprsunset` | extra | ❌ **da installare** | Luce notturna | 5 |
+| `libnotify` | extra | ✅ | `notify-send`, per provare le notifiche | 6 |
+| `libqalculate` | extra | ✅ | Calcolatrice del launcher (`qalc`) | 7 |
+| `wl-clipboard` | extra | ✅ | Copia/incolla da riga di comando (`wl-copy`) | 7 |
+| `cliphist` | extra | ❌ **da installare** | Cronologia degli appunti | 7 |
+| `noto-fonts-emoji` | extra | ✅ | Emoji nel launcher | 7 |
+| `pam` | core | ✅ | Autenticazione della lockscreen (modulo `Quickshell.Services.Pam`) | 8 |
+| `hypridle` | extra | ✅ | Blocco dopo inattività / prima della sospensione | 8 |
+| `xdg-desktop-portal`, `xdg-desktop-portal-gtk` | extra | ✅ | Selettore file di sistema (scelta della foto profilo) | 9 |
+| `xdg-desktop-portal-hyprland` | extra | ❌ **consigliato** | Portale ufficiale per Hyprland (condivisione schermo, ecc.). Non strettamente necessario alla shell, ma su Hyprland andrebbe sempre installato | 9 |
+| `xdg-user-dirs` | extra | ✅ | Trova la cartella Immagini (`xdg-user-dir PICTURES`) | 9 |
+| `imagemagick` | extra | ❌ **da installare** | Ritaglio quadrato della foto profilo prima di salvarla in `~/.face` | 9 |
+| `grim`, `slurp` | extra | ✅ | Screenshot (usati per la verifica delle fasi) | tutte |
+| `git` | extra | ✅ | Versionamento del progetto | 0 |
+
+## Moduli nativi di Quickshell disponibili (0.3.2)
+
+Presenti in `/usr/lib/qt6/qml/Quickshell/`: `Hyprland`, `Io`, `Wayland` (layer shell, session lock, idle, screencopy…),
+`Widgets`, `Bluetooth`, `Networking`, `DBusMenu`, `Services.{Pipewire, Mpris, Notifications, Pam, Polkit, SystemTray, UPower, Greetd}`.
+Grazie a `Networking` e `Bluetooth` **non servirà fare parsing di `nmcli`/`bluetoothctl`**.

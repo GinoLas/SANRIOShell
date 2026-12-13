@@ -1,0 +1,29 @@
+# Immagini dei personaggi: fornite dall'utente, non nel repository
+assets/characters/**
+!assets/characters/README.md
+!assets/characters/*/
+!assets/characters/*/placeholder*
+
+# Palette e file generati dal tema
+generated/
+!generated/.gitkeep
+
+# Impostazioni utente scritte dalla shell (stato locale)
+config/settings.json
+
+# qmlls: contenuto gestito da Quickshell, diverso su ogni macchina
+.qmlls.ini
+
+# Cache, log, file temporanei
+*.log
+cache/
+.cache/
+*.tmp
+*~
+.vscode/
+
+# Credenziali (non devono mai finire qui)
+*.key
+*.pem
+.env
+secrets*
