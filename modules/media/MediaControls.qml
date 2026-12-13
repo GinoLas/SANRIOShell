@@ -9,6 +9,8 @@ import qs.services
 Row {
     id: root
 
+    // Sopra la copertina: pulsanti bianchi traslucidi e play bianco pieno.
+    property bool onImage: false
     // Indice del pulsante premuto (-1 nessuno): serve a stringere i vicini.
     property int pressedIndex: -1
     readonly property int grow: Theme.spacing.md
@@ -32,7 +34,9 @@ Row {
         implicitHeight: Theme.media.controlSize
         implicitWidth: baseWidth + (root.pressedIndex === index ? root.grow : root.pressedIndex >= 0 ? -root.grow / 2 : 0)
         radius: pressed ? Theme.shape.medium : playRadius
-        color: primary ? Theme.primary : Theme.secondaryContainer
+        readonly property color fg: root.onImage ? (primary ? Theme.scrim : Theme.media.onImage) : (primary ? Theme.onPrimary : Theme.onSecondaryContainer)
+
+        color: root.onImage ? (primary ? Theme.media.onImage : Theme.media.imageButton) : (primary ? Theme.primary : Theme.secondaryContainer)
         opacity: enabledButton ? 1 : 0.38
 
         Behavior on implicitWidth {
@@ -51,7 +55,7 @@ Row {
         StateLayer {
             hovered: mouse.containsMouse && button.enabledButton
             pressed: mouse.pressed && button.enabledButton
-            color: button.primary ? Theme.onPrimary : Theme.onSecondaryContainer
+            color: button.fg
         }
 
         MaterialIcon {
@@ -59,7 +63,7 @@ Row {
             icon: button.icon
             fill: 1
             size: Theme.icon.large
-            color: button.primary ? Theme.onPrimary : Theme.onSecondaryContainer
+            color: button.fg
         }
 
         MouseArea {

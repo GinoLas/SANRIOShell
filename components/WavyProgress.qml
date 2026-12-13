@@ -11,6 +11,8 @@ Item {
     property real value: 0
     property bool playing: false
     property bool interactive: true
+    property color activeColor: Theme.primary
+    property color inactiveColor: Theme.secondaryContainer
 
     signal seekRequested(real value)
 
@@ -45,7 +47,7 @@ Item {
         preferredRendererType: Shape.CurveRenderer
 
         ShapePath {
-            strokeColor: Theme.primary
+            strokeColor: root.activeColor
             strokeWidth: Theme.media.strokeWidth
             fillColor: "transparent"
             capStyle: ShapePath.RoundCap
@@ -72,7 +74,7 @@ Item {
         height: Theme.media.strokeWidth
         anchors.verticalCenter: parent.verticalCenter
         radius: height / 2
-        color: Theme.secondaryContainer
+        color: root.inactiveColor
     }
 
     Rectangle {
@@ -81,7 +83,7 @@ Item {
         width: mouse.pressed ? Theme.slider.handlePressedWidth : Theme.slider.handleWidth
         height: root.height - Theme.spacing.xs
         radius: width / 2
-        color: Theme.primary
+        color: root.activeColor
 
         Behavior on width {
             SpatialAnim {

@@ -10,7 +10,14 @@ copertina piccola · titolo e artista che scorrono se troppo lunghi · tre barre
 | rotellina | lettore (fonte MPRIS) successivo / precedente |
 | clic centrale | play / pausa |
 
-**Pannello** (si espande dalla pill verso entrambi i lati):
+**Pannello** (si espande dalla pill verso entrambi i lati), in due layout che si alternano col pulsantino in alto a
+destra (la scelta è salvata in `settings.json`, `"media": { "layout": "classic" | "immersive" }`):
+- **classico**: copertina in alto, testi e controlli sotto;
+- **copertina intera**: la copertina riempie tutto il pannello fino ai bordi arrotondati, con sopra un velo nero
+  sfumato (più scuro in alto e in basso, dove ci sono testi e pulsanti) e tutti i controlli in bianco.
+Al cambio l'altezza del pannello si adatta con la molla e il nuovo layout compare in dissolvenza.
+
+Contenuto (in entrambi i layout):
 - intestazione con il nome del lettore e lo stato (clic = chiudi);
 - **selettore delle fonti**: un chip per ogni lettore MPRIS (Spotify, Firefox, Metrolist, mpv…), visibile se ce n'è più d'uno;
 - copertina grande (con dissolvenza quando cambia brano);
@@ -30,7 +37,11 @@ e il pannello si chiude.
 |---|---|
 | `services/Media.qml` | MPRIS nativo: lettore attivo, dati del brano, comandi, `cycle()`, `select()` |
 | `modules/media/MediaPill.qml` | La pill (`ExpandingPill`) |
-| `modules/media/MediaPanel.qml` | Il pannello |
+| `modules/media/MediaPanel.qml` | Il pannello: sceglie il layout, anima l'altezza, tastiera |
+| `modules/media/ClassicLayout.qml`, `ImmersiveLayout.qml` | I due layout |
+| `modules/media/MediaHeader.qml` | Intestazione + pulsante del layout |
+| `modules/media/TrackInfo.qml` | Titolo, artista, album |
+| `modules/media/MediaProgress.qml` | Barra + tempi, con avanzamento fluido |
 | `modules/media/MediaControls.qml` | Gruppo di pulsanti Expressive |
 | `modules/media/PlayerSwitcher.qml` | Chip delle fonti |
 | `components/CoverArt.qml` | Copertina arrotondata con dissolvenza e segnaposto (nota musicale) |
@@ -39,8 +50,12 @@ e il pannello si chiude.
 | `components/WavyProgress.qml` | Barra di avanzamento a onda, trascinabile |
 
 ## Note tecniche
-- La **posizione** nel brano MPRIS non arriva da sola: il pannello la chiede (`positionChanged()`) una volta al secondo,
-  **solo** se è aperto e il brano suona. A pannello chiuso: zero lavoro.
+- La **posizione** nel brano MPRIS non arriva da sola e al massimo una volta al secondo: usata così la barra andrebbe
+  "a scatti". `MediaProgress` la fa avanzare da sé a ogni fotogramma (`FrameAnimation`: posizione += tempo del
+  fotogramma × velocità del lettore) e ogni secondo chiede quella vera al lettore, correggendo solo se lo scarto supera
+  ¼ di secondo. Si riallinea anche a cambio brano, play/pausa e seek. Tutto fermo se il pannello è chiuso o in pausa.
+- Nel layout a copertina intera bianco e nero non vengono dalla palette (`Theme.media.onImage`, `scrim…`): sopra una
+  foto qualsiasi serve il massimo contrasto, indipendentemente dal personaggio.
 - Le copertine possono essere file locali o URL `https` (es. YouTube Music): `Image` le scarica da sé, in modo asincrono.
 - Barrette, onda e testo che scorre si fermano con "Riduci animazioni" e quando non sono visibili.
 

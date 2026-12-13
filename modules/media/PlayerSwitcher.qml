@@ -9,6 +9,9 @@ import qs.services
 Flow {
     id: root
 
+    // Sopra la copertina: chip bianchi traslucidi.
+    property bool onImage: false
+
     spacing: Theme.spacing.xs
 
     Repeater {
@@ -24,9 +27,11 @@ Flow {
             implicitWidth: row.implicitWidth + Theme.spacing.md * 2
             implicitHeight: Theme.iconButtonSize - Theme.spacing.sm
             radius: mouse.pressed ? Theme.shape.small : current ? height / 2 : Theme.shape.small
-            color: current ? Theme.secondaryContainer : "transparent"
+            readonly property color fg: root.onImage ? Theme.media.onImage : current ? Theme.onSecondaryContainer : Theme.onSurfaceVariant
+
+            color: current ? (root.onImage ? Theme.media.imageButton : Theme.secondaryContainer) : "transparent"
             border.width: current ? 0 : 1
-            border.color: Theme.outlineVariant
+            border.color: root.onImage ? Theme.media.imageTrack : Theme.outlineVariant
 
             Behavior on radius {
                 SpatialAnim {
@@ -60,13 +65,13 @@ Flow {
                     visible: chip.iconName === ""
                     icon: chip.modelData.isPlaying ? "graphic_eq" : "music_note"
                     size: Theme.icon.small
-                    color: chip.current ? Theme.onSecondaryContainer : Theme.onSurfaceVariant
+                    color: chip.fg
                 }
 
                 StyledText {
                     anchors.verticalCenter: parent.verticalCenter
                     text: Media.playerName(chip.modelData)
-                    color: chip.current ? Theme.onSecondaryContainer : Theme.onSurfaceVariant
+                    color: chip.fg
                     font.pixelSize: Theme.font.labelLarge
                     font.weight: Theme.weight.medium
                 }

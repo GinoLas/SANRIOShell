@@ -526,3 +526,18 @@ Carica e decodifica l'immagine in un thread separato: la shell non si blocca men
 
 Qt può disegnare il testo in modi diversi. Il default usa "distance field" (veloce, ma imperfetto con alcuni font
 variabili); `Text.CurveRendering` disegna le curve vere del font. Le icone del progetto usano il secondo.
+
+## `FrameAnimation` (codice a ogni fotogramma)
+
+Esegue `onTriggered` a ogni fotogramma disegnato e fornisce `frameTime` (secondi trascorsi dal precedente).
+È il modo di far avanzare qualcosa in modo perfettamente fluido quando il dato vero arriva di rado:
+```qml
+FrameAnimation { running: Media.isPlaying && root.visible; onTriggered: root.position += frameTime }
+```
+Paragone C: il corpo di un game loop, con il `delta time` già calcolato. Va sempre fermato quando non serve.
+https://doc.qt.io/qt-6/qml-qtquick-frameanimation.html
+
+## `Gradient`
+
+Riempimento sfumato di un `Rectangle`: una serie di `GradientStop { position: 0…1; color: … }` dall'alto in basso.
+Usato per il velo scuro sopra la copertina.

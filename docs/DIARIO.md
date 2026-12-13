@@ -158,3 +158,11 @@ focus da tastiera e `Keys`, `Region` legata a un item, `WlrLayershell.keyboardFo
 
 **Concetti nuovi:** MPRIS, `component` in linea, `Flow`, `TapHandler`, `ScriptAction`, `NumberAnimation on`,
 `Image.asynchronous`, `renderType`.
+
+**Ritocchi dopo la prova dell'utente**
+- *Barra di avanzamento a scatti:* MPRIS dà la posizione al più una volta al secondo. Ora la posizione è interpolata a
+  ogni fotogramma con `FrameAnimation` e risincronizzata col lettore ogni secondo (correzione solo se scarto > 0,25 s).
+- *Secondo layout "copertina intera"* (richiesto dall'utente), alternabile con un pulsantino nell'intestazione e
+  ricordato in `settings.json`. Il pannello è stato diviso in file più piccoli (`ClassicLayout`, `ImmersiveLayout`,
+  `MediaHeader`, `TrackInfo`, `MediaProgress`); componenti condivisi con colori configurabili per stare sopra la foto.
+- La copertina a tutto pannello esce dal padding (`x/y` negativi) e usa lo stesso raggio della superficie.

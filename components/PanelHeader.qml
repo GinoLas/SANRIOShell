@@ -8,6 +8,8 @@ Item {
 
     property string title: ""
     property string subtitle: ""
+    property color titleColor: Theme.onSurface
+    property color subtitleColor: Theme.onSurfaceVariant
 
     signal clicked
 
@@ -23,6 +25,7 @@ Item {
 
         StyledText {
             text: root.title
+            color: root.titleColor
             font.family: Theme.titleFontFamily
             font.pixelSize: Theme.font.titleLarge
             font.weight: Theme.weight.bold
@@ -31,7 +34,7 @@ Item {
         StyledText {
             visible: root.subtitle !== ""
             text: root.subtitle
-            color: Theme.onSurfaceVariant
+            color: root.subtitleColor
             font.pixelSize: Theme.font.bodyMedium
         }
     }

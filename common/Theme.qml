@@ -242,6 +242,17 @@ Singleton {
         readonly property int waveAmplitude: 3
         readonly property int waveLength: 28
         readonly property int strokeWidth: 4
+        // Layout "copertina intera": altezza del pannello e colori sopra l'immagine.
+        // Qui il bianco/nero non viene dalla palette: sopra una foto qualsiasi serve
+        // il massimo contrasto, a prescindere dal personaggio.
+        readonly property int immersiveHeight: 460
+        readonly property color onImage: "#ffffff"
+        readonly property color onImageVariant: Qt.rgba(1, 1, 1, 0.78)
+        readonly property color imageButton: Qt.rgba(1, 1, 1, 0.2)
+        readonly property color imageTrack: Qt.rgba(1, 1, 1, 0.35)
+        readonly property color scrimTop: Qt.rgba(0, 0, 0, 0.45)
+        readonly property color scrimMiddle: Qt.rgba(0, 0, 0, 0.15)
+        readonly property color scrimBottom: Qt.rgba(0, 0, 0, 0.78)
     }
 
     // ── Pulsanti icona ────────────────────────────────────────────────────

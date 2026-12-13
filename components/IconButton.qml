@@ -13,6 +13,7 @@ Rectangle {
     property int size: Theme.iconButtonSize
     // Variante "standard": senza sfondo a riposo (es. frecce del calendario).
     property bool flat: false
+    property color iconColor: Theme.onSurfaceVariant
 
     signal clicked
 
@@ -43,7 +44,7 @@ Rectangle {
         icon: root.icon
         fill: root.on ? 1 : 0
         size: Theme.icon.medium
-        color: root.on ? Theme.onPrimary : Theme.onSurfaceVariant
+        color: root.on ? Theme.onPrimary : root.iconColor
     }
 
     MouseArea {

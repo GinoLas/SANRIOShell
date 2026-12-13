@@ -19,6 +19,7 @@ Singleton {
     property alias reduceMotion: adapter.reduceMotion
     property alias bar: adapter.bar
     property alias clock: adapter.clock
+    property alias media: adapter.media
 
     // true dopo la prima lettura: evita di applicare valori di default "provvisori".
     readonly property bool loaded: file.loaded
@@ -52,6 +53,11 @@ Singleton {
 
             property JsonObject clock: JsonObject {
                 property bool use24h: true
+            }
+
+            property JsonObject media: JsonObject {
+                // "classic" = copertina sopra e controlli sotto; "immersive" = copertina a tutto pannello.
+                property string layout: "classic"
             }
         }
     }
