@@ -14,6 +14,8 @@ launcher, lockscreen… a tema con personaggi Sanrio e lo stile *Material 3 Expr
   (`-d` la stacca dal terminale).
 - **Vedere il log** di un'istanza già avviata: `qs log -p ~/.config/quickshell`
 - **Provare che risponda:** `qs ipc call shell ping` → deve stampare `pong`.
+- **Elenco dei comandi IPC:** `qs ipc show`. Esempi: `qs ipc call character next`, `qs ipc call character set kuromi`.
+- **Rigenerare le palette:** `scripts/generate-palettes.sh` (oppure `scripts/generate-palettes.sh kuromi`).
 
 Quickshell ricarica da solo i file `.qml` quando li salvi: non serve riavviare per ogni modifica.
 
@@ -27,7 +29,7 @@ Quickshell ricarica da solo i file `.qml` quando li salvi: non serve riavviare p
 ├── .qmlls.ini       config dell'autocompletamento (gestita da Quickshell, non in git)
 ├── config/          characters.json (personaggi) e settings.json (impostazioni)
 ├── generated/       palette generate da matugen (non in git)
-├── assets/          immagini dei personaggi (le fornisci tu, non in git)
+├── assets/          immagini dei personaggi (le fornisci tu, non in git: vedi assets/characters/README.md)
 ├── scripts/         script di supporto (es. rigenerare le palette)
 ├── common/          singleton condivisi: Theme, Motion, Settings, GlobalStates…
 ├── services/        singleton che parlano col sistema: audio, rete, batteria…

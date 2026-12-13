@@ -9,8 +9,8 @@ Definite in `~/.config/hypr/shell.lua` (mai in `hyprland.lua`). Ogni scorciatoia
 
 | Tasto | Uso attuale in `hyprland.lua` | Proposta |
 |---|---|---|
-| `SUPER + M` | Esce da Hyprland (`hyprshutdown`) | Pill musica su **`SUPER + SHIFT + M`** |
-| `SUPER + V` | Finestra flottante on/off | Appunti su **`SUPER + SHIFT + V`** |
+| `SUPER + M` | Esce da Hyprland (`hyprshutdown`) | Pill musica su **`SUPER + SHIFT + M`** (confermato) |
+| `SUPER + V` | Finestra flottante on/off | Appunti su **`SUPER + SHIFT + V`** (confermato) |
 
 In alternativa puoi togliere tu quelle due righe da `hyprland.lua` (l'uscita da Hyprland sarà comunque nel menu sessione) e usare i tasti originali.
 
@@ -23,12 +23,20 @@ Nota: i tasti multimediali `XF86Audio*` / `XF86MonBrightness*` sono già definit
 | Launcher | `SUPER + Spazio` | 7 | — |
 | Quick settings | `SUPER + A` | 5 | — |
 | Centro notifiche | `SUPER + N` | 6 | — |
-| Pill musica | `SUPER + SHIFT + M` (proposto) | 4 | — |
+| Pill musica | `SUPER + SHIFT + M` | 4 | — |
 | Pannello Wi-Fi | `SUPER + W` | 5 | — |
 | Pannello Bluetooth | `SUPER + B` | 5 | — |
 | Menu della shell | `SUPER + ,` | 9 | — |
 | Cambia personaggio | `SUPER + .` | 9 | — |
 | Menu sessione | `SUPER + Esc` | 8 | — |
 | Blocca schermo | `SUPER + L` | 8 | — |
-| Cronologia appunti | `SUPER + SHIFT + V` (proposto) | 7 | — |
+| Cronologia appunti | `SUPER + SHIFT + V` | 7 | — |
 | Chiudi pannello | `Esc` | 3 | — |
+
+## Mouse (Fase 1)
+
+| Dove | Azione | Effetto |
+|---|---|---|
+| Icona del personaggio | clic | personaggio successivo |
+| Pill dei workspace | clic su un pallino | vai a quel workspace |
+| Pill dei workspace | rotellina | workspace successivo / precedente |

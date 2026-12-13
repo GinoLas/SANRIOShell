@@ -21,6 +21,20 @@ Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "
 - Preferire i moduli nativi Quickshell (Pipewire, Networking, Bluetooth, UPower, Mpris, Notifications, SystemTray, Hyprland…).
 - Ogni pannello apribile da tastiera: stato in `GlobalStates` + `IpcHandler`.
 
+## Trappole note (verificate)
+- `pragma Singleton` **alla riga 1**: lo scanner di Quickshell si ferma alla prima `{` (anche in un commento) e il file non viene riconosciuto come singleton, senza errori.
+- Proprietà `on` + Maiuscola (`onPrimary`): niente valore iniziale né `Behavior` (crash). Vedi pattern `_onX` in `common/Theme.qml`.
+- Palette JSON con chiavi `snake_case` (matugen); `Theme` espone i ruoli M3 in camelCase.
+- `Hyprland.dispatch()` vuole sintassi **Lua**: `hl.dsp.focus({ workspace = N })`.
+- Figli di `FileView` finiscono in `adapter`: altri oggetti vanno dichiarati come proprietà.
+- Un binding che legge una proprietà con `Behavior` ottiene il valore intermedio: calcolare dalle destinazioni.
+- `FolderListModel` non vede cartelle create dopo l'avvio.
+
+## Componenti di base
+`common/`: `Theme` (colori M3 animati + token shape/spacing/font/weight/icon/bar), `Motion` + `SpatialAnim`/`EffectAnim`/`ColorAnim`,
+`Settings` (config/settings.json), `Characters`, `GlobalStates` (`openPanel`). `components/`: `Pill`, `StateLayer`, `StyledText`,
+`MaterialIcon`, `MaterialShape`, `CharacterAvatar`. IPC tutto in `modules/ShellIpc.qml`.
+
 ## Verifica prima di chiudere una fase
 Avvio in background, log senza errori/warning, `qs ipc call …` + screenshot `grim` in `docs/screenshot/`, `hyprctl binds`.
 

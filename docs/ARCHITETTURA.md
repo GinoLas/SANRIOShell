@@ -32,7 +32,8 @@ flowchart LR
   (Backup dell'originale: `hyprland.lua.bak-2026-12-13`.)
 - `~/.config/hypr/shell.lua` contiene autostart e keybind della shell.
   L'autostart usa l'evento `hyprland.start`, che scatta una volta sola all'avvio (non ai reload), e `qs -n` per evitare istanze doppie.
-- I keybind chiameranno `qs ipc call <target> <funzione>`: ogni pannello apribile da tastiera avrà un `IpcHandler` (vedi CONCETTI-QML).
+- I keybind chiameranno `qs ipc call <target> <funzione>`: tutti gli `IpcHandler` sono in `modules/ShellIpc.qml`.
+- **I dispatch verso Hyprland vanno scritti in Lua** (`hl.dsp.focus({ workspace = 3 })`): con la config Lua la sintassi classica (`workspace 3`) viene rifiutata.
 
 ## Scelte tecniche
 
@@ -41,5 +42,28 @@ flowchart LR
 | Moduli nativi Quickshell (Pipewire, Networking, Bluetooth, UPower, Mpris…) invece di comandi esterni | Dati aggiornati per *eventi* (niente polling), niente parsing fragile di testo |
 | `qs -p <cartella>` invece di `qs` semplice | Funziona uguale anche se un giorno esistessero altre config in `~/.config/quickshell/` |
 | `//@ pragma UseQApplication` in `shell.qml` | Serve ai menu della system tray (Fase 2), che usano widget Qt "classici" |
+
+| Barra = pill separate in una `PanelWindow` trasparente | Aspetto "galleggiante" Expressive; `Bar.qml` è separato da `BarWindow.qml` perché in Fase 3 il contenuto verrà spostato nella finestra più grande dei pannelli |
+| Palette generate **prima** (file JSON) invece che calcolate in QML | matugen implementa l'algoritmo ufficiale Material (HCT); la shell legge solo file già pronti. Se un file manca, `PaletteGenerator` lo crea al volo |
+| Due file per personaggio (`<id>.light.json`, `<id>.dark.json`) | Così "chiaro/scuro forzato" (Fase 9) è solo un cambio di percorso, nessuna rigenerazione |
+| Animazioni a "molla" con curve Bézier con overshoot, non `SpringAnimation` | Durate fisse e prevedibili, sono i token ufficiali M3 Expressive, ed è facile ridurle ("Riduci animazioni") |
+| Transizione dei colori con un `Behavior` per ogni ruolo in `Theme` | Ogni componente che usa `Theme.x` si anima gratis, senza codice dedicato |
+
+## Il tema: dal colore seme allo schermo
+
+```mermaid
+flowchart LR
+    CJ[config/characters.json] -->|seedColor| GP[scripts/generate-palettes.sh<br/>matugen]
+    GP --> GJ[generated/id.light.json<br/>generated/id.dark.json]
+    ST[config/settings.json<br/>character, colorMode] --> SE[Settings]
+    SE --> CH[Characters]
+    CJ --> CH
+    CH -->|currentId, darkMode| PD[PaletteData<br/>FileView + JsonAdapter]
+    GJ --> PD
+    PD --> TH[Theme<br/>colori animati + token]
+    TH --> UI[tutti i componenti]
+```
+
+Dettagli in `componenti/tema.md`.
 
 *(La scelta per l'animazione "espansione dalla barra" sarà documentata qui in Fase 3.)*

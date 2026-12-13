@@ -1,0 +1,38 @@
+# Barra (`modules/bar/`)
+
+## Cosa fa
+Una barra in alto **su ogni monitor**, fatta di pill separate che "galleggiano" sullo sfondo:
+
+| Posizione | Pill | Interazione |
+|---|---|---|
+| sinistra | **Personaggio** (`CharacterButton`) | clic = personaggio successivo, con transizione dei colori |
+| sinistra | **Workspace** (`WorkspacesPill` + `WorkspaceSlot`) | clic = vai al workspace; rotellina = successivo/precedente |
+| centro | (vuoto: musica in Fase 4) | — |
+| destra | **Ora e data** (`ClockPill`) | — (calendario in Fase 3) |
+
+## File
+| File | Ruolo |
+|---|---|
+| `BarWindow.qml` | La finestra (`PanelWindow`) ancorata in alto, trasparente, con `exclusiveZone` |
+| `Bar.qml` | Il contenuto: tre gruppi di pill. Separato dalla finestra per poterlo spostare in Fase 3 |
+| `CharacterButton.qml` | Pill del personaggio: morphing del raggio alla pressione, "pop" al cambio |
+| `WorkspacesPill.qml` | Pallini dei workspace e indicatore dell'attivo (effetto "bruco") |
+| `WorkspaceSlot.qml` | Un singolo workspace |
+| `ClockPill.qml` | Data e ora |
+
+Componenti generici usati: `components/Pill.qml`, `StateLayer.qml`, `StyledText.qml`, `CharacterAvatar.qml`, `MaterialShape.qml`.
+
+## Da dove prende i dati
+- Workspace: `services/Workspaces.qml` (modulo nativo `Quickshell.Hyprland`, aggiornato a eventi).
+- Personaggio: `common/Characters.qml`. Ora: `SystemClock` di Quickshell (si aggiorna una volta al minuto).
+
+## Come funziona l'indicatore "a bruco"
+L'indicatore del workspace attivo ha due bordi, `leftEdge` e `rightEdge`, ognuno con la sua animazione.
+Andando a destra il bordo destro usa la molla veloce e il sinistro quella lenta: la pillola prima si allunga, poi
+"raggiunge" la nuova posizione. Al contrario andando a sinistra.
+
+## Come personalizzarlo
+- **Altezza della barra:** `config/settings.json` → `"bar": { "height": 44 }` (si applica al volo).
+- **Ora 12/24h:** `"clock": { "use24h": false }`.
+- **Numero minimo di workspace mostrati:** `minShown` in `services/Workspaces.qml`.
+- **Formato della data:** `ClockPill.qml`, stringa `"ddd d MMM"` (formati Qt: https://doc.qt.io/qt-6/qml-qtqml-qt.html#formatDateTime-method).
