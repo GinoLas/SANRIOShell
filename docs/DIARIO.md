@@ -372,3 +372,6 @@ navigazione con Tab dentro i quick settings.
   67,2 pixel a scala 1,2. Qt disegna a 2× e Hyprland riduce: con un'altezza non intera la riduzione cambiava
   leggermente i bordi di tutte le pill, che quindi "lampeggiavano" a ogni cambio d'altezza. Ora l'altezza a riposo
   è arrotondata (60 punti = 72 pixel). Verificato con 91 catture rapide durante tre aperture/chiusure: tutte identiche.
+- **Il lampo restava** (un solo fotogramma, sfuggito alle catture a ~30 al secondo). Misurato che la finestra
+  bassa a riposo non faceva risparmiare nulla (220 tick contro 221 su cinque aperture, 0 a riposo in entrambi i
+  casi): la finestra della barra ora è sempre a tutto schermo e non cambia mai altezza.

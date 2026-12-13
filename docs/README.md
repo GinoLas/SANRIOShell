@@ -72,7 +72,7 @@ Quickshell ricarica da solo i file `.qml` quando li salvi: non serve riavviare p
 Misurate a fine Fase 10 (schermo a 144 Hz, musica in pausa, nessun pannello aperto): **CPU 0 %**, memoria
 ~450 MB (di cui ~200 MB propri; il resto sono librerie condivise). Le regole che lo rendono possibile:
 nessuna animazione infinita a riposo (ogni fotogramma a 144 Hz costa), pannelli e impostazioni creati solo quando
-si aprono, finestra della barra bassa a riposo, sfondo decodificato alla misura dello schermo, grafica Intel invece
+si aprono, sfondo decodificato alla misura dello schermo, grafica Intel invece
 della NVIDIA. Con la musica in riproduzione l'equalizzatore si muove a piccoli scatti per lo stesso motivo.
 
 ## Autocompletamento in VS Code

@@ -184,8 +184,9 @@ CPU **25 % → 0 %**, memoria **1,6 GB → 0,45 GB**.
 - **Grafica integrata:** `//@ pragma Env __EGL_VENDOR_LIBRARY_FILENAMES=…50_mesa.json` in `shell.qml`. Senza, la
   libreria EGL caricava il driver NVIDIA (~1 GB di memoria e scheda dedicata sveglia), mentre Hyprland disegna con
   la Intel.
-- **Barra bassa a riposo:** la finestra della barra è a tutto schermo solo con un pannello aperto (e per la durata
-  dell'animazione di chiusura).
+- **Barra sempre a tutto schermo:** per un periodo la finestra della barra era bassa a riposo, ma misurando non
+  cambiava nulla (stessa CPU nelle animazioni: conta il numero di fotogrammi, non la loro area) e a ogni cambio
+  d'altezza le pill lampeggiavano per un fotogramma. Tolto.
 - **Caricamento pigro:** pannelli (`Loader` in `ExpandingPill`), impostazioni (`LazyLoader`), blocco schermo
   (superfici create solo a sessione bloccata).
 - **Immagini:** sfondo decodificato alla misura dello schermo, sfondo del blocco a metà (tanto è sfocato).
