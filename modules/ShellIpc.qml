@@ -253,6 +253,10 @@ Scope {
         function close(): void {
             GlobalStates.sessionMenuOpen = false;
         }
+        // SUPER+L: blocca e sospende (il blocco è confermato a schermo prima di sospendere).
+        function suspend(): void {
+            Session.suspend();
+        }
     }
 
     IpcHandler {

@@ -29,7 +29,8 @@ Nota: i tasti multimediali `XF86Audio*` / `XF86MonBrightness*` sono già definit
 | Menu della shell | `SUPER + ,` | 9 | — |
 | Angolo dei temi (personaggi e sfondi) | `SUPER + .` | 5½ | ✅ |
 | Menu sessione | `SUPER + Esc` | 8 | ✅ |
-| Blocca schermo | `SUPER + L` | 8 | ✅ |
+| Blocca e sospendi | `SUPER + L` | 8 | ✅ |
+| Blocca soltanto | `SUPER + SHIFT + L` | 8 | ✅ |
 | Cronologia appunti (launcher con `;`) | `SUPER + SHIFT + V` | 7 | ✅ |
 | Chiudi pannello | `Esc` | 3 | ✅ |
 

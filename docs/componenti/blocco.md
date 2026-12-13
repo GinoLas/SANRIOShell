@@ -19,7 +19,10 @@ Esc annulla la conferma; un secondo Esc chiude il menu. Clic fuori dalla scheda 
 
 Il pulsante selezionato passa da cerchio a quadrato arrotondato pieno (forma e colore animati: "expressive").
 
-## Blocco schermo — `SUPER + L`
+## Blocco schermo — `SUPER + L` (blocca e sospende) / `SUPER + SHIFT + L` (solo blocco)
+`SUPER + L` blocca e, appena il blocco è a schermo, sospende il PC (consumo minimo; al risveglio, con un tasto o
+aprendo il coperchio, trovi il blocco e scrivi la password). `SUPER + SHIFT + L` blocca senza sospendere.
+
 Usa il protocollo Wayland `ext-session-lock` (`WlSessionLock` di Quickshell): finché è bloccato, il compositor
 non mostra né dà input a nessun'altra finestra. Una superficie per **ogni monitor** (anche collegati dopo).
 
@@ -66,7 +69,8 @@ e mostra uno schermo rosso ("lockscreen died"). Non è un danno, ma serve un'alt
 ## Comandi da terminale
 ```bash
 qs ipc call session toggle    # SUPER+Esc
-qs ipc call lock lock         # SUPER+L
+qs ipc call session suspend   # SUPER+L: blocca e sospende
+qs ipc call lock lock         # SUPER+SHIFT+L: solo blocco
 qs ipc call lock isLocked
 qs ipc call lock unlock       # emergenza: sblocca senza password
 ```
