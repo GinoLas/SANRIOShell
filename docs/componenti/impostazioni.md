@@ -45,3 +45,14 @@ qs ipc call settings close
 | `components/SegmentedButtons.qml`, `PaletteSwatch.qml`, `UserAvatar.qml` (forme) | componenti riusabili |
 | `services/SystemInfo.qml` | versioni per la sezione Info |
 | `modules/background/Background.qml` | sfondo del desktop |
+
+## Ora automatica e fuso orario (sezione Aspetto → Ora)
+`services/DateTime.qml` legge `timedatectl show` e cambia le impostazioni del **sistema** con `timedatectl set-ntp` e
+`set-timezone`. Sono operazioni da amministratore: la password la chiede l'agente polkit della shell
+(`PolkitDialog`). Annullare la richiesta non mostra errori.
+
+- **Ora automatica** = systemd-timesyncd. Con Windows sullo stesso PC serve: Windows scrive l'ora locale
+  nell'orologio del PC e Linux, che lo legge come UTC, si ritrovava un'ora avanti.
+- **Fuso orario:** ricerca per parole ("new york", "rome"). Dopo il cambio la shell confronta lo scarto dall'UTC
+  del sistema (`date +%z`) con quello che vede il suo motore JavaScript: se non coincidono ricarica la
+  configurazione, così l'orologio si aggiorna senza riavviare.

@@ -83,3 +83,10 @@ qs ipc call lock unlock       # emergenza: sblocca senza password
 | `config/pam/lockscreen` | configurazione PAM del blocco |
 | `modules/lock/Lockscreen.qml`, `LockSurface.qml`, `LockContent.qml`, `LockClock.qml`, `LockPrompt.qml` | grafica del blocco |
 | `modules/session/SessionMenu.qml`, `SessionCard.qml`, `SessionButton.qml` | menu sessione |
+
+## Agente polkit (`PolkitDialog`, `PolkitCard`, `services/PolkitService.qml`)
+Quando un programma chiede i permessi di amministratore (pkexec, timedatectl, gestori di pacchetti grafici…) polkit
+passa la richiesta alla shell, registrata come agente con `PolkitAgent` (`Quickshell.Services.Polkit`). Compare
+una scheda al centro, sopra tutto, con il velo scuro: cosa viene chiesto (testo di polkit, già tradotto), utente,
+campo password. Invio conferma, Esc o clic sul velo annullano; una password errata fa scuotere il campo
+(`components/Shake.qml`). La tastiera è in esclusiva finché la richiesta è aperta.

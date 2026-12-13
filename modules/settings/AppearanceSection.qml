@@ -1,10 +1,15 @@
-// Sezione Aspetto: modalità chiara/scura, formato dell'ora, sfondo e luce notturna.
+// Sezione Aspetto: modalità chiara/scura, ora (formato, ora automatica, fuso), sfondo e luce notturna.
 import QtQuick
 import qs.common
 import qs.components
 import qs.services
 
 Column {
+    id: root
+
+    // Elenco dei fusi orari aperto sotto la riga "Fuso orario".
+    property bool timezoneOpen: false
+
     spacing: Theme.spacing.xl
 
     SectionTitle {
@@ -65,6 +70,44 @@ Column {
                 ]
                 onSelected: value => Settings.clock.use24h = value === "24"
             }
+        }
+
+        // Ora e fuso del sistema (non solo della shell): cambiarli chiede la password.
+        SettingRow {
+            icon: "sync"
+            title: "Ora automatica"
+            description: !DateTime.ntp ? "Disattivata: con Windows sullo stesso PC l'ora può sfasarsi di un'ora" : DateTime.synced ? "Sincronizzata da internet" : "In attesa della sincronizzazione…"
+            clickable: !DateTime.busy
+            onClicked: DateTime.setNtp(!DateTime.ntp)
+
+            M3Switch {
+                checked: DateTime.ntp
+                enabled: !DateTime.busy
+                onToggled: DateTime.setNtp(!DateTime.ntp)
+            }
+        }
+
+        SettingRow {
+            icon: "public"
+            title: "Fuso orario"
+            description: DateTime.errorText || DateTime.timezone.replace(/_/g, " ")
+            clickable: true
+            onClicked: root.timezoneOpen = !root.timezoneOpen
+
+            MaterialIcon {
+                icon: root.timezoneOpen ? "expand_less" : "expand_more"
+                size: Theme.icon.medium
+                color: Theme.onSurfaceVariant
+            }
+        }
+
+        Loader {
+            x: Theme.spacing.lg
+            width: parent.width - Theme.spacing.lg * 2
+            height: item ? item.implicitHeight + Theme.spacing.sm : 0
+            active: root.timezoneOpen
+            visible: active
+            sourceComponent: TimezonePicker {}
         }
     }
 

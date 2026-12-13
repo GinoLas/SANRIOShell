@@ -375,3 +375,6 @@ navigazione con Tab dentro i quick settings.
 - **Il lampo restava** (un solo fotogramma, sfuggito alle catture a ~30 al secondo). Misurato che la finestra
   bassa a riposo non faceva risparmiare nulla (220 tick contro 221 su cinque aperture, 0 a riposo in entrambi i
   casi): la finestra della barra ora è sempre a tutto schermo e non cambia mai altezza.
+- **Agente polkit** nella shell (prima non ce n'era nessuno: le richieste di password fallivano in silenzio) e
+  **ora automatica / fuso orario** nelle impostazioni. Trappola: `synchronized` è una parola riservata di QML (la
+  configurazione non si carica).
