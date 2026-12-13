@@ -244,6 +244,19 @@ Singleton {
         readonly property int fieldHeight: 48
     }
 
+    // Launcher: si espande dalla lente al centro della barra.
+    readonly property QtObject launcher: QtObject {
+        readonly property int width: 560
+        readonly property int fieldHeight: 56
+        readonly property int rowHeight: 56
+        readonly property int visibleRows: 7
+        readonly property int appIconSize: 32
+        readonly property int emojiColumns: 10
+        readonly property int emojiCell: 56
+        readonly property int emojiVisibleRows: 5
+        readonly property int emojiSize: 30
+    }
+
     // Notifiche: toast in alto a destra e centro notifiche.
     readonly property QtObject notifications: QtObject {
         readonly property int width: 380

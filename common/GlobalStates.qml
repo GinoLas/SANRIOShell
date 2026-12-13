@@ -18,6 +18,16 @@ Singleton {
     // Schermo su cui il pannello è aperto: ogni barra mostra solo i pannelli del proprio.
     property ShellScreen panelScreen: null
 
+    // Testo con cui aprire il launcher (es. ";" per la cronologia appunti con SUPER+SHIFT+V).
+    property string launcherText: ""
+
+    function openLauncher(text: string): void {
+        launcherText = text;
+        // Già aperto: aggiorna solo il testo (il pannello lo osserva).
+        if (openPanel !== "launcher")
+            open("launcher", null);
+    }
+
     function isOpen(panel: string, screen: ShellScreen): bool {
         return openPanel === panel && panelScreen === screen;
     }

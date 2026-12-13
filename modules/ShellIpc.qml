@@ -207,4 +207,24 @@ Scope {
             return `${NotificationService.count} in cronologia, ${NotificationService.popups.length} toast, ${NotificationService.unread} non lette, non disturbare: ${NotificationService.doNotDisturb}`;
         }
     }
+
+    IpcHandler {
+        target: "launcher"
+
+        // SUPER+Spazio: apre/chiude il launcher (ricerca app).
+        function toggle(): void {
+            if (GlobalStates.openPanel === "launcher")
+                GlobalStates.close();
+            else
+                GlobalStates.openLauncher("");
+        }
+        // SUPER+SHIFT+V: apre il launcher direttamente sulla cronologia appunti.
+        function clipboard(): void {
+            GlobalStates.openLauncher(";");
+        }
+        // Apre il launcher con un testo già scritto (es. "=" o ":").
+        function open(text: string): void {
+            GlobalStates.openLauncher(text);
+        }
+    }
 }

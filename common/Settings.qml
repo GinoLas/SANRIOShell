@@ -22,6 +22,7 @@ Singleton {
     property alias media: adapter.media
     property alias nightLight: adapter.nightLight
     property alias wallpaper: adapter.wallpaper
+    property alias launcher: adapter.launcher
     property alias notifications: adapter.notifications
 
     // true dopo la prima lettura: evita di applicare valori di default "provvisori".
@@ -74,6 +75,11 @@ Singleton {
                 // "character" = il wallpaper.* del personaggio attivo, che cambia con lui.
                 property string mode: "custom"
                 property string path: ""
+            }
+
+            property JsonObject launcher: JsonObject {
+                // Quante volte è stata avviata ogni app (id .desktop → numero): le più usate in alto.
+                property var usage: ({})
             }
 
             property JsonObject notifications: JsonObject {

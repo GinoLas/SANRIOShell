@@ -4,6 +4,7 @@
 import QtQuick
 import Quickshell
 import qs.common
+import qs.modules.launcher
 import qs.modules.media
 import qs.modules.notifications
 import qs.modules.themes
@@ -41,7 +42,7 @@ Item {
         }
     }
 
-    // Centro: la pill della musica (si espande verso entrambi i lati).
+    // Centro: la lente del launcher e la pill della musica (si espandono verso entrambi i lati).
     Row {
         id: center
 
@@ -49,6 +50,11 @@ Item {
         anchors.top: parent.top
         anchors.topMargin: Theme.bar.margin
         spacing: Theme.bar.gap
+
+        SearchPill {
+            screen: root.screen
+            maxPanelHeight: root.maxPanelHeight
+        }
 
         MediaPill {
             screen: root.screen
