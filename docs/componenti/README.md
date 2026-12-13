@@ -10,3 +10,4 @@ Un documento per ogni modulo della shell.
 | [osd.md](osd.md) — OSD di volume e luminosità | 2 |
 | [espansione.md](espansione.md) — **come le pill diventano pannelli** | 3 |
 | [pannelli.md](pannelli.md) — pannelli Suono e Calendario | 3 |
+| [musica.md](musica.md) — pill e pannello della musica | 4 |

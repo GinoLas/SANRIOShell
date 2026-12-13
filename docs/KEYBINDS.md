@@ -23,7 +23,7 @@ Nota: i tasti multimediali `XF86Audio*` / `XF86MonBrightness*` sono già definit
 | Launcher | `SUPER + Spazio` | 7 | — |
 | Quick settings | `SUPER + A` | 5 | — |
 | Centro notifiche | `SUPER + N` | 6 | — |
-| Pill musica | `SUPER + SHIFT + M` | 4 | — |
+| Pill musica | `SUPER + SHIFT + M` | 4 | ✅ |
 | Pannello Wi-Fi | `SUPER + W` | 5 | — |
 | Pannello Bluetooth | `SUPER + B` | 5 | — |
 | Menu della shell | `SUPER + ,` | 9 | — |
@@ -44,7 +44,7 @@ Funzionano anche a schermo bloccato e si ripetono tenendo premuto.
 | `XF86AudioMute` | `wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle` | OSD volume (grigio) |
 | `XF86AudioMicMute` | `wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle` | — |
 | `XF86MonBrightnessUp` / `Down` | `brightnessctl -e4 -n2 set 5%+/-` | OSD luminosità |
-| `XF86AudioPlay/Pause/Next/Prev` | `playerctl …` (ancora in `hyprland.lua`, Fase 4) | — |
+| `XF86AudioPlay/Pause/Next/Prev` | `qs ipc call media playPause/next/previous`, se la shell non risponde `playerctl …` | comandano il lettore mostrato nella pill |
 
 ## Mouse (Fase 1)
 
@@ -57,6 +57,8 @@ Funzionano anche a schermo bloccato e si ripetono tenendo premuto.
 | Icona luminosità, batteria, sfondo della pill | clic | pannello Suono |
 | Orologio | clic | calendario |
 | Calendario | rotellina / ← → / Home | mese precedente-successivo / oggi |
+| Pill della musica | clic / rotellina / clic centrale | pannello / cambia lettore / play-pausa |
+| Pannello musica | Spazio / ← → | play-pausa / brano precedente-successivo |
 | Fuori da un pannello aperto, o sulla sua intestazione | clic | chiude il pannello |
 | Icona luminosità | rotellina | luminosità ±5% |
 | Icona nella tray | sinistro / destro / centrale / rotellina | azione dell'app / menu / azione secondaria / inoltrata all'app |

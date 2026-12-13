@@ -15,7 +15,7 @@ launcher, lockscreen… a tema con personaggi Sanrio e lo stile *Material 3 Expr
   (`-d` la stacca dal terminale).
 - **Vedere il log** di un'istanza già avviata: `qs log -p ~/.config/quickshell`
 - **Provare che risponda:** `qs ipc call shell ping` → deve stampare `pong`.
-- **Elenco dei comandi IPC:** `qs ipc show`. Esempi: `qs ipc call character next`, `qs ipc call character set kuromi`.
+- **Elenco dei comandi IPC:** `qs ipc show` (pannello aperto ora: `qs ipc call panel current`). Esempi: `qs ipc call character next`, `qs ipc call character set kuromi`.
 - **Rigenerare le palette:** `scripts/generate-palettes.sh` (oppure `scripts/generate-palettes.sh kuromi`).
 
 Quickshell ricarica da solo i file `.qml` quando li salvi: non serve riavviare per ogni modifica.

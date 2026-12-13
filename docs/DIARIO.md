@@ -135,3 +135,26 @@ focus da tastiera e `Keys`, `Region` legata a un item, `WlrLayershell.keyboardFo
 - *Etichette per tutte le sezioni* del pannello Suono (Volume, Microfono, Luminosità, Uscita, App).
 - *Rotellina oltre l'ultimo workspace:* crea il workspace successivo (n+1 rispetto all'ultimo con finestre).
   Limite voluto: da un workspace nuovo e vuoto non se ne creano altri, per non lasciare una scia di workspace vuoti.
+
+## Fase 4 — Pill della musica (2026-12-13)
+
+**Fatto**
+- Servizio `Media` (MPRIS nativo) con scelta del lettore attivo, comandi, seek, cambio fonte.
+- Pill al centro: copertina, titolo · artista con scorrimento, barrette animate; nascosta senza lettori.
+- Pannello: selettore delle fonti, copertina grande, testi, barra a onda trascinabile, controlli Expressive
+  (play/pausa cerchio ↔ quadrato arrotondato, pulsante premuto che si allarga).
+- `SUPER+SHIFT+M` e tasti multimediali in `shell.lua` (via IPC, con `playerctl` come riserva).
+- Nuovi componenti: `CoverArt`, `MarqueeText`, `Equalizer`, `WavyProgress`.
+
+**Problemi e soluzioni**
+- *Icone "piene" disegnate a pezzi:* con il rendering di default di Qt (distance field) i glifi del font variabile
+  Material Symbols con `FILL = 1` escono rovinati. Isolato con una finestra di prova (stesse icone con FILL 0, FILL 1
+  normale, FILL 1 + `CurveRendering`): solo la terza è corretta. `MaterialIcon` usa ora `renderType: Text.CurveRendering`.
+  Il problema riguardava anche le icone delle fasi precedenti (volume, luminosità…): ora sono nitide.
+- *Binding loop su `Media.active`:* `active` leggeva `lastPlayer`, aggiornato a ogni cambio di `active`. Ora
+  `lastPlayer` segue `playingPlayer` (il lettore che sta suonando), che non dipende da `active`.
+- *Posizione del brano:* MPRIS non la notifica; si interroga 1 volta/s solo a pannello aperto e in riproduzione.
+- *Screenshot:* quelli del pannello contengono la copertina dell'album (materiale protetto) → non salvati nel repository.
+
+**Concetti nuovi:** MPRIS, `component` in linea, `Flow`, `TapHandler`, `ScriptAction`, `NumberAnimation on`,
+`Image.asynchronous`, `renderType`.

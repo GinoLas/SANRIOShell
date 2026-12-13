@@ -480,3 +480,49 @@ HoverHandler { onHoveredChanged: hovered ? autoClose.stop() : autoClose.restart(
 ```
 Usato dal menu della tray per chiudersi quando il mouse esce.
 https://doc.qt.io/qt-6/qml-qtquick-hoverhandler.html
+
+---
+
+# Concetti introdotti in Fase 4
+
+## MPRIS
+
+Lo standard D-Bus con cui i lettori multimediali (Spotify, browser, mpv…) espongono brano, copertina e comandi.
+`Mpris.players` è l'elenco dei lettori; ognuno (`MprisPlayer`) ha `trackTitle`, `trackArtist`, `trackArtUrl`,
+`isPlaying`, `position`, `length` e funzioni come `togglePlaying()`, `next()`, `previous()`.
+Attenzione: `position` non viene notificata di continuo; si chiede un aggiornamento con `player.positionChanged()`.
+
+https://quickshell.org/docs/types/Quickshell.Services.Mpris/MprisPlayer
+
+## `component` in linea
+
+Un piccolo tipo riutilizzabile definito **dentro** un file, senza crearne uno nuovo:
+```qml
+component ControlButton: Rectangle { property string icon; ... }
+ControlButton { icon: "skip_next" }
+```
+Utile quando un "mattoncino" serve solo a quel file (i tre pulsanti della musica).
+
+## `Flow`
+
+Come `Row`, ma se gli elementi non stanno su una riga vanno a capo (i chip dei lettori).
+
+## `TapHandler`
+
+Gestisce tocchi/clic senza un `MouseArea` che copre tutto: `TapHandler { acceptedButtons: Qt.MiddleButton; onTapped: … }`
+aggiunge il clic centrale alla pill senza disturbare il clic sinistro, gestito altrove.
+
+## `NumberAnimation on <proprietà>` e `ScriptAction`
+
+`NumberAnimation on phase { … loops: Animation.Infinite; running: … }` anima per sempre una proprietà dell'oggetto che
+la contiene (l'onda). `ScriptAction { script: … }` dentro una `SequentialAnimation` esegue codice in un punto preciso
+della sequenza (finita la dissolvenza della copertina, la nuova diventa la "vecchia").
+
+## `Image.asynchronous`
+
+Carica e decodifica l'immagine in un thread separato: la shell non si blocca mentre scarica una copertina da internet.
+
+## `renderType` del testo
+
+Qt può disegnare il testo in modi diversi. Il default usa "distance field" (veloce, ma imperfetto con alcuni font
+variabili); `Text.CurveRendering` disegna le curve vere del font. Le icone del progetto usano il secondo.
