@@ -1,7 +1,7 @@
 // Pill dei workspace di Hyprland. Ogni workspace è un pallino (pieno se ha finestre);
 // quello attivo è una pillola allungata col numero, che "scivola" sul nuovo workspace.
 // Delight: i due bordi della pillola si muovono a velocità diverse (effetto bruco).
-// Clic = vai al workspace; rotellina = successivo/precedente.
+// Clic = vai al workspace; rotellina su = successivo, giù = precedente.
 import QtQuick
 import Quickshell
 import qs.common
@@ -93,7 +93,8 @@ Pill {
         onWheel: event => {
             root._wheelAcc += event.angleDelta.y;
             if (Math.abs(root._wheelAcc) >= 120) {
-                Workspaces.focusRelative(root._wheelAcc > 0 ? -1 : 1);
+                // Rotellina in su (delta positivo) = workspace con numero più alto.
+                Workspaces.focusRelative(root._wheelAcc > 0 ? 1 : -1);
                 root._wheelAcc = 0;
             }
         }

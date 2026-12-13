@@ -57,3 +57,8 @@
 **Concetti nuovi:** proprietà tipizzate/`readonly`/`required`, binding, segnali e `Connections`, componenti = file,
 moduli `qs.*`, singleton, `FileView` + `JsonAdapter`, `Process`, `PanelWindow`, `Variants`, `Repeater`, `anchors`/`Row`,
 `Behavior` e curve, `MouseArea`/`WheelHandler`, `QtQuick.Shapes`, `FolderListModel`, font variabili.
+
+**Ritocchi dopo la prova dell'utente**
+- Rotellina sui workspace invertita: su = numero più alto.
+- Troppo spazio tra barra e finestre (pill 36 px + margine + `gaps_out` 20 di Hyprland): la zona riservata ora è
+  12 px più bassa della barra, così le finestre iniziano a y=54 invece di 64. Fatto lato shell, senza toccare `hyprland.lua`.

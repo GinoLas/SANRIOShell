@@ -6,7 +6,7 @@ Una barra in alto **su ogni monitor**, fatta di pill separate che "galleggiano" 
 | Posizione | Pill | Interazione |
 |---|---|---|
 | sinistra | **Personaggio** (`CharacterButton`) | clic = personaggio successivo, con transizione dei colori |
-| sinistra | **Workspace** (`WorkspacesPill` + `WorkspaceSlot`) | clic = vai al workspace; rotellina = successivo/precedente |
+| sinistra | **Workspace** (`WorkspacesPill` + `WorkspaceSlot`) | clic = vai al workspace; rotellina su = successivo, giù = precedente |
 | centro | (vuoto: musica in Fase 4) | — |
 | destra | **Ora e data** (`ClockPill`) | — (calendario in Fase 3) |
 
@@ -32,6 +32,7 @@ Andando a destra il bordo destro usa la molla veloce e il sinistro quella lenta:
 "raggiunge" la nuova posizione. Al contrario andando a sinistra.
 
 ## Come personalizzarlo
+- **Spazio tra barra e finestre:** `Theme.bar.exclusiveZone` (altezza della barra meno `spacing.md`). Hyprland aggiunge sotto il suo `gaps_out` (20 px); il valore sottratto deve restare minore di `gaps_out`, altrimenti le finestre toccherebbero le pill.
 - **Altezza della barra:** `config/settings.json` → `"bar": { "height": 44 }` (si applica al volo).
 - **Ora 12/24h:** `"clock": { "use24h": false }`.
 - **Numero minimo di workspace mostrati:** `minShown` in `services/Workspaces.qml`.

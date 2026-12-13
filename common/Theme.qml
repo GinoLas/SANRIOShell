@@ -213,6 +213,10 @@ Singleton {
         // Distanza delle pill dal bordo superiore (verticale) e dai lati dello schermo.
         readonly property int margin: root.spacing.xs
         readonly property int sideMargin: root.spacing.sm
+        // Spazio "restituito" alle finestre: Hyprland aggiunge già il suo gaps_out (20 px) sotto
+        // la zona riservata, quindi la riduciamo un po' per non sprecare spazio. Deve restare
+        // minore di gaps_out, altrimenti le finestre toccherebbero le pill.
+        readonly property int exclusiveZone: height - root.spacing.md
         // Altezza di una pill: la barra meno i margini sopra e sotto.
         readonly property int pillHeight: height - margin * 2
         readonly property int gap: root.spacing.sm

@@ -39,4 +39,4 @@ Nota: i tasti multimediali `XF86Audio*` / `XF86MonBrightness*` sono già definit
 |---|---|---|
 | Icona del personaggio | clic | personaggio successivo |
 | Pill dei workspace | clic su un pallino | vai a quel workspace |
-| Pill dei workspace | rotellina | workspace successivo / precedente |
+| Pill dei workspace | rotellina su / giù | workspace successivo / precedente |
