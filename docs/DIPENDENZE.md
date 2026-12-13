@@ -69,6 +69,8 @@ Grazie a `Networking` e `Bluetooth` **non servirà fare parsing di `nmcli`/`blue
 - **`bluetooth.service` è installato (bluez 5.88) ma spento e disabilitato.** Senza, il Bluetooth non funziona
   (né nella shell né altrove). Comando: `sudo systemctl enable --now bluetooth.service`.
   Finché è spento, il log della shell mostra un avviso `Failed to create DBusObjectManagerInterface for "org.bluez"`.
+  **Dopo averlo attivato va riavviata la shell**: il modulo Bluetooth di Quickshell si collega a BlueZ solo all'avvio
+  e non riprova se il servizio compare dopo (verificato). Al prossimo login parte da solo, quindi nessun problema.
 - **Fuso orario di sistema non configurato:** `/etc/localtime` punta a `/usr/share/zoneinfo/Area/Location`
   (un segnaposto rimasto dall'installazione), quindi Qt avvisa "Unable to determine system time zone".
   Comando: `sudo timedatectl set-timezone Europe/Rome` (o il tuo fuso).

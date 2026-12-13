@@ -39,6 +39,7 @@ Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "
 - Screenshot con copertine/immagini protette: non committarli.
 - Firefox/YouTube via MPRIS: dopo un seek ripubblica i metadati senza `mpris:length` e Quickshell riporta durata = posizione; `Media.length` tiene il massimo visto per brano. Da in pausa spesso non dà la durata.
 - `Behavior` su una proprietà `readonly` = errore di caricamento: la shell non parte (la barra sparisce!). Riavviare subito dopo il fix.
+- `Quickshell.Bluetooth` si aggancia a BlueZ solo all'avvio: se `bluetooth.service` parte dopo la shell, serve riavviare qs.
 - Monitor eDP-1 scalato 1.2: coordinate `grim -g` logiche (1600×900).
 - Pagine della pill di stato (`quicksettings`/`wifi`/`bluetooth`/`audio`) = valori di `openPanel` gestiti da `StatusPanel`.
 - Singleton creati al primo accesso: il primo `qs ipc call … get` può restituire valori di default.
