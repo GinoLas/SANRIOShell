@@ -31,7 +31,7 @@ Singleton {
         if (!enabled)
             return "Disattivato";
         if (connectedDevices.length === 1)
-            return connectedDevices[0].name;
+            return connectedDevices[0].name + (connectedDevices[0].batteryAvailable ? ` · ${batteryPercent(connectedDevices[0])}%` : "");
         if (connectedDevices.length > 1)
             return `${connectedDevices.length} dispositivi`;
         return "Nessun dispositivo";
@@ -91,6 +91,19 @@ Singleton {
         return "bluetooth";
     }
 
+    function batteryPercent(device: BluetoothDevice): int {
+        return Math.round(device.battery * 100);
+    }
+
+    // Icona Material della batteria (verticale, a tacche) per una percentuale 0–1.
+    function batteryIcon(level: real): string {
+        if (level >= 0.95)
+            return "battery_full";
+        if (level <= 0.05)
+            return "battery_0_bar";
+        return `battery_${Math.max(1, Math.min(6, Math.round(level * 7)))}_bar`;
+    }
+
     function stateText(device: BluetoothDevice): string {
         if (device.pairing)
             return "Associazione…";
@@ -100,7 +113,7 @@ Singleton {
         case BluetoothDeviceState.Disconnecting:
             return "Disconnessione…";
         case BluetoothDeviceState.Connected:
-            return device.batteryAvailable ? `Connesso · batteria ${Math.round(device.battery * 100)}%` : "Connesso";
+            return "Connesso";
         default:
             return device.paired || device.bonded ? "Non connesso" : "";
         }

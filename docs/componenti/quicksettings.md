@@ -42,7 +42,10 @@ Spento: superficie tonale a pillola. Acceso: `primaryContainer` con angoli più 
   Se si ferma prima (BlueZ la interrompe da sé), al posto dei puntini compare **↻** per farla ripartire.
 - Clic su un dispositivo associato → collega/scollega. Cestino → dimentica.
 - Clic su un dispositivo trovato → **associa**, lo segna come fidato e lo **collega** appena l'associazione riesce.
-- Se il dispositivo comunica la batteria: "Connesso · batteria 80%".
+- **Batteria** dei dispositivi che la comunicano: icona a tacche + percentuale a destra della riga (rossa sotto il 15%),
+  e la percentuale anche nel riquadro Bluetooth dei quick settings ("Cuffie · 80%").
+  Se le cuffie non la mostrano: molte la inviano tramite PipeWire, che su alcune versioni di BlueZ richiede
+  `Experimental = true` in `/etc/bluetooth/main.conf` (serve `sudo`, poi riavviare `bluetooth.service` e la shell).
 - **Serve il servizio di sistema `bluetooth.service`** (vedi DIPENDENZE.md). Senza, la pagina lo dice.
 
 ## File
