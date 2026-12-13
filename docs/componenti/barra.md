@@ -60,5 +60,8 @@ diverse fra loro, nell'ordine di Hyprland. Quello attivo mostra il numero e le i
 - Gli slot hanno larghezze diverse: `WorkspacesPill` calcola larghezze e posizioni dalle destinazioni (non dai
   valori animati), così la pillola dell'attivo e gli slot arrivano insieme, con l'effetto "bruco" di sempre.
 - Tutto a eventi (Hyprland segnala finestre aperte, chiuse e spostate): nessun costo a riposo.
+- **Icone tinte** (predefinito; si cambia in Impostazioni → Barra): un `MultiEffect` con `colorization: 1` ricolora
+  l'icona col `primary` del personaggio (`onPrimary` sul workspace attivo) mantenendo chiari e scuri, così le forme
+  restano riconoscibili. Cambiando personaggio le icone cambiano colore insieme al resto.
 
 ![Workspace con le icone](../screenshot/workspace-icone.png)

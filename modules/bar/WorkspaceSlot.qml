@@ -1,6 +1,8 @@
 // Un singolo workspace nella WorkspacesPill. Vuoto: un pallino (il numero, se attivo).
 // Con finestre: le icone delle app (dal loro .desktop), precedute dal numero se attivo.
+// Le icone sono tinte col colore del tema (Settings.bar.tintAppIcons): primary, onPrimary sull'attivo.
 import QtQuick
+import QtQuick.Effects
 import qs.common
 import qs.components
 import qs.services
@@ -92,11 +94,17 @@ Item {
                     width: Theme.bar.appIconSize
                     height: width
 
+                    readonly property bool tinted: Settings.bar.tintAppIcons
+                    readonly property color tint: root.active ? Theme.onPrimary : Theme.primary
+
                     Image {
                         id: icon
 
+                        readonly property bool ok: app.source !== "" && status === Image.Ready
+
                         anchors.fill: parent
-                        visible: app.source !== "" && status === Image.Ready
+                        // Tinta: l'immagine resta nascosta e la disegna il MultiEffect sotto.
+                        visible: ok && !app.tinted
                         source: app.source
                         sourceSize.width: width * 2
                         sourceSize.height: height * 2
@@ -104,10 +112,21 @@ Item {
                         smooth: true
                     }
 
+                    // Colorizzazione: le forme dell'icona restano, i colori diventano quelli del tema.
+                    // Ridisegnata solo quando cambiano icona o colore (non costa nulla a riposo).
+                    MultiEffect {
+                        anchors.fill: parent
+                        visible: icon.ok && app.tinted
+                        source: icon
+                        colorization: 1
+                        colorizationColor: app.tint
+                        brightness: 0.4
+                    }
+
                     // App senza .desktop o senza icona: una finestra generica.
                     MaterialIcon {
                         anchors.centerIn: parent
-                        visible: !icon.visible
+                        visible: !icon.ok
                         icon: "web_asset"
                         size: Theme.bar.appIconSize
                         color: root.active ? Theme.onPrimary : Theme.onSurfaceVariant
