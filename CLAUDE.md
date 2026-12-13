@@ -54,6 +54,9 @@ Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "
   Non bloccare/inviare password via IPC nei test automatici (negato dal controllo dei permessi): lo prova l'utente.
 - Dopo un ciclo blocco/sblocco, il ricaricamento successivo scrive "Session lock object was destroyed without
   unlocking": innocuo se `hyprctl locked` risponde `false` (controllarlo sempre).
+- Echo Dot (e simili) si collega spesso come sorgente A2DP: per usarlo come cassa scollegarlo e
+  `bluetoothctl connect MAC 0000110b-…` (`BluetoothService.connectAsSpeaker`). Con s2idle, sospendere subito dopo
+  una scorciatoia fa risvegliare al rilascio dei tasti (`Motion.suspendSettleDelay`).
 - Monitor eDP-1 scalato 1.2: coordinate `grim -g` logiche (1600×900).
 - Pagine della pill di stato (`quicksettings`/`wifi`/`bluetooth`/`audio`) = valori di `openPanel` gestiti da `StatusPanel`.
 - Singleton creati al primo accesso: il primo `qs ipc call … get` può restituire valori di default.

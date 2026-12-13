@@ -117,7 +117,7 @@ Item {
         Column {
             width: parent.width
             spacing: Theme.spacing.xs
-            visible: Audio.sinks.length > 1
+            visible: Audio.sinks.length > 0
 
             SectionLabel {
                 text: "Uscita"

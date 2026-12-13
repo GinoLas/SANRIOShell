@@ -9,7 +9,14 @@
 | Luminosità | slider (colori secondari), solo se lo schermo è regolabile |
 
 Ogni sezione ha la sua etichetta (`SectionLabel`), così il pannello è uniforme.
-| Uscita (elenco) | dispositivi audio; clic = sposta l'audio lì. Visibile solo con più di un dispositivo |
+| Uscita (elenco) | dispositivi audio; clic = sposta l'audio lì. Sotto, i dispositivi Bluetooth audio collegati "al contrario" (vedi sotto) |
+
+**Bluetooth "al contrario" (es. Echo Dot):** un dispositivo Bluetooth audio può collegarsi come *sorgente* (manda
+audio al PC, che fa da cassa: profilo "Gateway audio") invece che come *altoparlante*. Il canale audio è uno solo,
+quindi non può fare entrambe le cose. Nella sezione Uscita compare con "clic per usarlo come altoparlante": la shell
+lo scollega e lo ricollega chiedendo il profilo "Audio Sink". Anche collegandolo dal pannello Bluetooth la shell
+chiede subito quel profilo. Se l'Echo torna da solo nel verso sbagliato (es. "Alexa, collegati al Bluetooth"),
+basta quel clic.
 | App | uno slider per ogni app che sta suonando; la sezione è nascosta se nessuna app suona |
 
 Dati: `services/Audio.qml` (`sinks`, `appStreams`, `setDefaultSink`, `setStreamVolume`, `setMicVolume`) e `services/Brightness.qml`.

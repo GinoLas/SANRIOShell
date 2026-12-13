@@ -20,7 +20,7 @@ Esc annulla la conferma; un secondo Esc chiude il menu. Clic fuori dalla scheda 
 Il pulsante selezionato passa da cerchio a quadrato arrotondato pieno (forma e colore animati: "expressive").
 
 ## Blocco schermo — `SUPER + L` (blocca e sospende) / `SUPER + SHIFT + L` (solo blocco)
-`SUPER + L` blocca e, appena il blocco è a schermo, sospende il PC (consumo minimo; al risveglio, con un tasto o
+`SUPER + L` blocca e, appena il blocco è a schermo (più 1,5 s per lasciare i tasti), sospende il PC (consumo minimo; al risveglio, con un tasto o
 aprendo il coperchio, trovi il blocco e scrivi la password). `SUPER + SHIFT + L` blocca senza sospendere.
 
 Usa il protocollo Wayland `ext-session-lock` (`WlSessionLock` di Quickshell): finché è bloccato, il compositor

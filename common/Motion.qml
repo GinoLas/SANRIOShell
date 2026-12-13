@@ -31,6 +31,8 @@ Singleton {
     readonly property int osdHideDelay: 1500
     // Menu sessione: quanto resta valida la richiesta di conferma (riavvia, spegni, esci).
     readonly property int confirmTimeout: 4000
+    // Attesa fra blocco confermato e sospensione (tempo per rilasciare i tasti).
+    readonly property int suspendSettleDelay: 1500
     // Testo che scorre (marquee): pausa agli estremi e velocità in px al secondo.
     // Durata dei toast per urgenza (le critiche restano finché non le chiudi).
     readonly property int toastLowTimeout: 4000

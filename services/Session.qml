@@ -7,6 +7,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
+import qs.common
 
 Singleton {
     id: root
@@ -63,10 +64,22 @@ Singleton {
     function _check(): void {
         if (_afterLock === "" || !LockService.secure)
             return;
-        const action = _afterLock;
-        _afterLock = "";
         lockWait.stop();
-        Quickshell.execDetached(["systemctl", action]);
+        // Breve attesa: se si sospende mentre i tasti (es. SUPER+L) sono ancora premuti,
+        // il loro rilascio risveglia subito il portatile (successo con s2idle).
+        if (!settle.running)
+            settle.start();
+    }
+
+    Timer {
+        id: settle
+
+        interval: Motion.suspendSettleDelay
+        onTriggered: {
+            if (root._afterLock !== "")
+                Quickshell.execDetached(["systemctl", root._afterLock]);
+            root._afterLock = "";
+        }
     }
 
     Connections {
@@ -81,11 +94,7 @@ Singleton {
         id: lockWait
 
         interval: 2000
-        onTriggered: {
-            if (root._afterLock !== "")
-                Quickshell.execDetached(["systemctl", root._afterLock]);
-            root._afterLock = "";
-        }
+        onTriggered: settle.start()
     }
 
     FileView {

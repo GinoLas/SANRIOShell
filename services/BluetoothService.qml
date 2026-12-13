@@ -99,7 +99,10 @@ Singleton {
             } else {
                 // Fidato = BlueZ non chiede il permesso a ogni riconnessione (audio, ecc.).
                 device.trusted = true;
-                device.connect();
+                if (isAudio(device))
+                    connectAsSpeaker(device);
+                else
+                    device.connect();
             }
         } else if (device.pairing) {
             device.cancelPair();
@@ -108,6 +111,36 @@ Singleton {
             pairingTimer.restart();
             device.pair();
         }
+    }
+
+    // Dispositivi audio (casse, cuffie, Echo…).
+    function isAudio(device: BluetoothDevice): bool {
+        return /audio|headset|headphone|speaker/.test(device?.icon ?? "");
+    }
+
+    // Collegati ma non usabili come uscita: alcuni (es. Echo Dot) si collegano "al contrario",
+    // cioè mandano audio AL PC (profilo "Gateway audio"). Il pannello volume li propone.
+    readonly property list<BluetoothDevice> speakerCandidates: connectedDevices.filter(d => isAudio(d) && !Audio.sinks.some(n => (n.name ?? "").includes(d.address.replace(/:/g, "_"))))
+    // Indirizzo del dispositivo che si sta ricollegando come altoparlante ("" = nessuno).
+    property string switchingAddress: ""
+
+    // Collega chiedendo il profilo "Audio Sink" (il dispositivo fa da altoparlante del PC).
+    // Se è già collegato nel verso sbagliato, prima lo scollega: il canale audio è uno solo.
+    // Se il dispositivo rifiuta quel profilo, collegamento normale.
+    function connectAsSpeaker(device: BluetoothDevice): void {
+        if (speakerSwitcher.running)
+            return;
+        switchingAddress = device.address;
+        speakerSwitcher.command = ["sh", "-c", `if bluetoothctl info "$1" | grep -q "Connected: yes"; then bluetoothctl disconnect "$1"; sleep 2; fi; bluetoothctl connect "$1" ${audioSinkUuid} || bluetoothctl connect "$1"`, "sh", device.address];
+        speakerSwitcher.running = true;
+    }
+
+    readonly property string audioSinkUuid: "0000110b-0000-1000-8000-00805f9b34fb"
+
+    Process {
+        id: speakerSwitcher
+
+        onExited: root.switchingAddress = ""
     }
 
     function forget(device: BluetoothDevice): void {

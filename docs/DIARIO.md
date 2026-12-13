@@ -290,3 +290,11 @@ focus da tastiera e `Keys`, `Region` legata a un item, `WlrLayershell.keyboardFo
 - *Verifica:* il test automatico (bloccare e inviare una password via IPC) è stato negato dal controllo dei
   permessi. La grafica è stata verificata in una finestra di anteprima temporanea (`LockContent` separato apposta);
   lo sblocco con la password vera lo verifica l'utente, con la procedura d'emergenza documentata in blocco.md.
+
+**Ritocchi dopo la prova dell'utente**
+- *SUPER+L sospendeva ma il PC si risvegliava dopo 3 s* (risveglio da IRQ 9 ACPI, `last_hw_sleep` 0): la sospensione
+  partiva mentre i tasti erano ancora premuti e il loro rilascio svegliava il portatile (s2idle). Attesa di 1,5 s.
+- *Audio dal PC con l'Echo collegato:* l'Echo era collegato come sorgente (profilo "audio-gateway"), quindi non era
+  un'uscita. `bluetoothctl connect MAC <UUID Audio Sink>` falliva ("Stream End Point in Use") finché non lo si
+  scollegava prima. Ora: sezione Uscita sempre visibile, con i dispositivi "al contrario" e un clic per ricollegarli
+  come altoparlante; il pannello Bluetooth collega i dispositivi audio già con quel profilo.

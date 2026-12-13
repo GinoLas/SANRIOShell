@@ -66,9 +66,13 @@ Singleton {
         return node?.properties["application.name"] ?? node?.description ?? node?.nickname ?? node?.name ?? "";
     }
 
-    // Icona Material per un dispositivo di uscita, dedotta dal nome.
+    // Icona Material per un dispositivo di uscita. Per il Bluetooth vale il tipo dichiarato dal
+    // dispositivo (cassa, cuffie…); altrimenti si deduce dal nome.
     function deviceIcon(node: PwNode): string {
         const d = (node?.description ?? "").toLowerCase() + (node?.name ?? "").toLowerCase();
+        const bt = BluetoothService.devices.find(dev => d.includes(dev.address.replace(/:/g, "_").toLowerCase()));
+        if (bt)
+            return BluetoothService.deviceIcon(bt);
         if (/headphone|headset|cuffi|bluez/.test(d))
             return "headphones";
         if (/hdmi|displayport|monitor/.test(d))

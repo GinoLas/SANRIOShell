@@ -1,8 +1,9 @@
-// Elenco dei dispositivi di uscita: quello attivo è evidenziato (primaryContainer, icona
-// piena); clic su un altro per spostarci l'audio.
+// Sezione "Uscita" del pannello volume: i dispositivi di uscita (quello attivo evidenziato,
+// clic su un altro per spostarci l'audio) e, sotto, i dispositivi Bluetooth audio collegati
+// "al contrario" (mandano audio al PC, es. Echo Dot): clic = ricollegali come altoparlante.
 import QtQuick
+import Quickshell.Bluetooth
 import qs.common
-import qs.components
 import qs.services
 
 Column {
@@ -13,65 +14,30 @@ Column {
     Repeater {
         model: Audio.sinks
 
-        Rectangle {
-            id: entry
-
+        AudioDeviceRow {
             required property var modelData
-            readonly property bool current: modelData === Audio.sink
 
             width: root.width
-            height: Theme.menu.itemHeight
-            radius: mouse.pressed ? Theme.shape.small : current ? height / 2 : Theme.shape.medium
-            color: current ? Theme.primaryContainer : "transparent"
+            icon: Audio.deviceIcon(modelData)
+            title: Audio.nodeName(modelData)
+            current: modelData === Audio.sink
+            onClicked: Audio.setDefaultSink(modelData)
+        }
+    }
 
-            Behavior on radius {
-                SpatialAnim {
-                    speed: "fast"
-                }
-            }
-            Behavior on color {
-                ColorAnim {}
-            }
+    Repeater {
+        model: BluetoothService.speakerCandidates
 
-            StateLayer {
-                hovered: mouse.containsMouse
-                pressed: mouse.pressed
-            }
+        AudioDeviceRow {
+            required property BluetoothDevice modelData
+            readonly property bool switching: BluetoothService.switchingAddress === modelData.address
 
-            Row {
-                anchors.left: parent.left
-                anchors.leftMargin: Theme.spacing.md
-                anchors.right: parent.right
-                anchors.rightMargin: Theme.spacing.md
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: Theme.spacing.md
-
-                MaterialIcon {
-                    anchors.verticalCenter: parent.verticalCenter
-                    icon: Audio.deviceIcon(entry.modelData)
-                    fill: entry.current ? 1 : 0
-                    size: Theme.icon.small
-                    color: entry.current ? Theme.onPrimaryContainer : Theme.onSurfaceVariant
-                }
-
-                StyledText {
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: parent.width - Theme.icon.small - parent.spacing
-                    text: Audio.nodeName(entry.modelData)
-                    elide: Text.ElideRight
-                    color: entry.current ? Theme.onPrimaryContainer : Theme.onSurface
-                    font.weight: entry.current ? Theme.weight.semibold : Theme.weight.regular
-                }
-            }
-
-            MouseArea {
-                id: mouse
-
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: Audio.setDefaultSink(entry.modelData)
-            }
+            width: root.width
+            icon: "bluetooth"
+            title: modelData.name
+            subtitle: switching ? "Collegamento come altoparlante…" : "Manda audio al PC · clic per usarlo come altoparlante"
+            busy: switching
+            onClicked: BluetoothService.connectAsSpeaker(modelData)
         }
     }
 }
