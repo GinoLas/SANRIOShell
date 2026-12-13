@@ -11,13 +11,7 @@ Column {
             key: "showWorkspaces",
             icon: "grid_view",
             title: "Workspace",
-            description: "Le icone delle app aperte a sinistra"
-        },
-        {
-            key: "tintAppIcons",
-            icon: "palette",
-            title: "Icone dei workspace a tinta unita",
-            description: "Col colore del personaggio invece che con i colori originali delle app"
+            description: "I pallini a sinistra"
         },
         {
             key: "showSearch",

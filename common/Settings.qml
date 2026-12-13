@@ -61,8 +61,6 @@ Singleton {
                 property bool showTray: true
                 property bool showStatus: true
                 property bool showNotifications: true
-                // Icone delle app nei workspace tinte col colore del tema (false = colori originali).
-                property bool tintAppIcons: true
             }
 
             property JsonObject clock: JsonObject {
