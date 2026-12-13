@@ -482,5 +482,11 @@ Singleton {
         readonly property int pillHeight: height - margin * 2
         readonly property int gap: root.spacing.sm
         readonly property int pillPadding: root.spacing.sm
+        // Pill dei workspace: icone delle app aperte (al massimo appIcons per workspace).
+        readonly property int appIconSize: 18
+        readonly property int appIconGap: root.spacing.xxs
+        readonly property int appIcons: 2
+        // Spazio riservato al numero del workspace attivo, accanto alle icone.
+        readonly property int wsNumberWidth: 14
     }
 }

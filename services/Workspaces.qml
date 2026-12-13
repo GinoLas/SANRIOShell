@@ -38,6 +38,27 @@ Singleton {
         return (ws?.toplevels?.values?.length ?? 0) > 0;
     }
 
+    // App diverse aperte nel workspace (appId Wayland, o classe di Hyprland), al massimo `max`,
+    // nell'ordine in cui Hyprland elenca le finestre. Usata in un binding: si aggiorna da sola.
+    function appsIn(wsId: int, max: int): var {
+        const ws = Hyprland.workspaces.values.find(w => w.id === wsId);
+        const apps = [];
+        for (const t of ws?.toplevels?.values ?? []) {
+            const id = t.wayland?.appId || t.lastIpcObject?.class || "";
+            if (id !== "" && !apps.includes(id))
+                apps.push(id);
+            if (apps.length >= max)
+                break;
+        }
+        return apps;
+    }
+
+    // Percorso dell'icona di un'app dal suo .desktop ("" se non c'è: si mostra un'icona generica).
+    function appIcon(appId: string): string {
+        const entry = DesktopEntries.heuristicLookup(appId);
+        return entry?.icon ? Quickshell.iconPath(entry.icon, true) : "";
+    }
+
     function focus(wsId: int): void {
         Hyprland.dispatch(`hl.dsp.focus({ workspace = ${wsId} })`);
     }

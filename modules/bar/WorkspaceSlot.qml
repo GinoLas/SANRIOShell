@@ -1,7 +1,9 @@
-// Un singolo workspace nella WorkspacesPill: pallino o numero (se attivo).
+// Un singolo workspace nella WorkspacesPill. Vuoto: un pallino (il numero, se attivo).
+// Con finestre: le icone delle app (dal loro .desktop), precedute dal numero se attivo.
 import QtQuick
 import qs.common
 import qs.components
+import qs.services
 
 Item {
     id: root
@@ -9,15 +11,15 @@ Item {
     property int wsId: 1
     property bool active: false
     property bool occupied: false
+    // appId delle app da mostrare (già limitate dalla pill).
+    property var apps: []
 
     signal clicked
 
     Rectangle {
         id: hoverBg
 
-        anchors.centerIn: parent
-        width: parent.height
-        height: parent.height
+        anchors.fill: parent
         // Morphing: il velo di hover diventa più "squadrato" quando premi.
         radius: mouse.pressed ? Theme.shape.small : height / 2
         color: "transparent"
@@ -35,15 +37,16 @@ Item {
         }
     }
 
-    // Pallino per i workspace non attivi: più grande e pieno se ci sono finestre.
+    // Pallino per i workspace non attivi e senza icone: più grande e pieno se ci sono finestre.
     Rectangle {
         anchors.centerIn: parent
         width: root.occupied ? 8 : 6
         height: width
         radius: width / 2
         color: root.occupied ? Theme.onSurfaceVariant : Theme.outlineVariant
-        opacity: root.active ? 0 : 1
-        scale: root.active ? 0 : 1
+        readonly property bool shown: !root.active && root.apps.length === 0
+        opacity: shown ? 1 : 0
+        scale: shown ? 1 : 0
 
         Behavior on opacity {
             EffectAnim {}
@@ -55,21 +58,61 @@ Item {
         }
     }
 
-    StyledText {
+    // Numero (se attivo) e icone, centrati nello slot.
+    Row {
         anchors.centerIn: parent
-        text: root.wsId
-        color: Theme.onPrimary
-        font.pixelSize: Theme.font.labelLarge
-        font.weight: Theme.weight.bold
-        opacity: root.active ? 1 : 0
-        scale: root.active ? 1 : 0.5
+        spacing: Theme.spacing.xs
 
-        Behavior on opacity {
-            EffectAnim {}
+        StyledText {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: root.active
+            // Larghezza fissa solo accanto alle icone (deve combaciare con WorkspacesPill.slotWidth).
+            width: root.apps.length > 0 ? Theme.bar.wsNumberWidth : implicitWidth
+            horizontalAlignment: Text.AlignHCenter
+            text: root.wsId
+            color: Theme.onPrimary
+            font.pixelSize: Theme.font.labelLarge
+            font.weight: Theme.weight.bold
         }
-        Behavior on scale {
-            SpatialAnim {
-                speed: "fast"
+
+        Row {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: root.apps.length > 0
+            spacing: Theme.bar.appIconGap
+
+            Repeater {
+                model: root.apps
+
+                Item {
+                    id: app
+
+                    required property string modelData
+                    readonly property string source: Workspaces.appIcon(modelData)
+
+                    width: Theme.bar.appIconSize
+                    height: width
+
+                    Image {
+                        id: icon
+
+                        anchors.fill: parent
+                        visible: app.source !== "" && status === Image.Ready
+                        source: app.source
+                        sourceSize.width: width * 2
+                        sourceSize.height: height * 2
+                        asynchronous: true
+                        smooth: true
+                    }
+
+                    // App senza .desktop o senza icona: una finestra generica.
+                    MaterialIcon {
+                        anchors.centerIn: parent
+                        visible: !icon.visible
+                        icon: "web_asset"
+                        size: Theme.bar.appIconSize
+                        color: root.active ? Theme.onPrimary : Theme.onSurfaceVariant
+                    }
+                }
             }
         }
     }

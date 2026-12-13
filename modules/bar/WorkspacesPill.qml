@@ -1,5 +1,6 @@
-// Pill dei workspace di Hyprland. Ogni workspace è un pallino (pieno se ha finestre);
-// quello attivo è una pillola allungata col numero, che "scivola" sul nuovo workspace.
+// Pill dei workspace di Hyprland. Un workspace vuoto è un pallino; uno con finestre mostra le
+// icone delle sue app (al massimo Theme.bar.appIcons); quello attivo è una pillola col numero
+// (e le icone), che "scivola" sul nuovo workspace. Gli slot hanno quindi larghezze diverse.
 // Delight: i due bordi della pillola si muovono a velocità diverse (effetto bruco).
 // Clic = vai al workspace; rotellina su = successivo, giù = precedente.
 import QtQuick
@@ -17,6 +18,25 @@ Pill {
     readonly property int activeSlotWidth: Math.round(slot * 1.8)
     readonly property int activeId: Workspaces.activeIdFor(screen)
     readonly property int activeIndex: activeId - 1
+    // Margine ai lati delle icone: le centra in uno slot quadrato.
+    readonly property int iconPad: (slot - Theme.bar.appIconSize) / 2
+
+    // App di ogni workspace, larghezza di ogni slot e posizione: calcolate dalle destinazioni
+    // (non dai valori animati), così indicatore e slot arrivano insieme nel punto giusto.
+    readonly property var appLists: Array.from({
+        length: Workspaces.shownCount
+    }, (_, i) => Workspaces.appsIn(i + 1, Theme.bar.appIcons))
+    readonly property var widths: appLists.map((apps, i) => slotWidth(i + 1, apps.length))
+    readonly property var offsets: widths.map((_, i) => widths.slice(0, i).reduce((a, b) => a + b, 0))
+
+    function slotWidth(wsId: int, apps: int): int {
+        const active = wsId === activeId;
+        if (apps === 0)
+            return active ? activeSlotWidth : slot;
+        const icons = apps * Theme.bar.appIconSize + (apps - 1) * Theme.bar.appIconGap;
+        const number = active ? Theme.bar.wsNumberWidth + Theme.spacing.xs : 0;
+        return Math.max(slot, number + icons + iconPad * 2);
+    }
 
     padding: Theme.spacing.xs
     spacing: 0
@@ -24,17 +44,17 @@ Pill {
     Item {
         id: track
 
-        implicitWidth: (Workspaces.shownCount - 1) * root.slot + root.activeSlotWidth
+        implicitWidth: root.widths.reduce((a, b) => a + b, 0)
         implicitHeight: root.slot
 
         // Indicatore dell'attivo: bordi sinistro e destro animati separatamente.
         Rectangle {
             id: indicator
 
-            property real leftEdge: root.activeIndex * root.slot
+            property real leftEdge: root.offsets[root.activeIndex] ?? 0
             // Calcolato dalla destinazione, non da leftEdge: leftEdge letto qui sarebbe il
             // valore già animato e i due ritardi si sommerebbero.
-            property real rightEdge: root.activeIndex * root.slot + root.activeSlotWidth
+            property real rightEdge: (root.offsets[root.activeIndex] ?? 0) + (root.widths[root.activeIndex] ?? root.activeSlotWidth)
             // Direzione dell'ultimo spostamento: decide quale bordo è "in testa".
             property bool movingRight: true
 
@@ -65,8 +85,9 @@ Pill {
                 wsId: index + 1
                 active: wsId === root.activeId
                 occupied: Workspaces.isOccupied(wsId)
-                x: index * root.slot + (index > root.activeIndex ? root.activeSlotWidth - root.slot : 0)
-                width: active ? root.activeSlotWidth : root.slot
+                apps: root.appLists[index] ?? []
+                x: root.offsets[index] ?? 0
+                width: root.widths[index] ?? root.slot
                 height: root.slot
                 onClicked: Workspaces.focus(wsId)
 
@@ -82,7 +103,12 @@ Pill {
 
     // La direzione va calcolata PRIMA che i Behavior partano: per questo la
     // impostiamo quando cambia l'attivo, confrontando con la posizione corrente.
-    onActiveIndexChanged: indicator.movingRight = activeIndex * slot >= indicator.x
+    // (Si confronta con l'indice precedente: le posizioni dipendono a loro volta dall'attivo.)
+    property int _lastIndex: activeIndex
+    onActiveIndexChanged: {
+        indicator.movingRight = activeIndex >= _lastIndex;
+        _lastIndex = activeIndex;
+    }
 
     // Le rotelline "a scatti" danno 120 per tacca; i touchpad tanti valori piccoli;
     // scorrendo veloce un solo evento può valere più tacche (240, 360…).

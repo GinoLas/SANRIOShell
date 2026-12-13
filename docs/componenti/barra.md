@@ -50,3 +50,15 @@ destinazione a partire dall'ultima richiesta inviata (`_pendingId`), non dal wor
 ## Pill al centro e pannelli
 Lente e musica svaniscono mentre è aperto un pannello che arriva al centro (temi, quick settings, calendario,
 notifiche; la musica anche col launcher). Non ricevono clic finché sono nascoste.
+
+## Icone delle app nei workspace
+Un workspace con finestre mostra le icone delle sue app al posto del pallino: al massimo 2 (`Theme.bar.appIcons`),
+diverse fra loro, nell'ordine di Hyprland. Quello attivo mostra il numero e le icone. Vuoto = pallino come prima.
+
+- L'app si riconosce dall'`appId` Wayland della finestra (o dalla classe di Hyprland) e l'icona dal suo file
+  `.desktop` (`DesktopEntries.heuristicLookup`); senza icona compare una finestra generica.
+- Gli slot hanno larghezze diverse: `WorkspacesPill` calcola larghezze e posizioni dalle destinazioni (non dai
+  valori animati), così la pillola dell'attivo e gli slot arrivano insieme, con l'effetto "bruco" di sempre.
+- Tutto a eventi (Hyprland segnala finestre aperte, chiuse e spostate): nessun costo a riposo.
+
+![Workspace con le icone](../screenshot/workspace-icone.png)

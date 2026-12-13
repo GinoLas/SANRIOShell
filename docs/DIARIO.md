@@ -367,3 +367,4 @@ navigazione con Tab dentro i quick settings.
 
   Inoltre la memoria dei processi ora è quella propria (statm) e non la RSS: il font delle icone mappato centinaia
   di volte faceva risultare la shell a 1,3 GB, contro i ~460 MB reali.
+- **Icone delle app nei workspace** (fino a 2 per workspace), al posto del pallino.
