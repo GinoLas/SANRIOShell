@@ -19,6 +19,9 @@ Singleton {
     readonly property int spatialFastDuration: Math.round(350 * factor)
     readonly property int spatialDefaultDuration: Math.round(500 * factor)
     readonly property int spatialSlowDuration: Math.round(650 * factor)
+    // Espansione dei pannelli dalla barra: un po' più lunga e più "molla" degli altri.
+    readonly property int panelDuration: Math.round(700 * factor)
+    readonly property int panelCloseDuration: Math.round(550 * factor)
     readonly property int effectsFastDuration: Math.round(150 * factor)
     readonly property int effectsDefaultDuration: Math.round(200 * factor)
     readonly property int effectsSlowDuration: Math.round(300 * factor)
@@ -26,6 +29,9 @@ Singleton {
     readonly property int breathDuration: 1200
     // Quanto resta visibile l'OSD dopo l'ultimo cambiamento.
     readonly property int osdHideDelay: 1500
+    // Menu della tray: tempo per raggiungerlo dall'icona, e tolleranza quando il mouse esce.
+    readonly property int menuReachDelay: 1500
+    readonly property int menuLeaveDelay: 350
     // Cambio di personaggio: una dissolvenza di colori lunga e morbida, ben visibile.
     readonly property int themeDuration: Math.round(800 * factor)
 
@@ -34,6 +40,9 @@ Singleton {
     readonly property list<real> spatialFastCurve: reduced ? effectsCurve : [0.42, 1.67, 0.21, 0.90, 1, 1]
     readonly property list<real> spatialDefaultCurve: reduced ? effectsCurve : [0.38, 1.21, 0.22, 1.00, 1, 1]
     readonly property list<real> spatialSlowCurve: reduced ? effectsCurve : [0.39, 1.29, 0.35, 0.98, 1, 1]
+    // Overshoot più marcato (≈ 10%) rispetto agli standard M3: richiesto dall'utente.
+    readonly property list<real> panelCurve: reduced ? effectsCurve : [0.34, 1.56, 0.42, 0.98, 1, 1]
+    readonly property list<real> panelCloseCurve: reduced ? effectsCurve : [0.38, 1.35, 0.4, 1.0, 1, 1]
     readonly property list<real> effectsCurve: [0.34, 0.80, 0.34, 1.00, 1, 1]
     // Standard emphasized (decelerate): per le transizioni lunghe di colore.
     readonly property list<real> emphasizedCurve: [0.05, 0.7, 0.1, 1.0, 1, 1]

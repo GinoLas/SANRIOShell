@@ -471,3 +471,12 @@ https://doc.qt.io/qt-6/qml-qtquick-effects-rectangularshadow.html
 
 Con un modello che è un elenco di oggetti (es. i dispositivi audio), ogni elemento creato riceve l'oggetto in
 `modelData`; dichiararlo `required property var modelData` rende esplicito cosa il delegato si aspetta.
+
+## `HoverHandler` (sapere se il mouse è sopra)
+
+Rileva il passaggio del mouse senza "rubare" clic agli elementi sottostanti (a differenza di un `MouseArea`).
+```qml
+HoverHandler { onHoveredChanged: hovered ? autoClose.stop() : autoClose.restart() }
+```
+Usato dal menu della tray per chiudersi quando il mouse esce.
+https://doc.qt.io/qt-6/qml-qtquick-hoverhandler.html

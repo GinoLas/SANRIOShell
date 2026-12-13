@@ -8,7 +8,7 @@
 | Microfono | pulsante muto + slider del volume del microfono (colori terziari) |
 | Luminosità | slider (colori secondari), solo se lo schermo è regolabile |
 | Uscita (elenco) | dispositivi audio; clic = sposta l'audio lì. Visibile solo con più di un dispositivo |
-| App | uno slider per ogni app che sta suonando, o un messaggio simpatico se non ce ne sono |
+| App | uno slider per ogni app che sta suonando; la sezione è nascosta se nessuna app suona |
 
 Dati: `services/Audio.qml` (`sinks`, `appStreams`, `setDefaultSink`, `setStreamVolume`, `setMicVolume`) e `services/Brightness.qml`.
 

@@ -1,5 +1,5 @@
 // Volume per singola app (gli "stream" Pipewire in riproduzione).
-// Se nessuna app sta suonando mostra un messaggio simpatico al posto dell'elenco.
+// Il pannello nasconde l'intera sezione quando nessuna app sta suonando.
 import QtQuick
 import Quickshell.Widgets
 import qs.common
@@ -10,14 +10,6 @@ Column {
     id: root
 
     spacing: Theme.spacing.sm
-
-    StyledText {
-        visible: Audio.appStreams.length === 0
-        width: root.width
-        text: "Nessuna app sta suonando… silenzio da biblioteca 🎵"
-        color: Theme.onSurfaceVariant
-        wrapMode: Text.WordWrap
-    }
 
     Repeater {
         model: Audio.appStreams

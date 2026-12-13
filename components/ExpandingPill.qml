@@ -46,8 +46,8 @@ Item {
 
     Behavior on progress {
         SpatialAnim {
-            // Aprire è il momento "wow" (più lento, più molla); chiudere è più rapido.
-            speed: root.expanded ? "slow" : "default"
+            // Preset dedicati e più elastici; chiudere è un po' più rapido.
+            speed: root.expanded ? "panel" : "panelClose"
         }
     }
 

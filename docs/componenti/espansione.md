@@ -73,6 +73,8 @@ Il pannello è un `Item` con `implicitWidth`/`implicitHeight`; per convenzione i
 | `common/GlobalStates.qml` | Quale pannello è aperto e dove |
 
 ## Personalizzare
-- Velocità/molla: `speed` nel `Behavior on progress` (`"slow"` apertura, `"default"` chiusura) e curve in `Motion.qml`.
+- Velocità/molla: preset dedicati `"panel"` (apertura, 700 ms, overshoot ≈ 10%) e `"panelClose"` (550 ms) di
+  `SpatialAnim`; durate e curve in `Motion.qml` (`panelDuration`, `panelCurve`, …). Più alto il secondo valore della
+  curva (es. `1.56`), più marcato il rimbalzo.
 - Quando compare il contenuto: le soglie `0.35` e `0.5` nell'`opacity` del `Loader`.
 - Raggio, padding, margine dal fondo: `Theme.panel`.

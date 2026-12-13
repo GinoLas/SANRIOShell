@@ -1,6 +1,7 @@
 // Menu di un'icona della tray, disegnato in stile M3 (al posto del menu Qt "nativo").
 // Legge le voci con QsMenuOpener; i sottomenu si aprono "dentro" lo stesso popup, con
-// una voce "Indietro" in cima. Si chiude con clic fuori (HyprlandFocusGrab) o con Esc.
+// una voce "Indietro" in cima. Si chiude quando il mouse ne esce (con un attimo di
+// tolleranza), se il mouse non ci entra affatto, scegliendo una voce, con clic fuori o con Esc.
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
@@ -17,16 +18,31 @@ PopupWindow {
     readonly property var currentMenu: stack.length > 0 ? stack[stack.length - 1] : trayItem?.menu ?? null
 
     function openFor(item: SystemTrayItem, anchorItem: Item): void {
+        // Riclic sulla stessa icona = chiudi.
+        if (visible && trayItem === item) {
+            close();
+            return;
+        }
         trayItem = item;
         stack = [];
         anchor.item = anchorItem;
         visible = true;
         openAnim.restart();
+        // Il mouse parte dall'icona: gli diamo il tempo di raggiungere il menu.
+        autoClose.interval = Motion.menuReachDelay;
+        autoClose.restart();
     }
 
     function close(): void {
         visible = false;
         stack = [];
+        autoClose.stop();
+    }
+
+    Timer {
+        id: autoClose
+
+        onTriggered: root.close()
     }
 
     anchor.edges: Edges.Bottom
@@ -60,6 +76,19 @@ PopupWindow {
         transformOrigin: Item.Top
         focus: true
         Keys.onEscapePressed: root.close()
+
+        // Dentro il menu: niente chiusura. Uscendo: chiusura dopo un breve ritardo
+        // (se rientri in tempo, il menu resta aperto).
+        HoverHandler {
+            onHoveredChanged: {
+                if (hovered) {
+                    autoClose.stop();
+                } else if (root.visible) {
+                    autoClose.interval = Motion.menuLeaveDelay;
+                    autoClose.restart();
+                }
+            }
+        }
 
         Column {
             id: list

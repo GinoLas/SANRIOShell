@@ -21,6 +21,10 @@ Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "
 - Preferire i moduli nativi Quickshell (Pipewire, Networking, Bluetooth, UPower, Mpris, Notifications, SystemTray, Hyprland…).
 - Ogni pannello apribile da tastiera: stato in `GlobalStates` + `IpcHandler`.
 
+## Preferenze dell'utente
+- **Niente slogan/battute** negli stati vuoti (anche se PROMPT.md li suggerisce): sezione nascosta o testo neutro.
+- Pannelli espandibili: usare `SpatialAnim { speed: "panel" / "panelClose" }` (più elastici dello standard M3).
+
 ## Trappole note (verificate)
 - `pragma Singleton` **alla riga 1**: lo scanner di Quickshell si ferma alla prima `{` (anche in un commento) e il file non viene riconosciuto come singleton, senza errori.
 - Proprietà `on` + Maiuscola (`onPrimary`): niente valore iniziale né `Behavior` (crash). Vedi pattern `_onX` in `common/Theme.qml`.

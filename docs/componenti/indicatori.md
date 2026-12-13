@@ -36,7 +36,11 @@ l'audio è attivo e vuota quando è muto, la batteria "respira" lentamente in ca
 ## Il menu della tray
 Le voci arrivano dall'app via D-Bus (DBusMenu); `QsMenuOpener` le trasforma in un elenco. Ogni voce può essere
 separatore, normale, casella, radio o sottomenu. I sottomenu si aprono nello stesso riquadro, con "Indietro" in cima.
-Il menu si chiude cliccando fuori (`HyprlandFocusGrab`), con Esc o scegliendo una voce.
+Il menu si chiude:
+- quando il mouse **esce** dal menu (dopo 350 ms: se rientri in tempo resta aperto);
+- se il mouse **non ci entra** entro 1,5 s dall'apertura;
+- riclicando la stessa icona, scegliendo una voce, con Esc o cliccando fuori.
+I tempi sono `Motion.menuLeaveDelay` e `Motion.menuReachDelay`.
 Le icone delle voci vengono dal tema **Breeze** (`//@ pragma IconTheme breeze` in `shell.qml`).
 
 ## Comandi da terminale

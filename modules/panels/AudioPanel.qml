@@ -100,6 +100,7 @@ Item {
         }
 
         Column {
+            visible: Audio.appStreams.length > 0
             width: parent.width
             spacing: Theme.spacing.xs
 

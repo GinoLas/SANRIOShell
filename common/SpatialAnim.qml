@@ -3,10 +3,20 @@
 import QtQuick
 
 NumberAnimation {
-    // "fast" | "default" | "slow"
+    // "fast" | "default" | "slow" | "panel" (apertura pannelli) | "panelClose"
     property string speed: "default"
 
-    duration: speed === "fast" ? Motion.spatialFastDuration : speed === "slow" ? Motion.spatialSlowDuration : Motion.spatialDefaultDuration
+    duration: ({
+            fast: Motion.spatialFastDuration,
+            slow: Motion.spatialSlowDuration,
+            panel: Motion.panelDuration,
+            panelClose: Motion.panelCloseDuration
+        })[speed] ?? Motion.spatialDefaultDuration
     easing.type: Easing.BezierSpline
-    easing.bezierCurve: speed === "fast" ? Motion.spatialFastCurve : speed === "slow" ? Motion.spatialSlowCurve : Motion.spatialDefaultCurve
+    easing.bezierCurve: ({
+            fast: Motion.spatialFastCurve,
+            slow: Motion.spatialSlowCurve,
+            panel: Motion.panelCurve,
+            panelClose: Motion.panelCloseCurve
+        })[speed] ?? Motion.spatialDefaultCurve
 }

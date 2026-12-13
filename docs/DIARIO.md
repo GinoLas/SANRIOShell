@@ -122,3 +122,11 @@ moduli `qs.*`, singleton, `FileView` + `JsonAdapter`, `Process`, `PanelWindow`, 
 **Concetti nuovi:** `Component` e `Loader`, animare un solo `progress` e derivare tutto con binding, `clip`,
 focus da tastiera e `Keys`, `Region` legata a un item, `WlrLayershell.keyboardFocus`, `Grid`, `transform`/`Translate`,
 `RectangularShadow`, angoli diversi per lato (`topLeftRadius`…), `required property modelData`.
+
+**Ritocchi dopo la prova dell'utente**
+- *Menu della tray impossibile da chiudere:* `HyprlandFocusGrab` su una `PopupWindow` non bastava. Ora il menu si chiude
+  quando il mouse ne esce (`HoverHandler` + timer di 350 ms, annullato se rientri), se il mouse non ci arriva entro
+  1,5 s, o riclicando l'icona. Verificati timer e riclic con un comando IPC di debug temporaneo (poi rimosso).
+- *Niente slogan:* tolto il messaggio scherzoso del pannello Suono; la sezione "App" sparisce se è vuota.
+  Regola per tutto il progetto: il "delight" sta nel movimento e nelle forme, non nei testi.
+- *Pannelli più elastici:* nuovi preset `panel`/`panelClose` in `Motion` con overshoot ≈ 10% (prima ≈ 5%).
