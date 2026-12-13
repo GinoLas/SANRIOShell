@@ -6,7 +6,7 @@ Una barra in alto **su ogni monitor**, fatta di pill separate che "galleggiano" 
 | Posizione | Pill | Interazione |
 |---|---|---|
 | sinistra | **Personaggio** (`CharacterButton`) | clic = personaggio successivo, con transizione dei colori |
-| sinistra | **Workspace** (`WorkspacesPill` + `WorkspaceSlot`) | clic = vai al workspace; rotellina su = successivo, giù = precedente (si ferma al primo e all'ultimo slot mostrato, senza ricominciare dal fondo) |
+| sinistra | **Workspace** (`WorkspacesPill` + `WorkspaceSlot`) | clic = vai al workspace; rotellina su = successivo, giù = precedente (non ricomincia dal fondo; in su, dopo l'ultimo workspace con finestre, ne crea **uno** nuovo) |
 | centro | (vuoto: musica in Fase 4) | — |
 | destra | **Tray** e **indicatori** (volume, luminosità, batteria): vedi [indicatori.md](indicatori.md) | rotellina, clic |
 | destra | **Ora e data** (`ClockPill`) | — (calendario in Fase 3) |
@@ -42,4 +42,5 @@ destinazione a partire dall'ultima richiesta inviata (`_pendingId`), non dal wor
 - **Altezza della barra:** `config/settings.json` → `"bar": { "height": 44 }` (si applica al volo).
 - **Ora 12/24h:** `"clock": { "use24h": false }`.
 - **Numero minimo di workspace mostrati:** `minShown` in `services/Workspaces.qml`.
+- **Fin dove arriva la rotellina:** `scrollLimit` in `services/Workspaces.qml` (ultimo occupato + 1, almeno `minShown`).
 - **Formato della data:** `ClockPill.qml`, stringa `"ddd d MMM"` (formati Qt: https://doc.qt.io/qt-6/qml-qtqml-qt.html#formatDateTime-method).

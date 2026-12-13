@@ -21,7 +21,7 @@ Singleton {
     readonly property int spatialSlowDuration: Math.round(650 * factor)
     // Espansione dei pannelli dalla barra: un po' più lunga e più "molla" degli altri.
     readonly property int panelDuration: Math.round(700 * factor)
-    readonly property int panelCloseDuration: Math.round(550 * factor)
+    readonly property int panelCloseDuration: Math.round(600 * factor)
     readonly property int effectsFastDuration: Math.round(150 * factor)
     readonly property int effectsDefaultDuration: Math.round(200 * factor)
     readonly property int effectsSlowDuration: Math.round(300 * factor)
@@ -42,7 +42,8 @@ Singleton {
     readonly property list<real> spatialSlowCurve: reduced ? effectsCurve : [0.39, 1.29, 0.35, 0.98, 1, 1]
     // Overshoot più marcato (≈ 10%) rispetto agli standard M3: richiesto dall'utente.
     readonly property list<real> panelCurve: reduced ? effectsCurve : [0.34, 1.56, 0.42, 0.98, 1, 1]
-    readonly property list<real> panelCloseCurve: reduced ? effectsCurve : [0.38, 1.35, 0.4, 1.0, 1, 1]
+    // Chiusura: stessa elasticità dell'apertura, così la pill "atterra" rimbalzando.
+    readonly property list<real> panelCloseCurve: reduced ? effectsCurve : [0.34, 1.56, 0.42, 0.98, 1, 1]
     readonly property list<real> effectsCurve: [0.34, 0.80, 0.34, 1.00, 1, 1]
     // Standard emphasized (decelerate): per le transizioni lunghe di colore.
     readonly property list<real> emphasizedCurve: [0.05, 0.7, 0.1, 1.0, 1, 1]

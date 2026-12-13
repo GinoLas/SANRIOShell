@@ -108,9 +108,10 @@ Pill {
                 return;
             root._wheelAcc -= steps * 120;
             // Rotellina in su (delta positivo) = workspace con numero più alto.
-            // Si resta dentro gli slot mostrati (niente giro dall'ultimo al primo).
+            // Niente giro dall'ultimo al primo; in su si può creare UN workspace nuovo
+            // dopo l'ultimo con finestre (vedi Workspaces.scrollLimit).
             const base = root._pendingId > 0 ? root._pendingId : root.activeId;
-            const target = Math.max(1, Math.min(Workspaces.shownCount, base + steps));
+            const target = Math.max(1, Math.min(Workspaces.scrollLimit, base + steps));
             if (target !== base) {
                 root._pendingId = target;
                 Workspaces.focus(target);

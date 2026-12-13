@@ -130,3 +130,8 @@ focus da tastiera e `Keys`, `Region` legata a un item, `WlrLayershell.keyboardFo
 - *Niente slogan:* tolto il messaggio scherzoso del pannello Suono; la sezione "App" sparisce se è vuota.
   Regola per tutto il progetto: il "delight" sta nel movimento e nelle forme, non nei testi.
 - *Pannelli più elastici:* nuovi preset `panel`/`panelClose` in `Motion` con overshoot ≈ 10% (prima ≈ 5%).
+- *Rimbalzo anche in chiusura:* `progress` ora può scendere sotto 0; sotto 0 le misure si scalano sulla pill
+  (`× (1 + progress)`) e non sulla differenza col pannello, che l'avrebbe schiacciata. Curva di chiusura = apertura.
+- *Etichette per tutte le sezioni* del pannello Suono (Volume, Microfono, Luminosità, Uscita, App).
+- *Rotellina oltre l'ultimo workspace:* crea il workspace successivo (n+1 rispetto all'ultimo con finestre).
+  Limite voluto: da un workspace nuovo e vuoto non se ne creano altri, per non lasciare una scia di workspace vuoti.

@@ -25,64 +25,90 @@ Item {
             onClicked: GlobalStates.close()
         }
 
-        // Uscita: pulsante muto + slider.
-        Row {
+        Column {
             width: parent.width
-            spacing: Theme.spacing.sm
+            spacing: Theme.spacing.xs
 
-            IconButton {
-                anchors.verticalCenter: parent.verticalCenter
-                icon: Audio.muted ? "volume_off" : "volume_up"
-                checkable: true
-                checked: !Audio.muted
-                onClicked: Audio.toggleMute()
+            SectionLabel {
+                text: "Volume"
             }
 
-            M3Slider {
-                anchors.verticalCenter: parent.verticalCenter
-                width: parent.width - Theme.iconButtonSize - parent.spacing
-                value: Audio.muted ? 0 : Audio.volume
-                icon: Audio.icon
-                onMoved: v => Audio.setVolume(v)
+            Row {
+                width: parent.width
+                spacing: Theme.spacing.sm
+
+                IconButton {
+                    anchors.verticalCenter: parent.verticalCenter
+                    icon: Audio.muted ? "volume_off" : "volume_up"
+                    checkable: true
+                    checked: !Audio.muted
+                    onClicked: Audio.toggleMute()
+                }
+
+                M3Slider {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: parent.width - Theme.iconButtonSize - parent.spacing
+                    value: Audio.muted ? 0 : Audio.volume
+                    icon: Audio.icon
+                    onMoved: v => Audio.setVolume(v)
+                }
             }
         }
 
-        // Microfono.
-        Row {
-            width: parent.width
-            spacing: Theme.spacing.sm
+        Column {
             visible: Audio.source !== null
+            width: parent.width
+            spacing: Theme.spacing.xs
 
-            IconButton {
-                anchors.verticalCenter: parent.verticalCenter
-                icon: Audio.micIcon
-                checkable: true
-                checked: !Audio.micMuted
-                onClicked: Audio.toggleMicMute()
+            SectionLabel {
+                text: "Microfono"
             }
 
-            M3Slider {
-                anchors.verticalCenter: parent.verticalCenter
-                width: parent.width - Theme.iconButtonSize - parent.spacing
-                value: Audio.micMuted ? 0 : Audio.micVolume
-                icon: "mic"
-                activeColor: Theme.tertiary
-                activeContentColor: Theme.onTertiary
-                inactiveColor: Theme.tertiaryContainer
-                inactiveContentColor: Theme.onTertiaryContainer
-                onMoved: v => Audio.setMicVolume(v)
+            Row {
+                width: parent.width
+                spacing: Theme.spacing.sm
+                visible: Audio.source !== null
+
+                IconButton {
+                    anchors.verticalCenter: parent.verticalCenter
+                    icon: Audio.micIcon
+                    checkable: true
+                    checked: !Audio.micMuted
+                    onClicked: Audio.toggleMicMute()
+                }
+
+                M3Slider {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: parent.width - Theme.iconButtonSize - parent.spacing
+                    value: Audio.micMuted ? 0 : Audio.micVolume
+                    icon: "mic"
+                    activeColor: Theme.tertiary
+                    activeContentColor: Theme.onTertiary
+                    inactiveColor: Theme.tertiaryContainer
+                    inactiveContentColor: Theme.onTertiaryContainer
+                    onMoved: v => Audio.setMicVolume(v)
+                }
             }
         }
 
-        // Luminosità (solo se c'è uno schermo regolabile).
-        M3Slider {
-            width: parent.width
+        Column {
             visible: Brightness.available
-            value: Brightness.brightness
-            icon: Brightness.icon
-            activeColor: Theme.secondary
-            activeContentColor: Theme.onSecondary
-            onMoved: v => Brightness.setBrightness(v)
+            width: parent.width
+            spacing: Theme.spacing.xs
+
+            SectionLabel {
+                text: "Luminosità"
+            }
+
+            M3Slider {
+                width: parent.width
+                visible: Brightness.available
+                value: Brightness.brightness
+                icon: Brightness.icon
+                activeColor: Theme.secondary
+                activeContentColor: Theme.onSecondary
+                onMoved: v => Brightness.setBrightness(v)
+            }
         }
 
         Column {

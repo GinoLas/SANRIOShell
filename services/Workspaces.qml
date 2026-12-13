@@ -19,6 +19,13 @@ Singleton {
     // Numero di slot nella barra: almeno minShown, di più se serve.
     readonly property int shownCount: Math.max(minShown, ...existingIds)
 
+    // Il workspace con finestre dal numero più alto (0 se non ce ne sono).
+    readonly property int highestOccupiedId: Math.max(0, ...Hyprland.workspaces.values.filter(w => w.id > 0 && (w.toplevels?.values?.length ?? 0) > 0).map(w => w.id))
+
+    // Fin dove si può arrivare con la rotellina: un workspace NUOVO oltre l'ultimo occupato
+    // (Hyprland lo crea al volo), ma non una fila di workspace vuoti uno dopo l'altro.
+    readonly property int scrollLimit: Math.max(minShown, highestOccupiedId + 1)
+
     // Workspace attivo sul monitor che contiene lo schermo dato (ogni barra ha il suo).
     function activeIdFor(screen): int {
         const monitor = Hyprland.monitorFor(screen);

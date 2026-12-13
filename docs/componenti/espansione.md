@@ -10,7 +10,8 @@ Il meccanismo che fa "diventare" una pill il suo pannello, come le transizioni *
 3. Il contenuto della pill **sfuma via subito** (primo terzo dell'animazione).
 4. Il contenuto del pannello **compare in dissolvenza dalla metà** dell'animazione, rivelato dai bordi che crescono.
 5. Le **altre pill si spostano** fluidamente per fargli spazio: la larghezza della pill fa parte della `Row` della barra.
-6. Alla chiusura avviene il contrario (un po' più rapido) e il pannello si ritrae nella pill.
+6. Alla chiusura avviene il contrario e il pannello si ritrae nella pill, che per "quantità di moto" diventa per un
+   attimo un po' più piccola del normale (≈ 10%) e poi torna alla sua misura; le pill vicine seguono il rimbalzo.
 
 ## Come funziona: una sola proprietà, `progress`
 
@@ -25,6 +26,10 @@ ombra:      assente ──▶ leggera
 ```
 Tutto il resto è *binding* su `progress`: basta animare un numero e ogni misura lo segue fotogramma per fotogramma.
 `lerp(a, b, t) = a + (b − a)·t` è l'interpolazione lineare (come in C: `a + (b - a) * t`).
+
+**Il rimbalzo in chiusura.** La curva fa scendere `progress` un po' sotto 0. Se si usasse la stessa formula,
+la pill si restringerebbe del 10% *della differenza col pannello* (decine di pixel: schiacciata). Per questo sotto 0
+le misure si scalano sulla pill stessa: `misura × (1 + progress)`, cioè −0.1 → 90% della pill.
 
 Il contenuto del pannello ha **subito la misura finale** (non si deforma); la superficie che cresce ha `clip: true`
 e lo "scopre" man mano. Il pannello viene creato solo quando serve (`Loader`) e distrutto quando la pill è di nuovo chiusa.
@@ -73,8 +78,8 @@ Il pannello è un `Item` con `implicitWidth`/`implicitHeight`; per convenzione i
 | `common/GlobalStates.qml` | Quale pannello è aperto e dove |
 
 ## Personalizzare
-- Velocità/molla: preset dedicati `"panel"` (apertura, 700 ms, overshoot ≈ 10%) e `"panelClose"` (550 ms) di
-  `SpatialAnim`; durate e curve in `Motion.qml` (`panelDuration`, `panelCurve`, …). Più alto il secondo valore della
+- Velocità/molla: preset dedicati `"panel"` (apertura, 700 ms, overshoot ≈ 10%) e `"panelClose"` (600 ms) di
+  `SpatialAnim`, con la stessa elasticità; durate e curve in `Motion.qml` (`panelDuration`, `panelCurve`, …). Più alto il secondo valore della
   curva (es. `1.56`), più marcato il rimbalzo.
 - Quando compare il contenuto: le soglie `0.35` e `0.5` nell'`opacity` del `Loader`.
 - Raggio, padding, margine dal fondo: `Theme.panel`.

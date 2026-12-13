@@ -4,9 +4,11 @@
 | Riga | Cosa fa |
 |---|---|
 | Intestazione | "Suono" + volume attuale; clic = chiudi |
-| Uscita | pulsante muto (cerchio ↔ quadrato pieno) + slider del volume |
+| Volume | pulsante muto (cerchio ↔ quadrato pieno) + slider del volume |
 | Microfono | pulsante muto + slider del volume del microfono (colori terziari) |
 | Luminosità | slider (colori secondari), solo se lo schermo è regolabile |
+
+Ogni sezione ha la sua etichetta (`SectionLabel`), così il pannello è uniforme.
 | Uscita (elenco) | dispositivi audio; clic = sposta l'audio lì. Visibile solo con più di un dispositivo |
 | App | uno slider per ogni app che sta suonando; la sezione è nascosta se nessuna app suona |
 

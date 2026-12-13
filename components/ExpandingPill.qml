@@ -35,10 +35,13 @@ Item {
     readonly property real expandedWidth: panelItem ? panelItem.implicitWidth + Theme.panel.padding * 2 : collapsedWidth
     readonly property real expandedHeight: panelItem ? Math.min(maxPanelHeight, panelItem.implicitHeight + Theme.panel.padding * 2) : collapsedHeight
 
-    // 0 = pill, 1 = pannello. Animato con la molla: supera leggermente 1 e torna indietro.
+    // 0 = pill, 1 = pannello. Animato con la molla: aprendo supera 1 e torna indietro,
+    // chiudendo scende un po' sotto 0 e torna (la pill "rimbalza" restringendosi).
     property real progress: expanded ? 1 : 0
-    // Per le misure non si scende sotto 0: chiudendo, la pill non deve "rimpicciolirsi" oltre.
     readonly property real sizeProgress: Math.max(0, progress)
+    // Sotto 0 il rimbalzo è proporzionale alla PILL, non al pannello: con −0.1 la pill
+    // diventa il 10% più piccola (scalare sul pannello la schiaccerebbe del tutto).
+    readonly property real undershoot: Math.min(0, progress)
 
     function lerp(a: real, b: real, t: real): real {
         return a + (b - a) * t;
@@ -51,8 +54,8 @@ Item {
         }
     }
 
-    implicitWidth: lerp(collapsedWidth, expandedWidth, sizeProgress)
-    implicitHeight: lerp(collapsedHeight, expandedHeight, sizeProgress)
+    implicitWidth: lerp(collapsedWidth, expandedWidth, sizeProgress) * (1 + undershoot)
+    implicitHeight: lerp(collapsedHeight, expandedHeight, sizeProgress) * (1 + undershoot)
 
     // Ombra leggera solo da aperto: separa il pannello dalle finestre sotto (M3: poca ombra).
     RectangularShadow {
@@ -92,7 +95,8 @@ Item {
         Row {
             id: collapsedRow
 
-            y: (root.collapsedHeight - height) / 2
+            // Centrata nella fascia della pill (anche quando rimbalza più piccola).
+            y: (Math.min(parent.height, root.collapsedHeight) - height) / 2
             x: root.anchorSide === "right" ? parent.width - width - root.padding : root.anchorSide === "center" ? (parent.width - width) / 2 : root.padding
             spacing: Theme.spacing.sm
             opacity: Math.max(0, 1 - root.progress * 3)
