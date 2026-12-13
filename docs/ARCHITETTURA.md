@@ -139,3 +139,11 @@ toast = sottoinsieme in `popups`). Due viste lo leggono:
 
 Le liste usano `ScriptModel` (Quickshell): quando l'array cambia aggiorna solo gli elementi aggiunti/tolti, invece di
 ricreare tutto (un `Repeater` su un array semplice ricreerebbe i toast, facendo ripartire timer e animazioni).
+
+## Launcher (Fase 7)
+
+Si espande dalla lente al centro della barra (stesso `ExpandingPill` di tutti i pannelli): coerenza prima di tutto.
+La modalità dipende dal primo carattere del campo; ogni vista dei risultati espone la stessa piccola interfaccia
+(`move(dx, dy)`, `activate()`, `remove()`), così `LauncherPanel` inoltra i tasti senza sapere quale vista c'è.
+Il campo di testo non perde mai il focus: i tasti di spostamento vengono intercettati (`StyledTextField.navigation`).
+I servizi che lanciano processi (`Calculator` → qalc, `Clipboard` → cliphist, `Emoji` → generatore) restano in `services/`.

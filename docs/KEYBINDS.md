@@ -20,7 +20,7 @@ Nota: i tasti multimediali `XF86Audio*` / `XF86MonBrightness*` sono già definit
 
 | Azione | Tasti | Fase | Stato |
 |---|---|---|---|
-| Launcher | `SUPER + Spazio` | 7 | — |
+| Launcher | `SUPER + Spazio` | 7 | ✅ |
 | Quick settings | `SUPER + A` | 5 | ✅ |
 | Centro notifiche | `SUPER + N` | 6 | ✅ |
 | Pill musica | `SUPER + SHIFT + M` | 4 | ✅ |
@@ -30,7 +30,7 @@ Nota: i tasti multimediali `XF86Audio*` / `XF86MonBrightness*` sono già definit
 | Angolo dei temi (personaggi e sfondi) | `SUPER + .` | 5½ | ✅ |
 | Menu sessione | `SUPER + Esc` | 8 | — |
 | Blocca schermo | `SUPER + L` | 8 | — |
-| Cronologia appunti | `SUPER + SHIFT + V` | 7 | — |
+| Cronologia appunti (launcher con `;`) | `SUPER + SHIFT + V` | 7 | ✅ |
 | Chiudi pannello | `Esc` | 3 | ✅ |
 
 ## Tasti multimediali (Fase 2)
@@ -62,6 +62,7 @@ Funzionano anche a schermo bloccato e si ripetono tenendo premuto.
 | Pill di stato | clic / clic su un'icona | quick settings / pagina di quell'icona (Wi-Fi, Bluetooth, Suono) |
 | Campo password Wi-Fi | Invio | connetti |
 | Campanella | clic / clic destro | centro notifiche / Non disturbare |
+| Launcher | ↑ ↓ Tab PagSu PagGiù / Invio / Maiusc+Canc | selezione / conferma / elimina voce degli appunti |
 | Toast | clic / trascina di lato / ✕ | azione predefinita / chiudi / chiudi |
 | Fuori da un pannello aperto, o sulla sua intestazione | clic | chiude il pannello |
 | Icona luminosità | rotellina | luminosità ±5% |

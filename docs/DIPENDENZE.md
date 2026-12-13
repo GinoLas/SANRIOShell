@@ -75,3 +75,11 @@ Grazie a `Networking` e `Bluetooth` **non servirà fare parsing di `nmcli`/`blue
   (un segnaposto rimasto dall'installazione), quindi Qt avvisa "Unable to determine system time zone".
   Comando: `sudo timedatectl set-timezone Europe/Rome` (o il tuo fuso).
 - `hyprsunset` (luce notturna), `NetworkManager` e i moduli nativi `Networking`/`Bluetooth`: già presenti.
+
+## Note emerse in Fase 7
+
+- `cliphist` ora è installato ✅. Il registratore `wl-paste --watch cliphist store` parte da `shell.lua` al login.
+- `qalc` usa la lingua del sistema: "of" non è capito (`15% * 80` sì).
+- Le emoji si generano dal font **Noto Color Emoji** (già installato) con `scripts/generate-emoji.py`: niente download.
+- `wtype` **non** installato: il launcher copia negli appunti ma non può incollare da sé. Facoltativo:
+  `sudo pacman -S wtype` (non usato per ora).

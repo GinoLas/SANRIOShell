@@ -245,3 +245,20 @@ focus da tastiera e `Keys`, `Region` legata a un item, `WlrLayershell.keyboardFo
 - *Icona a scacchi:* `notify-send -i nome` mette l'icona anche nel campo `image` come `image://icon/nome`; ora è
   trattata come icona dell'app e verificata con `Quickshell.iconPath(nome, true)` ("" se manca → campanella).
 - mako disattivato con `systemctl --user mask --now mako.service` (con il permesso dell'utente).
+
+## Fase 7 — Launcher (2026-12-13)
+
+**Fatto**
+- Launcher che si espande dalla nuova lente al centro della barra (`SUPER+Spazio`, chiesto anche dall'utente).
+- App: ricerca fuzzy, icone, più usate in alto (contatore in settings.json), tutto da tastiera.
+- `=` calcolatrice (qalc, con debounce), `:` emoji (griglia), `;` cronologia appunti (cliphist, `SUPER+SHIFT+V`).
+- `StyledTextField`: icona e inoltro dei tasti di navigazione.
+- Autostart di `wl-paste --watch cliphist store` in shell.lua.
+
+**Problemi e soluzioni**
+- *Nessun elenco di emoji sul sistema* (e niente download): generato da font Noto + `unicodedata`.
+- *":cat" trovava "identification card":* ora ogni parola deve iniziare una parola del nome.
+- *Selezione che saltava sotto il mouse all'apertura:* la riga diventa corrente solo se il mouse si muove.
+- *qalc in italiano:* "15% of 80" non funziona; esempi del suggerimento aggiornati.
+- *Test sovrapposti all'utente:* mentre provavo via IPC l'utente stava già usando il launcher (ricerche ":hou", "fir",
+  Telegram avviato) → le prove sono state interrotte; le sue ricerche hanno confermato app, icone ed emoji.

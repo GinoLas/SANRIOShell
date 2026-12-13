@@ -609,3 +609,29 @@ i toast sotto risalgono con la molla invece di saltare.
 
 Formato di testo con un sottoinsieme di HTML (`<b>`, `<i>`, `<a href>`…): le notifiche possono contenere testo
 formattato e link (`onLinkActivated`).
+
+---
+
+# Concetti introdotti in Fase 7
+
+## `DesktopEntries`
+
+L'elenco delle app installate, letto dai file `.desktop` (lo standard freedesktop): nome, icona, parole chiave,
+comando. `entry.execute()` avvia l'app come farebbe il menu di qualsiasi desktop.
+
+## Inoltrare i tasti (`Keys.onPressed`, `event.accepted`)
+
+Un tasto arriva prima all'elemento con il focus (il campo di testo). Se il gestore mette `event.accepted = true`
+il tasto si ferma lì; altrimenti "risale" ai genitori (così `Esc` arriva fino alla barra, che chiude il pannello).
+Il launcher intercetta ↑ ↓ prima che muovano il cursore e li manda all'elenco.
+
+## "Interfaccia" informale tra componenti
+
+QML non ha le interfacce di Java/C++, ma basta una convenzione: le quattro viste dei risultati hanno tutte le
+funzioni `move`, `activate`, `remove`. Paragone C: una tabella di puntatori a funzione con la stessa firma,
+scelta in base alla modalità.
+
+## Attesa prima di calcolare (debounce)
+
+Un `Timer` che riparte a ogni tasto (`restart()`) e scatta solo dopo una pausa: la calcolatrice lancia `qalc` una
+volta sola quando hai finito di scrivere, invece che a ogni carattere.

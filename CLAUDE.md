@@ -47,6 +47,7 @@ Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "
 - `Quickshell.iconPath(nome, true)` → "" se l'icona manca; `image://icon/…` di un'icona mancante dà il riquadro a scacchi.
 - Liste di oggetti che cambiano: `ScriptModel` (con `objectProp` se gli oggetti sono ricreati), non array nudi nei Repeater.
 - mako è attivato da D-Bus: finché gira, il NotificationServer non registra il nome (warning nel log, ritenta da solo).
+- `qs ipc` mentre l'utente usa la shell: i test via IPC possono sovrapporsi ai suoi gesti (è successo col launcher).
 - Monitor eDP-1 scalato 1.2: coordinate `grim -g` logiche (1600×900).
 - Pagine della pill di stato (`quicksettings`/`wifi`/`bluetooth`/`audio`) = valori di `openPanel` gestiti da `StatusPanel`.
 - Singleton creati al primo accesso: il primo `qs ipc call … get` può restituire valori di default.
@@ -55,7 +56,7 @@ Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "
 `common/`: `Theme` (colori M3 animati + token shape/spacing/font/weight/icon/bar), `Motion` + `SpatialAnim`/`EffectAnim`/`ColorAnim`,
 `Settings` (config/settings.json), `Characters`, `GlobalStates` (`openPanel`). `components/`: `Pill`, `StateLayer`, `StyledText`,
 `MaterialIcon`, `MaterialShape`, `CharacterAvatar`. IPC tutto in `modules/ShellIpc.qml`.
-`services/`: `Workspaces`, `PaletteGenerator`, `Audio`, `Brightness`, `Battery`, `PowerProfile`, `Media`, `NetworkService`, `BluetoothService`, `NightLight`, `User`. `modules/media/`: pill e pannello musica. `modules/notifications/`: server (servizio `NotificationService`), toast, centro, campanella. `modules/themes/`: angolo dei temi (personaggi + sfondi, servizio `Wallpaper`). `modules/osd/`: OSD (layer Overlay, mask vuota).
+`services/`: `Workspaces`, `PaletteGenerator`, `Audio`, `Brightness`, `Battery`, `PowerProfile`, `Media`, `NetworkService`, `BluetoothService`, `NightLight`, `User`. `modules/media/`: pill e pannello musica. `modules/notifications/`: server (servizio `NotificationService`), toast, centro, campanella. `modules/launcher/`: launcher (servizi `AppSearch`, `Calculator`, `Emoji`, `Clipboard`). `modules/themes/`: angolo dei temi (personaggi + sfondi, servizio `Wallpaper`). `modules/osd/`: OSD (layer Overlay, mask vuota).
 Schermo col focus: `GlobalStates.focusedScreen`.
 **Pannelli:** `components/ExpandingPill.qml` (pill → pannello animando `progress`); `BarWindow` = finestra a tutto schermo
 con `mask` sui gruppi di pill, `HyprlandFocusGrab`, `keyboardFocus` OnDemand a pannello aperto. Stato: `GlobalStates.openPanel`
