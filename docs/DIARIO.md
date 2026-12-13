@@ -170,3 +170,6 @@ focus da tastiera e `Keys`, `Region` legata a un item, `WlrLayershell.keyboardFo
   `dbus-monitor`), ma subito dopo Firefox ripubblica i metadati **senza durata** e Quickshell riporta come durata la
   posizione corrente: la barra saltava in fondo e il clic successivo calcolava il punto sbagliato. Ora `Media.length`
   ricorda la durata più lunga vista per lo stesso brano (lettore + titolo + url). Con Metrolist il problema non c'era.
+- *Colore della superficie visibile oltre la copertina durante il rimbalzo (layout intero):* la copertina stava nel
+  contenuto, che ha misura fissa. Aggiunto `backdrop` a `ExpandingPill` (sfondo che segue la superficie) e spostata lì
+  la copertina col velo (`ImmersiveBackdrop`). Verificato fotogramma per fotogramma in apertura e chiusura.

@@ -38,7 +38,8 @@ e il pannello si chiude.
 | `services/Media.qml` | MPRIS nativo: lettore attivo, dati del brano, comandi, `cycle()`, `select()` |
 | `modules/media/MediaPill.qml` | La pill (`ExpandingPill`) |
 | `modules/media/MediaPanel.qml` | Il pannello: sceglie il layout, anima l'altezza, tastiera |
-| `modules/media/ClassicLayout.qml`, `ImmersiveLayout.qml` | I due layout |
+| `modules/media/ClassicLayout.qml`, `ImmersiveLayout.qml` | I due layout (controlli) |
+| `modules/media/ImmersiveBackdrop.qml` | Copertina + velo del layout intero, come sfondo della superficie |
 | `modules/media/MediaHeader.qml` | Intestazione + pulsante del layout |
 | `modules/media/TrackInfo.qml` | Titolo, artista, album |
 | `modules/media/MediaProgress.qml` | Barra + tempi, con avanzamento fluido |
@@ -59,6 +60,9 @@ e il pannello si chiude.
 - **Firefox/YouTube**: dopo ogni seek pubblica i metadati senza durata; `Media.length` conserva quindi la durata più
   lunga vista per il brano corrente. In pausa Firefox a volte non dichiara affatto la durata: la barra resta nascosta
   finché il video non riparte.
+- Nel layout a copertina intera la copertina **non** sta dentro il pannello ma nello sfondo (`backdrop`) di
+  `ExpandingPill`, che riempie la superficie vera: durante il rimbalzo la superficie supera la misura del pannello e
+  altrimenti si vedrebbe il suo colore oltre la copertina.
 - Le copertine possono essere file locali o URL `https` (es. YouTube Music): `Image` le scarica da sé, in modo asincrono.
 - Barrette, onda e testo che scorre si fermano con "Riduci animazioni" e quando non sono visibili.
 

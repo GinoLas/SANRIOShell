@@ -83,3 +83,9 @@ Il pannello è un `Item` con `implicitWidth`/`implicitHeight`; per convenzione i
   curva (es. `1.56`), più marcato il rimbalzo.
 - Quando compare il contenuto: le soglie `0.35` e `0.5` nell'`opacity` del `Loader`.
 - Raggio, padding, margine dal fondo: `Theme.panel`.
+
+## Sfondo facoltativo (`backdrop`)
+Il contenuto del pannello ha la misura **finale** fissa; nell'overshoot la superficie è più grande e ai bordi si vede
+il suo colore (`surfaceContainer`). Per i pannelli con un'immagine a tutto campo, `ExpandingPill.backdrop` accetta un
+`Component` caricato sotto il contenuto che riempie la superficie animata (rimbalzo compreso), con la stessa dissolvenza
+del pannello. `surfaceRadius` dà il raggio attuale per arrotondarlo. Esempio: `ImmersiveBackdrop` della musica.

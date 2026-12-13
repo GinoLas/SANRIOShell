@@ -21,6 +21,16 @@ ExpandingPill {
     panel: Component {
         MediaPanel {}
     }
+    // Nel layout "copertina intera" la copertina fa da sfondo all'intera superficie.
+    backdrop: Settings.media.layout === "immersive" ? immersiveBackdrop : null
+
+    Component {
+        id: immersiveBackdrop
+
+        ImmersiveBackdrop {
+            radius: root.surfaceRadius
+        }
+    }
     onPillClicked: GlobalStates.toggle("media", screen)
 
     // Se il lettore sparisce a pannello aperto, il pannello si chiude.

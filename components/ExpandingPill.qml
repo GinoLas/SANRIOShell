@@ -14,6 +14,12 @@ Item {
     property bool expanded: false
     // Il pannello da mostrare quando la pill è espansa.
     property Component panel: null
+    // Sfondo facoltativo del pannello (es. una copertina): riempie la superficie VERA,
+    // che durante il rimbalzo supera la misura del pannello. Messo nel pannello stesso
+    // lascerebbe scoperto il colore della superficie nell'overshoot.
+    property Component backdrop: null
+    // Raggio attuale della superficie, per chi disegna lo sfondo.
+    readonly property real surfaceRadius: bg.radius
     // Lato a cui resta "attaccato" il contenuto: "left" se la pill cresce verso destra,
     // "right" se cresce verso sinistra (gruppo di destra), "center" se cresce da entrambi i lati.
     property string anchorSide: "left"
@@ -75,6 +81,14 @@ Item {
         color: Theme.surfaceContainer
         // Durante l'animazione il pannello è più grande della superficie: va ritagliato.
         clip: true
+
+        Loader {
+            anchors.fill: parent
+            active: root.backdrop !== null && panelLoader.active
+            sourceComponent: root.backdrop
+            opacity: panelLoader.opacity
+            visible: opacity > 0
+        }
 
         StateLayer {
             hovered: root.hoverable && pillMouse.containsMouse && !root.expanded
