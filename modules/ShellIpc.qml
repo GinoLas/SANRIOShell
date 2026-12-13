@@ -49,6 +49,10 @@ Scope {
         function close(): void {
             GlobalStates.close();
         }
+        // Pannello aperto ("" = nessuno) e monitor.
+        function current(): string {
+            return GlobalStates.openPanel === "" ? "" : `${GlobalStates.openPanel} @ ${GlobalStates.panelScreen?.name ?? "?"}`;
+        }
     }
 
     IpcHandler {
@@ -104,6 +108,28 @@ Scope {
         }
         function cycle(): void {
             PowerProfile.cycle();
+        }
+    }
+
+    IpcHandler {
+        target: "media"
+
+        // Apre/chiude il pannello multimediale (SUPER+SHIFT+M); niente se non c'è un lettore.
+        function toggle(): void {
+            if (Media.hasPlayer)
+                GlobalStates.toggle("media", null);
+        }
+        function playPause(): void {
+            Media.togglePlaying();
+        }
+        function next(): void {
+            Media.next();
+        }
+        function previous(): void {
+            Media.previous();
+        }
+        function get(): string {
+            return Media.hasPlayer ? `${Media.playerName(Media.active)}: ${Media.title} — ${Media.artist} (${Media.isPlaying ? "▶" : "⏸"})` : "nessun lettore";
         }
     }
 }

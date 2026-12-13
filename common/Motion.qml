@@ -29,6 +29,13 @@ Singleton {
     readonly property int breathDuration: 1200
     // Quanto resta visibile l'OSD dopo l'ultimo cambiamento.
     readonly property int osdHideDelay: 1500
+    // Testo che scorre (marquee): pausa agli estremi e velocità in px al secondo.
+    readonly property int marqueePause: 2000
+    readonly property int marqueeSpeed: 35
+    // Onda della barra di avanzamento: un ciclo completo.
+    readonly property int waveDuration: 2000
+    // Barrette "equalizzatore": ogni quanto cambiano altezza.
+    readonly property int equalizerInterval: 220
     // Menu della tray: tempo per raggiungerlo dall'icona, e tolleranza quando il mouse esce.
     readonly property int menuReachDelay: 1500
     readonly property int menuLeaveDelay: 350

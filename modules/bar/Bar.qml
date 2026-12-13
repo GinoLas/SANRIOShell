@@ -4,6 +4,7 @@
 import QtQuick
 import Quickshell
 import qs.common
+import qs.modules.media
 
 Item {
     id: root
@@ -35,7 +36,7 @@ Item {
         }
     }
 
-    // Centro: qui arriverà la pill della musica (Fase 4).
+    // Centro: la pill della musica (si espande verso entrambi i lati).
     Row {
         id: center
 
@@ -43,6 +44,11 @@ Item {
         anchors.top: parent.top
         anchors.topMargin: Theme.bar.margin
         spacing: Theme.bar.gap
+
+        MediaPill {
+            screen: root.screen
+            maxPanelHeight: root.maxPanelHeight
+        }
     }
 
     Row {

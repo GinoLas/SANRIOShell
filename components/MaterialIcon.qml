@@ -23,6 +23,9 @@ Text {
             "opsz": root.size,
             "wght": 400
         })
+    // Con il rendering di default (distance field) i glifi variabili "pieni" (FILL > 0)
+    // escono rovinati; CurveRendering disegna le curve vere del font ed è corretto.
+    renderType: Text.CurveRendering
     horizontalAlignment: Text.AlignHCenter
     verticalAlignment: Text.AlignVCenter
 

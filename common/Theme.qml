@@ -228,6 +228,22 @@ Singleton {
         readonly property int innerRadius: root.shape.extraSmall / 2
     }
 
+    // ── Musica ────────────────────────────────────────────────────────────
+    readonly property QtObject media: QtObject {
+        // Larghezza del contenuto del pannello (la copertina grande è quadrata e la riempie).
+        readonly property int panelWidth: 340
+        // Larghezza massima del titolo che scorre nella pill.
+        readonly property int pillTextWidth: 220
+        readonly property int coverRadius: root.shape.extraLarge
+        readonly property int coverSmallRadius: root.shape.small
+        readonly property int controlSize: 56
+        readonly property int playWidth: 84
+        readonly property int progressHeight: 28
+        readonly property int waveAmplitude: 3
+        readonly property int waveLength: 28
+        readonly property int strokeWidth: 4
+    }
+
     // ── Pulsanti icona ────────────────────────────────────────────────────
     readonly property int iconButtonSize: 40
 
