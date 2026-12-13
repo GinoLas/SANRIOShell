@@ -368,3 +368,7 @@ navigazione con Tab dentro i quick settings.
   Inoltre la memoria dei processi ora è quella propria (statm) e non la RSS: il font delle icone mappato centinaia
   di volte faceva risultare la shell a 1,3 GB, contro i ~460 MB reali.
 - **Icone delle app nei workspace** (fino a 2 per workspace), al posto del pallino.
+- **Lampo delle pill all'apertura/chiusura dei pannelli:** la finestra della barra a riposo era alta 56 punti =
+  67,2 pixel a scala 1,2. Qt disegna a 2× e Hyprland riduce: con un'altezza non intera la riduzione cambiava
+  leggermente i bordi di tutte le pill, che quindi "lampeggiavano" a ogni cambio d'altezza. Ora l'altezza a riposo
+  è arrotondata (60 punti = 72 pixel). Verificato con 91 catture rapide durante tre aperture/chiusure: tutte identiche.

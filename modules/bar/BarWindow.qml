@@ -32,7 +32,20 @@ PanelWindow {
     // l'intera finestra a ogni fotogramma di animazione: a schermo intero anche il solo titolo
     // che scorre costava ~25% di CPU.
     property bool tall: false
-    implicitHeight: tall ? modelData.height : Theme.bar.height + Theme.spacing.md
+    implicitHeight: tall ? modelData.height : shortHeight
+
+    // Altezza a riposo arrotondata in su finché, moltiplicata per la scala del monitor (qui 1,2),
+    // dà pixel interi: con 56 punti = 67,2 pixel Qt ridisegnava la barra un po' diversa da quella
+    // della finestra alta (1080 pixel esatti) e a ogni apertura/chiusura le pill "lampeggiavano".
+    readonly property int shortHeight: {
+        const base = Theme.bar.height + Theme.spacing.md;
+        // La scala di Hyprland, non devicePixelRatio: Qt disegna a 2× e il compositor riduce a 1,2×.
+        const dpr = Hyprland.monitorFor(modelData)?.scale ?? 1;
+        for (let h = base; h < base + 20; h++)
+            if (Math.abs(h * dpr - Math.round(h * dpr)) < 0.001)
+                return h;
+        return base;
+    }
 
     onPanelOpenChanged: {
         if (panelOpen) {

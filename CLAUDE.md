@@ -71,6 +71,9 @@ Sviluppo a fasi (0–10, tutte completate): a fine fase fermarsi, resoconto (§6
 - Pagine della pill di stato (`quicksettings`/`wifi`/`bluetooth`/`audio`) = valori di `openPanel` gestiti da `StatusPanel`.
 - Finestra della barra che cambia altezza: senza `hl.layer_rule` `no_anim` (in shell.lua) Hyprland anima il
   ridimensionamento e la barra sembra ricaricarsi.
+- Scala 1,2: Qt disegna a 2× (`devicePixelRatio` = 2) e Hyprland riduce. Una finestra con altezza × 1,2 non intera
+  viene ricampionata diversamente: le pill "lampeggiavano" a ogni cambio d'altezza della barra. Usare misure che
+  diano pixel interi (scala da `Hyprland.monitorFor(screen).scale`).
 - Misure di CPU: valide solo con il cursore fermo (`hyprctl cursorpos` uguale prima e dopo); l'utente usa il PC.
 - Singleton creati al primo accesso: il primo `qs ipc call … get` può restituire valori di default.
 
