@@ -81,4 +81,31 @@ flowchart LR
 
 Dettagli in `componenti/tema.md`.
 
-*(La scelta per l'animazione "espansione dalla barra" sarà documentata qui in Fase 3.)*
+## Espansione dalla barra (Fase 3)
+
+**Scelta:** una sola `PanelWindow` per monitor, alta quanto lo schermo e trasparente, che contiene sia la barra sia i
+pannelli; ogni pannello è la sua pill che cresce (`ExpandingPill`). È l'approccio suggerito nella specifica, verificato
+valido con Quickshell 0.3.2 + Hyprland 0.57.
+
+**Alternative valutate e scartate:**
+| Alternativa | Perché no |
+|---|---|
+| Una `PopupWindow`/`PanelWindow` per pannello, ridimensionata durante l'animazione | ogni resize è un giro col compositor: animazione a scatti, e la pill non potrebbe "diventare" il pannello (sarebbero due superfici diverse) |
+| Finestra del pannello già grande, separata dalla barra | si può animare, ma le pill della barra (in un'altra finestra) non possono spostarsi in sincronia né fondersi col pannello |
+| Finestra a tutto schermo che cattura tutti i clic quando un pannello è aperto | blocca le app sotto senza motivo; `HyprlandFocusGrab` ottiene "clic fuori = chiudi" lasciando passare il clic |
+
+```mermaid
+flowchart TB
+    subgraph BW[BarWindow — una per monitor, alta come lo schermo]
+        direction TB
+        B[Bar: Row sinistra · centro · destra]
+        B --> EP[ExpandingPill<br/>progress 0→1]
+        EP --> L[Loader → pannello]
+    end
+    GS[GlobalStates<br/>openPanel, panelScreen] -->|expanded| EP
+    BW -. mask: Region sui tre gruppi .-> H[Hyprland: input]
+    BW -. HyprlandFocusGrab .-> H
+    IPC[qs ipc call panel toggle X] --> GS
+```
+
+Dettagli e "ricetta" per nuove pill: `componenti/espansione.md`.

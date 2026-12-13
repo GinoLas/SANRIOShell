@@ -390,3 +390,84 @@ SequentialAnimation on opacity {        // "on opacity" = anima questa propriet�
 }
 ```
 `SequentialAnimation` esegue le animazioni una dopo l'altra, `ParallelAnimation` tutte insieme.
+
+---
+
+# Concetti introdotti in Fase 3
+
+## `Component` e `Loader` (creare oggetti solo quando servono)
+
+Un `Component` è una "ricetta" non ancora cucinata: descrive un oggetto senza crearlo. Un `Loader` la usa per
+creare l'oggetto quando `active` diventa vero e lo distrugge quando torna falso.
+```qml
+panel: Component { CalendarPanel {} }                  // ricetta passata come proprietà
+Loader { active: root.expanded; sourceComponent: root.panel }   // cucinata solo se serve
+```
+Paragone C: passare un puntatore a funzione "costruttore" invece di un oggetto già allocato; `malloc` solo all'uso,
+`free` quando non serve più. Così i pannelli chiusi non consumano memoria.
+
+https://doc.qt.io/qt-6/qml-qtquick-loader.html
+
+## Un solo numero animato, tutto il resto calcolato
+
+Invece di animare larghezza, altezza, raggio e opacità separatamente (rischiando che vadano fuori sincrono),
+`ExpandingPill` anima solo `progress` da 0 a 1 e tutto il resto è un binding:
+```qml
+property real progress: expanded ? 1 : 0
+Behavior on progress { SpatialAnim {} }
+implicitWidth: lerp(collapsedWidth, expandedWidth, progress)
+opacity: Math.max(0, 1 - progress * 3)
+```
+È il modo più semplice di coordinare animazioni complesse: un solo "cursore temporale".
+
+## `clip` (ritaglio)
+
+`clip: true` su un elemento nasconde tutto ciò che dei figli esce dai suoi bordi. Il pannello ha già la misura finale,
+ma si vede solo la parte dentro la superficie che sta crescendo: effetto "rivelazione".
+(Il ritaglio di `clip` è rettangolare; per angoli arrotondati veri serve `ClippingRectangle`, vedi Fase 1.)
+
+## Focus da tastiera e `Keys`
+
+Solo un elemento alla volta riceve i tasti: quello con il focus attivo (`forceActiveFocus()`).
+Se non gestisce un tasto, l'evento **risale** ai genitori: per questo basta un solo `Keys.onEscapePressed` in `Bar.qml`.
+```qml
+Keys.onLeftPressed: changeMonth(-1)
+Keys.onPressed: event => { if (event.key === Qt.Key_Home) { goToday(); event.accepted = true } }
+```
+https://doc.qt.io/qt-6/qtquick-input-focus.html
+
+## Tastiera per le finestre della shell (`WlrLayershell.keyboardFocus`)
+
+Una finestra layer-shell di default non riceve la tastiera. `OnDemand` la riceve quando ci clicchi (o con un focus
+grab), `Exclusive` la ruba finché resta aperta, `None` mai. La barra usa `OnDemand` solo a pannello aperto.
+
+## `Region` legata a un elemento
+
+```qml
+mask: Region { Region { item: bar.leftGroup } Region { item: bar.rightGroup } }
+```
+Con `item` la regione segue posizione e misure dell'elemento, anche durante un'animazione. Le regioni figlie si
+sommano (si possono anche sottrarre o intersecare con `intersection`).
+
+## `Grid`, `transform`, `Translate`
+
+`Grid { columns: 7 }` dispone i figli in righe e colonne (i giorni del calendario).
+`transform: Translate { x: … }` sposta un elemento *solo nel disegno*, senza cambiare il layout: utile per animazioni
+di scorrimento che non devono spostare gli altri elementi.
+
+## Angoli diversi per ogni lato
+
+```qml
+Rectangle { topLeftRadius: 12; bottomLeftRadius: 12; topRightRadius: 2; bottomRightRadius: 2 }
+```
+È il "contrasto di forma" di Material 3 Expressive (lo slider: tondo fuori, quasi squadrato vicino alla maniglia).
+
+## `RectangularShadow`
+
+Ombra morbida di un rettangolo arrotondato (modulo `QtQuick.Effects`), molto più leggera di un effetto di sfocatura generico.
+https://doc.qt.io/qt-6/qml-qtquick-effects-rectangularshadow.html
+
+## `Repeater` con un modello di oggetti
+
+Con un modello che è un elenco di oggetti (es. i dispositivi audio), ogni elemento creato riceve l'oggetto in
+`modelData`; dichiararlo `required property var modelData` rende esplicito cosa il delegato si aspetta.

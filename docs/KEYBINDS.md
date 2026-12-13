@@ -31,7 +31,7 @@ Nota: i tasti multimediali `XF86Audio*` / `XF86MonBrightness*` sono già definit
 | Menu sessione | `SUPER + Esc` | 8 | — |
 | Blocca schermo | `SUPER + L` | 8 | — |
 | Cronologia appunti | `SUPER + SHIFT + V` | 7 | — |
-| Chiudi pannello | `Esc` | 3 | — |
+| Chiudi pannello | `Esc` | 3 | ✅ |
 
 ## Tasti multimediali (Fase 2)
 
@@ -53,6 +53,10 @@ Funzionano anche a schermo bloccato e si ripetono tenendo premuto.
 | Icona del personaggio | clic | personaggio successivo |
 | Pill dei workspace | clic su un pallino | vai a quel workspace |
 | Pill dei workspace | rotellina su / giù | workspace successivo / precedente |
-| Icona volume | rotellina / clic | volume ±5% / muto |
+| Icona volume | rotellina / clic / clic centrale o destro | volume ±5% / pannello Suono / muto |
+| Icona luminosità, batteria, sfondo della pill | clic | pannello Suono |
+| Orologio | clic | calendario |
+| Calendario | rotellina / ← → / Home | mese precedente-successivo / oggi |
+| Fuori da un pannello aperto, o sulla sua intestazione | clic | chiude il pannello |
 | Icona luminosità | rotellina | luminosità ±5% |
 | Icona nella tray | sinistro / destro / centrale / rotellina | azione dell'app / menu / azione secondaria / inoltrata all'app |

@@ -96,3 +96,29 @@ moduli `qs.*`, singleton, `FileView` + `JsonAdapter`, `Process`, `PanelWindow`, 
 **Concetti nuovi:** `Scope`, Pipewire e `PwObjectTracker`, `Process` di lunga durata con `SplitParser`, layer Wayland
 (`WlrLayershell.layer`), maschera di input (`mask: Region {}`), `PopupWindow` e ancoraggio, `HyprlandFocusGrab`,
 `QsMenuOpener`, `IconImage`, `SequentialAnimation` infinita, pragma `IconTheme`.
+
+## Fase 3 — Sistema di espansione e primi pannelli (2026-12-13)
+
+**Fatto**
+- `ExpandingPill`: una pill che *diventa* il pannello animando una sola proprietà `progress` (larghezza, altezza,
+  raggio, dissolvenze, ombra). Le pill vicine si spostano perché la larghezza fa parte della `Row`.
+- `BarWindow` riscritta: finestra a tutto schermo trasparente con `exclusiveZone` della sola barra, maschera di input
+  sui gruppi di pill, `HyprlandFocusGrab` per "clic fuori = chiudi", tastiera solo a pannello aperto.
+- Pannelli **Suono** (volume, muto, microfono, luminosità, dispositivo di uscita, volume per app) e **Calendario**.
+- Componenti `M3Slider`, `IconButton`, `PanelHeader`, `SectionLabel`; `Audio` esteso con dispositivi, app, microfono.
+- `GlobalStates` sa *su quale monitor* è aperto il pannello.
+
+**Problemi e soluzioni**
+- *`implicitWidth` di `Column` è in sola lettura* (la calcola dai figli): i pannelli sono un `Item` con larghezza
+  fissa che contiene la `Column`. Formattazione sistemata con `qmlformat` (strumento ufficiale Qt).
+- *Righe della barra centrate verticalmente:* quando una pill cresce verso il basso la `Row` diventa più alta e le
+  altre pill sarebbero scese. Ora le righe sono ancorate in alto.
+- *Warning di Qt `QWaylandTextInputv3 … Trying to disable`* a ogni passaggio di focus tastiera: innocuo, interno a Qt.
+  `//@ pragma Env QT_LOGGING_RULES=…` non ha effetto (Quickshell applica le sue regole di log); funziona l'opzione
+  `--log-rules`, aggiunta all'avvio in `shell.lua`.
+- *Screenshot dei pannelli senza contenuti privati:* spostamento temporaneo su un workspace vuoto, cattura, ritorno.
+- *Clic ed Esc non verificabili da me* (nessuno strumento di simulazione dell'input installato): da provare a mano.
+
+**Concetti nuovi:** `Component` e `Loader`, animare un solo `progress` e derivare tutto con binding, `clip`,
+focus da tastiera e `Keys`, `Region` legata a un item, `WlrLayershell.keyboardFocus`, `Grid`, `transform`/`Translate`,
+`RectangularShadow`, angoli diversi per lato (`topLeftRadius`…), `required property modelData`.

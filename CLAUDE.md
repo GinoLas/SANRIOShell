@@ -39,6 +39,11 @@ Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "
 `MaterialIcon`, `MaterialShape`, `CharacterAvatar`. IPC tutto in `modules/ShellIpc.qml`.
 `services/`: `Workspaces`, `PaletteGenerator`, `Audio`, `Brightness`, `Battery`, `PowerProfile`. `modules/osd/`: OSD (layer Overlay, mask vuota).
 Schermo col focus: `GlobalStates.focusedScreen`.
+**Pannelli:** `components/ExpandingPill.qml` (pill → pannello animando `progress`); `BarWindow` = finestra a tutto schermo
+con `mask` sui gruppi di pill, `HyprlandFocusGrab`, `keyboardFocus` OnDemand a pannello aperto. Stato: `GlobalStates.openPanel`
++ `panelScreen`, `isOpen(name, screen)`, `toggle(name, screen|null)`. Pannelli in `modules/panels/`, iniziano con `PanelHeader`.
+Righe della barra ancorate in alto (non centrate). `Column.implicitWidth` è read-only: wrappare in `Item`. Formattare con `/usr/lib/qt6/bin/qmlformat -i`.
+Avvio qs con `--log-rules "qt.qpa.wayland.textinput.warning=false"` (pragma Env non funziona per i log).
 
 ## Verifica prima di chiudere una fase
 Avvio in background, log senza errori/warning, `qs ipc call …` + screenshot `grim` in `docs/screenshot/`, `hyprctl binds`.
