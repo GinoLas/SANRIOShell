@@ -2,6 +2,7 @@
 // originale: la forma M3 del personaggio piena di colore con l'iniziale del nome.
 // Cerca assets/characters/<id>/icon.* e si aggiorna da sola quando il file compare.
 // L'immagine viene ritagliata a cerchio (riempiendolo) e contornata da un bordino del tema.
+// Il tema "Dallo sfondo" (id "wallpaper") mostra lo sfondo stesso.
 import QtQuick
 import Qt.labs.folderlistmodel
 import Quickshell.Widgets
@@ -20,7 +21,8 @@ Item {
     property int ringWidth: Theme.spacing.xxs
 
     // C'è un file immagine nella cartella (usato anche da chi ci contiene per decidere le misure).
-    readonly property bool hasImage: icons.count > 0
+    readonly property bool isWallpaper: characterId === "wallpaper"
+    readonly property bool hasImage: isWallpaper ? Settings.wallpaper.path !== "" : icons.count > 0
     // L'immagine c'è ED è leggibile. Tenuto separato da hasImage: se le misure dipendessero
     // dallo stato di caricamento si creerebbe un ciclo (misura → ricarica → stato → misura).
     readonly property bool showsImage: hasImage && image.status !== Image.Error
@@ -48,7 +50,7 @@ Item {
             id: image
 
             anchors.fill: parent
-            source: icons.count > 0 ? icons.get(0, "fileUrl") : ""
+            source: root.isWallpaper ? (Settings.wallpaper.path !== "" ? `file://${Settings.wallpaper.path}` : "") : icons.count > 0 ? icons.get(0, "fileUrl") : ""
             // Crop: l'immagine riempie tutto il cerchio, le parti in eccesso vengono tagliate.
             fillMode: Image.PreserveAspectCrop
             // Dimensione di decodifica fissa: non dipende dalla misura, quindi niente ricaricamenti.

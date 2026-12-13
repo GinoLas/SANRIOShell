@@ -2,6 +2,8 @@ pragma Singleton
 // Elenco dei personaggi (config/characters.json) e personaggio attivo.
 // Il personaggio attivo è deciso da Settings.character; qui ci sono solo lettura e
 // funzioni di comodo (next, set). Aggiungere un personaggio = aggiungere una voce al JSON.
+// In coda c'è sempre "Dallo sfondo" (id "wallpaper"): colori estratti dall'immagine di sfondo
+// (scripts/generate-wallpaper-palette.sh), scuro se l'immagine è scura.
 
 import QtQuick
 import Quickshell
@@ -12,7 +14,15 @@ Singleton {
 
     // Array di oggetti JS presi così come sono dal JSON: è uno dei pochi casi in cui
     // `var` è inevitabile, perché la struttura è definita dall'utente nel file.
-    readonly property var list: adapter.characters
+    readonly property var list: adapter.characters.concat([wallpaperTheme])
+    readonly property var wallpaperTheme: ({
+            id: "wallpaper",
+            name: "Dallo sfondo",
+            seedColor: wallpaperMeta.adapter.seed,
+            darkMode: wallpaperMeta.adapter.dark,
+            shape: "cookie12",
+            builtin: true
+        })
     readonly property int count: list.length
     readonly property int currentIndex: Math.max(0, list.findIndex(c => c.id === Settings.character))
     readonly property var current: list.length > 0 ? list[currentIndex] : fallback
@@ -53,6 +63,19 @@ Singleton {
     // Cartella delle immagini del personaggio (fornite dall'utente).
     function assetDir(characterId: string): string {
         return Quickshell.shellPath("assets/characters/" + characterId);
+    }
+
+    // Colore di partenza e chiaro/scuro del tema dallo sfondo (scritti dallo script).
+    property FileView wallpaperMeta: FileView {
+        path: Quickshell.shellPath("generated/wallpaper.meta.json")
+        watchChanges: true
+        onFileChanged: reload()
+        printErrors: false
+
+        adapter: JsonAdapter {
+            property string seed: "#9248c4"
+            property bool dark: true
+        }
     }
 
     FileView {

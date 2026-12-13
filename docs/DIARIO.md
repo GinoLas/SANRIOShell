@@ -379,3 +379,4 @@ navigazione con Tab dentro i quick settings.
   **ora automatica / fuso orario** nelle impostazioni. Trappola: `synchronized` è una parola riservata di QML (la
   configurazione non si carica).
 - **Screenshot e registrazione** con un selettore nostro (regione/finestra/schermo), notifica con anteprima e azioni.
+- **Tema dallo sfondo** (matugen sull'immagine). Trappola bash: un apostrofo dentro `${1:?messaggio}` apre una stringa e rompe tutto lo script.

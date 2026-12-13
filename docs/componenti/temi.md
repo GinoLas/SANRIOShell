@@ -54,3 +54,15 @@ qs ipc call character next | set <id>
 
 ## Personalizzare
 `Theme.themes` (larghezza delle colonne, altezza delle liste, colonne delle griglie, dimensione degli avatar).
+
+## Tema "Dallo sfondo"
+In fondo all'elenco dei personaggi c'è sempre **Dallo sfondo**: i colori vengono estratti dall'immagine di sfondo
+scelta (`scripts/generate-wallpaper-palette.sh`, con matugen) e si rigenerano da soli quando la cambi. In modalità
+automatica il tema è scuro se l'immagine è scura (luminosità media < 0,5). La miniatura è lo sfondo stesso.
+
+- File generati: `generated/wallpaper.{light,dark}.json` (palette) e `generated/wallpaper.meta.json` (immagine di
+  origine, colore di partenza, scuro sì/no). Se l'immagine è la stessa lo script non rifà nulla.
+- matugen con più colori candidati chiederebbe quale usare: `--source-color-index 0` prende il dominante.
+- Non è in `characters.json`: lo aggiunge `Characters.qml` in coda (`builtin: true`), con forma `cookie12`.
+
+![Dallo sfondo](../screenshot/tema-dallo-sfondo.png)
