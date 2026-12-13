@@ -88,6 +88,20 @@ Compare sul bordo destro quando cambiano volume o luminosità.
 | **Info** | |
 | ![Info](screenshot/giro/16-impostazioni-info.jpg) | |
 
+## Screenshot · `Stamp` o `SUPER + SHIFT + P`
+
+![Selezione dello screenshot](screenshot/giro/18-screenshot.jpg)
+
+Regione (trascina), finestra (clic) o schermo intero. Il file va in `~/Pictures/Screenshots`, l'immagine negli
+appunti, e una notifica con l'anteprima offre Apri e Cartella. Con `wf-recorder` installato compare anche Foto/Video:
+durante la registrazione nella barra c'è una pill rossa col tempo, e un clic la ferma.
+
+## Richiesta password (polkit)
+
+![Richiesta password](screenshot/giro/17-polkit.jpg)
+
+Compare quando un programma chiede i permessi di amministratore, per esempio cambiando fuso orario nelle impostazioni.
+
 ## Non fotografati
 
 - **Blocco schermo** (`SUPER + SHIFT + L`): per fotografarlo bisogna bloccare davvero la sessione.

@@ -47,6 +47,8 @@ Singleton {
     readonly property int equalizerInterval: 500
     // Pagina Prestazioni: ogni quanto si rileggono CPU, memoria e processi (solo a pannello aperto).
     readonly property int performanceInterval: 2000
+    // Screenshot: attesa fra la chiusura della selezione e lo scatto (la selezione non deve finire nella foto).
+    readonly property int screenshotHideDelay: 150
 
     // Menu della tray: tempo per raggiungerlo dall'icona, e tolleranza quando il mouse esce.
     readonly property int menuReachDelay: 1500

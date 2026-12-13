@@ -30,6 +30,8 @@ Singleton {
     }
 
     // Menu sessione (finestra a sé sopra tutto, non un pannello della barra).
+    // Selezione dello screenshot (Stamp / SUPER+SHIFT+P).
+    property bool screenshotOpen: false
     property bool sessionMenuOpen: false
 
     function toggleSessionMenu(): void {

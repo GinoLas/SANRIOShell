@@ -378,3 +378,4 @@ navigazione con Tab dentro i quick settings.
 - **Agente polkit** nella shell (prima non ce n'era nessuno: le richieste di password fallivano in silenzio) e
   **ora automatica / fuso orario** nelle impostazioni. Trappola: `synchronized` è una parola riservata di QML (la
   configurazione non si carica).
+- **Screenshot e registrazione** con un selettore nostro (regione/finestra/schermo), notifica con anteprima e azioni.

@@ -115,6 +115,11 @@ Singleton {
             hidePopup(n);
     }
 
+    // Dopo la chiusura di una notifica: i non letti non possono superare quelle rimaste.
+    function clampUnread(): void {
+        unread = Math.min(unread, count);
+    }
+
     function toggleDoNotDisturb(): void {
         Settings.notifications.doNotDisturb = !Settings.notifications.doNotDisturb;
     }
@@ -173,7 +178,7 @@ Singleton {
             target: modelData
             function onClosed(): void {
                 // Una notifica ritirata dall'app (es. il lettore al cambio brano) non è più "da leggere".
-                Qt.callLater(() => root.unread = Math.min(root.unread, root.count));
+                Qt.callLater(root.clampUnread);
                 root.hidePopup(modelData);
             }
         }

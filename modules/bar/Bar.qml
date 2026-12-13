@@ -77,6 +77,8 @@ Item {
         anchors.topMargin: Theme.bar.margin
         spacing: Theme.bar.gap
 
+        RecordingPill {}
+
         TrayPill {
             visible: Settings.bar.showTray && SystemTray.items.values.length > 0
         }

@@ -15,6 +15,7 @@ launcher, lockscreen… a tema con personaggi Sanrio e lo stile *Material 3 Expr
 | Launcher: app, `=` calcoli, `:` emoji, `;` appunti | `SUPER + Spazio` · `SUPER + SHIFT + V` | [launcher](componenti/launcher.md) |
 | Menu sessione e blocco schermo, inattività | `SUPER + Esc` · `SUPER + L` | [blocco](componenti/blocco.md) |
 | Menu della shell (impostazioni), foto profilo, sfondo | `SUPER + ,` | [impostazioni](componenti/impostazioni.md) |
+| Screenshot (regione, finestra, schermo) e registrazione | `Stamp` · `SUPER + SHIFT + P` | [screenshot](componenti/screenshot.md) |
 | OSD di volume e luminosità | tasti multimediali | [osd](componenti/osd.md) |
 
 Tutte le scorciatoie: [KEYBINDS.md](KEYBINDS.md). **Giro con le schermate di ogni parte: [GIRO.md](GIRO.md).**

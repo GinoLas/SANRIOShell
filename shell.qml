@@ -46,6 +46,9 @@ ShellRoot {
     SessionMenu {}
     Lockscreen {}
 
+    // Selezione dello screenshot (Stamp, SUPER+SHIFT+P).
+    ScreenshotOverlay {}
+
     // Agente polkit: finestra della password quando un programma chiede i permessi di amministratore.
     PolkitDialog {}
 

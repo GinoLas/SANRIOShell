@@ -1,4 +1,4 @@
-// Comandi IPC per i contenuti: personaggio, musica, notifiche (e Non disturbare), sfondo.
+// Comandi IPC per i contenuti: personaggio, musica, notifiche (e Non disturbare), sfondo, screenshot.
 // Si chiamano con:  qs ipc call <target> <funzione> [argomenti]   (elenco: qs ipc show)
 import QtQuick
 import Quickshell
@@ -88,6 +88,25 @@ Scope {
         }
         function get(): string {
             return `${NotificationService.count} in cronologia, ${NotificationService.popups.length} toast, ${NotificationService.unread} non lette, non disturbare: ${NotificationService.doNotDisturb}`;
+        }
+    }
+
+    IpcHandler {
+        target: "screenshot"
+
+        // Stamp / SUPER+SHIFT+P: apre la selezione; se si sta registrando, ferma la registrazione.
+        function toggle(): void {
+            if (Screenshot.recording)
+                Screenshot.stopRecording();
+            else
+                GlobalStates.screenshotOpen = !GlobalStates.screenshotOpen;
+        }
+        // Maiusc+Stamp: tutto lo schermo col focus, subito.
+        function screen(): void {
+            Screenshot.capture("", GlobalStates.focusedScreen?.name ?? "");
+        }
+        function stopRecording(): void {
+            Screenshot.stopRecording();
         }
     }
 }

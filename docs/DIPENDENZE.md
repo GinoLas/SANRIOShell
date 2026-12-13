@@ -103,3 +103,14 @@ Grazie a `Networking` e `Bluetooth` **non servirà fare parsing di `nmcli`/`blue
   `hl.exec_cmd("hyprpaper")` nell'autostart): non serve più e occupa memoria. Per disattivarlo commenta quella riga
   (`-- hl.exec_cmd("hyprpaper")`); `~/.config/hypr/hyprpaper.conf` può restare. Finché è attivo non dà fastidio:
   la shell disegna lo sfondo sul livello "Bottom", sopra quello di hyprpaper.
+
+## Facoltativo: registrazione dello schermo
+
+| Pacchetto | A cosa serve |
+|---|---|
+| `wf-recorder` | Registrare lo schermo (video) dalla selezione dello screenshot. Senza, ci sono solo le foto. |
+
+```bash
+sudo pacman -S wf-recorder
+```
+Non serve riavviare nulla a mano: la shell controlla all'avvio se c'è (oppure ricaricala).
