@@ -244,6 +244,20 @@ Singleton {
         readonly property int fieldHeight: 48
     }
 
+    // Angolo dei temi: due colonne (personaggi | sfondi) con altezza fissa e scorrimento interno.
+    readonly property QtObject themes: QtObject {
+        readonly property int characterColumnWidth: 330
+        readonly property int wallpaperColumnWidth: 400
+        readonly property int columnGap: root.spacing.xl
+        readonly property int listHeight: 380
+        readonly property int characterColumns: 3
+        readonly property int characterCellHeight: 124
+        readonly property int characterAvatarSize: 68
+        readonly property int wallpaperColumns: 2
+        readonly property int thumbRadius: root.shape.large
+        readonly property int selectionWidth: 3
+    }
+
     readonly property QtObject media: QtObject {
         // Larghezza del contenuto del pannello (la copertina grande è quadrata e la riempie).
         readonly property int panelWidth: 340

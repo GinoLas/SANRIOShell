@@ -38,6 +38,11 @@ Singleton {
             Settings.character = list[(currentIndex + 1) % count].id;
     }
 
+    function previous(): void {
+        if (count > 0)
+            Settings.character = list[(currentIndex - 1 + count) % count].id;
+    }
+
     function set(characterId: string): bool {
         if (!list.some(c => c.id === characterId))
             return false;

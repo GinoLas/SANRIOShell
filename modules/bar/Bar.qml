@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell
 import qs.common
 import qs.modules.media
+import qs.modules.themes
 
 Item {
     id: root
@@ -29,7 +30,10 @@ Item {
         anchors.topMargin: Theme.bar.margin
         spacing: Theme.bar.gap
 
-        CharacterButton {}
+        ThemePill {
+            screen: root.screen
+            maxPanelHeight: root.maxPanelHeight
+        }
 
         WorkspacesPill {
             screen: root.screen

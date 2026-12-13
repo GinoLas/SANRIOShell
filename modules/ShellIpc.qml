@@ -176,4 +176,20 @@ Scope {
             return Settings.notifications.doNotDisturb;
         }
     }
+
+    IpcHandler {
+        target: "wallpaper"
+
+        // Imposta un'immagine (percorso assoluto) come sfondo.
+        function set(path: string): void {
+            Wallpaper.setCustom(path);
+        }
+        // Lo sfondo segue il personaggio attivo.
+        function useCharacter(): void {
+            Wallpaper.useCharacter();
+        }
+        function get(): string {
+            return Wallpaper.mode === "character" ? `personaggio (${Wallpaper.characterWallpaper || "nessun file"})` : (Wallpaper.customPath || "hyprpaper.conf");
+        }
+    }
 }

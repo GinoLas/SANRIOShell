@@ -21,6 +21,7 @@ Singleton {
     property alias clock: adapter.clock
     property alias media: adapter.media
     property alias nightLight: adapter.nightLight
+    property alias wallpaper: adapter.wallpaper
     property alias notifications: adapter.notifications
 
     // true dopo la prima lettura: evita di applicare valori di default "provvisori".
@@ -66,6 +67,13 @@ Singleton {
                 property bool enabled: false
                 // Temperatura colore in kelvin (6500 = neutro; più basso = più caldo).
                 property int temperature: 4000
+            }
+
+            property JsonObject wallpaper: JsonObject {
+                // "custom" = immagine scelta (path; vuoto = non toccare lo sfondo di hyprpaper.conf);
+                // "character" = il wallpaper.* del personaggio attivo, che cambia con lui.
+                property string mode: "custom"
+                property string path: ""
             }
 
             property JsonObject notifications: JsonObject {
