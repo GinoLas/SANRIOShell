@@ -54,6 +54,13 @@ Singleton {
 
             property JsonObject bar: JsonObject {
                 property int height: 44
+                // Elementi facoltativi della barra (menu della shell → Barra).
+                property bool showWorkspaces: true
+                property bool showSearch: true
+                property bool showMedia: true
+                property bool showTray: true
+                property bool showStatus: true
+                property bool showNotifications: true
             }
 
             property JsonObject clock: JsonObject {
@@ -72,7 +79,7 @@ Singleton {
             }
 
             property JsonObject wallpaper: JsonObject {
-                // "custom" = immagine scelta (path; vuoto = non toccare lo sfondo di hyprpaper.conf);
+                // "custom" = immagine scelta (path; vuoto = colore del tema);
                 // "character" = il wallpaper.* del personaggio attivo, che cambia con lui.
                 property string mode: "custom"
                 property string path: ""
@@ -81,6 +88,8 @@ Singleton {
             property JsonObject user: JsonObject {
                 // Immagine da cui è stata ricavata ~/.face (per evidenziarla nella griglia).
                 property string avatarSource: ""
+                // Forma della foto profilo: circle | square | cookie9 | cookie12 | flower | clover.
+                property string avatarShape: "circle"
             }
 
             property JsonObject launcher: JsonObject {
@@ -91,6 +100,8 @@ Singleton {
             property JsonObject notifications: JsonObject {
                 // Non disturbare: lo userà il centro notifiche (Fase 6).
                 property bool doNotDisturb: false
+                // Durata dei toast normali in secondi (quelli a bassa priorità durano il 60%).
+                property real toastSeconds: 6.5
             }
         }
     }

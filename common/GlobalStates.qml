@@ -18,6 +18,17 @@ Singleton {
     // Schermo su cui il pannello è aperto: ogni barra mostra solo i pannelli del proprio.
     property ShellScreen panelScreen: null
 
+    // Menu della shell (finestra delle impostazioni) e sezione mostrata.
+    property bool settingsOpen: false
+    property string settingsSection: "account"
+
+    function openSettings(section: string): void {
+        close();
+        if (section !== "")
+            settingsSection = section;
+        settingsOpen = true;
+    }
+
     // Menu sessione (finestra a sé sopra tutto, non un pannello della barra).
     property bool sessionMenuOpen: false
 

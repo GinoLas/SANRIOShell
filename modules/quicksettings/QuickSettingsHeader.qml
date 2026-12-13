@@ -43,22 +43,11 @@ Item {
             }
         }
 
-        Rectangle {
-            anchors.fill: parent
-            color: Theme.scrim
-            opacity: avatarMouse.containsMouse ? 0.45 : 0
+        overlayOpacity: avatarMouse.containsMouse ? 0.45 : 0
+        overlayIcon: "edit"
 
-            Behavior on opacity {
-                EffectAnim {}
-            }
-
-            MaterialIcon {
-                anchors.centerIn: parent
-                icon: "edit"
-                fill: 1
-                size: Theme.icon.medium
-                color: Theme.media.onImage
-            }
+        Behavior on overlayOpacity {
+            EffectAnim {}
         }
 
         MouseArea {
@@ -74,7 +63,7 @@ Item {
     Column {
         anchors.left: avatar.right
         anchors.leftMargin: Theme.spacing.md
-        anchors.right: power.left
+        anchors.right: settings.left
         anchors.rightMargin: Theme.spacing.sm
         anchors.verticalCenter: parent.verticalCenter
 
@@ -106,6 +95,16 @@ Item {
                 font.pixelSize: Theme.font.bodyMedium
             }
         }
+    }
+
+    // Menu della shell (impostazioni).
+    IconButton {
+        id: settings
+
+        anchors.right: power.left
+        anchors.verticalCenter: parent.verticalCenter
+        icon: "settings"
+        onClicked: GlobalStates.openSettings("")
     }
 
     // Menu sessione (blocca, sospendi, spegni…): chiude i quick settings e apre il menu.

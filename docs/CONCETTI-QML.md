@@ -667,3 +667,34 @@ sblocco, poi la transizione lo fa svanire.
 
 Effetti grafici (sfocatura, ombra, saturazione) applicati a un altro elemento (`source`), che di solito si
 nasconde (`visible: false`) per mostrare solo la versione con l'effetto.
+
+---
+
+# Concetti introdotti in Fase 9
+
+## `FloatingWindow`
+
+Una finestra normale (con titolo, gestita dal compositor come le altre app), a differenza di `PanelWindow` che è
+una superficie "layer-shell" incollata ai bordi dello schermo. Le regole di Hyprland (`hl.window_rule`) la
+riconoscono da classe (`org.quickshell`) e titolo.
+
+## Livelli layer-shell
+
+Le superfici di una shell stanno su quattro livelli: **Background** (sfondo), **Bottom** (sopra lo sfondo, sotto
+le finestre), **Top** (sopra le finestre: la barra), **Overlay** (sopra tutto: OSD, toast, menu sessione).
+Sullo stesso livello vince chi arriva dopo.
+
+## `Loader` con `source`
+
+Un `Loader` può caricare un file per nome: `source: "AccountSection.qml"`. Cambiando il nome, il vecchio contenuto
+viene distrutto e il nuovo creato. Paragone C: caricare un modulo diverso a seconda di una stringa.
+
+## Maschere (`layer.enabled` + `MultiEffect`)
+
+`layer.enabled: true` fa disegnare un elemento in una texture fuori schermo. `MultiEffect` con `maskSource` mostra
+la sorgente solo dove la maschera è opaca: si ottiene un ritaglio di forma qualsiasi (cerchio, fiore, biscotto…).
+
+## Proprietà "FINAL"
+
+Alcune proprietà di base di `Item` (es. `right`, `left`) non si possono ridichiarare: dichiarare
+`property bool right` in un `Rectangle` impedisce il caricamento del file.

@@ -15,4 +15,5 @@ Un documento per ogni modulo della shell.
 | [temi.md](temi.md) — angolo dei temi: personaggi e sfondi | 5½ |
 | [notifiche.md](notifiche.md) — toast e centro notifiche | 6 |
 | [launcher.md](launcher.md) — app, calcolatrice, emoji, appunti | 7 |
+| [impostazioni.md](impostazioni.md) — menu della shell, foto profilo, sfondo | 9 |
 | [blocco.md](blocco.md) — menu sessione, blocco schermo, inattività, **emergenza** | 8 |

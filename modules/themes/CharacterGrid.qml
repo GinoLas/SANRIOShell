@@ -1,5 +1,5 @@
-// Griglia dei personaggi (3 per riga, scorre in verticale): avatar nella forma del personaggio
-// e nome. Quello attivo è su primaryContainer con angoli più squadrati; clic = attivalo
+// Griglia dei personaggi (colonne da Theme, scorre in verticale): avatar nella forma del
+// personaggio, nome e anteprima della palette. Usata dall'angolo dei temi e dal menu della shell. Quello attivo è su primaryContainer con angoli più squadrati; clic = attivalo
 // (tutta la shell cambia colori con una transizione).
 import QtQuick
 import qs.common
@@ -72,6 +72,11 @@ GridView {
                     color: cell.current ? Theme.onPrimaryContainer : Theme.onSurface
                     font.pixelSize: Theme.font.labelLarge
                     font.weight: cell.current ? Theme.weight.bold : Theme.weight.medium
+                }
+
+                PaletteSwatch {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    character: cell.modelData
                 }
             }
 

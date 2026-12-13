@@ -1,5 +1,5 @@
 pragma Singleton
-// Sfondo del desktop tramite hyprpaper (`hyprctl hyprpaper wallpaper "<monitor>,<file>,cover"` per ogni monitor).
+// Sfondo del desktop, disegnato dalla shell stessa (modules/background/, con dissolvenza).
 // Due modalità, salvate in settings.json: immagine scelta da ~/Pictures/Wallpapers ("custom") oppure
 // lo sfondo del personaggio attivo ("character": assets/characters/<id>/wallpaper.*), che segue i
 // cambi di personaggio. Se il personaggio non ha uno sfondo, quello attuale resta e arriva una notifica.
@@ -27,10 +27,12 @@ Singleton {
     // id personaggio → percorso del suo wallpaper.* (riempito da scan()).
     property var characterWallpapers: ({})
     readonly property string characterWallpaper: characterWallpapers[Characters.currentId] ?? ""
-    // Sfondo in uso (per il blocco schermo): quello del personaggio se scelto ed esistente.
+    // Sfondo mostrato dalla shell (modules/background/) e dal blocco schermo, calcolato dalle
+    // impostazioni: quello del personaggio se scelto ed esistente, altrimenti l'immagine scelta.
+    // Vuoto = nessuna immagine (colore del tema).
     readonly property string current: mode === "character" && characterWallpaper !== "" ? characterWallpaper : customPath
 
-    // Azione da fare appena la scansione finisce: "" | "apply" | "applyAndNotify".
+    // Azione da fare appena la scansione finisce: "" | "applyAndNotify" (avvisa se manca).
     property string _afterScan: ""
     property bool _restored: false
 
@@ -42,7 +44,6 @@ Singleton {
     function setCustom(path: string): void {
         Settings.wallpaper.mode = "custom";
         Settings.wallpaper.path = path;
-        apply(path);
     }
 
     // Passa allo sfondo del personaggio (pulsante nel pannello).
@@ -52,33 +53,20 @@ Singleton {
         scan();
     }
 
-    // All'avvio: riapplica la scelta salvata (hyprpaper all'avvio mette quello di hyprpaper.conf).
+    // All'avvio: cerca gli sfondi dei personaggi (servono a `current` in modalità "character").
     // Senza notifiche: se manca lo sfondo del personaggio non serve avvisare a ogni login.
     function restore(): void {
-        if (_restored || !Settings.loaded)
+        if (_restored)
             return;
         _restored = true;
-        if (mode === "character") {
-            _afterScan = "apply";
-            scan();
-        } else if (customPath !== "") {
-            apply(customPath);
-        } else {
-            scan();
-        }
+        scan();
     }
 
-    // hyprpaper 0.8 accetta il monitor vuoto ("tutti") senza errori ma poi non cambia nulla
-    // (verificato): va indicato ogni monitor per nome.
-    function apply(path: string): void {
-        for (const screen of Quickshell.screens)
-            Quickshell.execDetached(["hyprctl", "hyprpaper", "wallpaper", `${screen.name},${path},cover`]);
-    }
+    // Lo sfondo lo disegna la shell (Fase 9): `current` segue già le impostazioni e Background
+    // fa la dissolvenza. Resta solo da controllare se il personaggio ha uno sfondo.
 
     function _applyCharacter(notify: bool): void {
-        if (characterWallpaper !== "")
-            apply(characterWallpaper);
-        else if (notify)
+        if (characterWallpaper === "" && notify)
             Quickshell.execDetached(["notify-send", "-a", "Shell", "-i", "preferences-desktop-wallpaper", "Sfondo del personaggio non trovato", `${Characters.name} non ha un'immagine wallpaper.png in assets/characters/${Characters.currentId}/: lo sfondo resta quello attuale.`]);
     }
 
@@ -93,12 +81,9 @@ Singleton {
         }
     }
 
-    Connections {
-        target: Settings
-        function onLoadedChanged(): void {
-            root.restore();
-        }
-    }
+    // Lo sfondo ora lo disegna la shell: va ripristinato appena il servizio nasce (avvio e
+    // ricaricamenti), senza aspettare che qualcuno lo chieda.
+    Component.onCompleted: restore()
 
     Process {
         id: scanner

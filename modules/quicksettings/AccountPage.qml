@@ -69,6 +69,14 @@ Column {
                 text: "Rimuovi foto"
                 onClicked: User.removeAvatar()
             }
+
+            // Ritaglio a mano, altre cartelle e forma della foto: nel menu della shell.
+            TextButton {
+                tonal: true
+                icon: "tune"
+                text: "Altre opzioni"
+                onClicked: GlobalStates.openSettings("account")
+            }
         }
     }
 

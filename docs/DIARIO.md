@@ -298,3 +298,25 @@ focus da tastiera e `Keys`, `Region` legata a un item, `WlrLayershell.keyboardFo
   un'uscita. `bluetoothctl connect MAC <UUID Audio Sink>` falliva ("Stream End Point in Use") finché non lo si
   scollegava prima. Ora: sezione Uscita sempre visibile, con i dispositivi "al contrario" e un clic per ricollegarli
   come altoparlante; il pannello Bluetooth collega i dispositivi audio già con quel profilo.
+
+## Fase 9 — Menu della shell e personalizzazione (2026-12-13)
+
+**Fatto**
+- Menu della shell `SUPER+,` (e ⚙ nei quick settings): finestra flottante con 7 sezioni (Account, Aspetto,
+  Personaggio, Barra, Notifiche, Animazioni, Info), tutto salvato e applicato al volo.
+- Foto profilo: selettore interno di `~/Pictures`, ritaglio con trascinamento e zoom, backup in `~/.face.bak`,
+  forma del ritaglio (cerchio, quadrato, forme M3) applicata ovunque.
+- Anteprima della palette nella griglia dei personaggi (angolo dei temi e menu).
+- Sfondo disegnato dalla shell con dissolvenza; hyprpaper non più necessario.
+- Elementi della barra attivabili/disattivabili, altezza delle pill, durata dei toast.
+
+**Problemi e soluzioni**
+- *Selettore file di sistema:* il portale risponde solo al chiamante e annulla se esce; `gdbus call` esce subito,
+  `FileDialog` di Qt non apriva nulla, mancano i binding D-Bus di Python → alternativa interna (prevista dalla
+  specifica). Il primo script lasciava processi in attesa: fermati.
+- *Lo sfondo della shell era coperto da hyprpaper* (stesso livello) → livello Bottom.
+- *Sfondo vuoto dopo un ricaricamento:* `Settings.loaded` scatta prima che i valori siano letti → `current`
+  calcolato dalle impostazioni.
+- *Sezione Animazioni vuota:* proprietà `right` (riservata) → `atEnd`.
+- **Non fatto:** posizione della barra (solo in alto). L'espansione dei pannelli presuppone la barra in alto;
+  portarla in basso richiede di generalizzare `ExpandingPill` e `BarWindow`. Rimandato alla Fase 10 o dopo.

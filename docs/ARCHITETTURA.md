@@ -159,3 +159,14 @@ I servizi che lanciano processi (`Calculator` → qalc, `Clipboard` → cliphist
   a schermo) prima di chiamare `systemctl suspend`, con un limite di 2 s.
 - **Inattività:** hypridle (esterno) chiama la shell via IPC; `loginctl lock-session` passa da logind, così anche
   la sospensione dal coperchio blocca prima.
+
+## Menu della shell e sfondo (Fase 9)
+
+- **Impostazioni in una finestra vera** (`FloatingWindow`), non in un pannello della barra: è un posto dove si resta
+  a lungo, con molte sezioni, e deve poter convivere con altre finestre. Flottante e centrata da una regola in
+  `shell.lua`. Le sezioni sono file separati caricati da un `Loader` per nome (`<Id>Section.qml`).
+- **Sfondo disegnato dalla shell** (`modules/background/`): permette la dissolvenza fra uno sfondo e l'altro e lo
+  stesso sfondo nel blocco schermo, senza dipendere da hyprpaper. `Wallpaper.current` è *calcolato* dalle
+  impostazioni (nessuno stato da "riapplicare" all'avvio).
+- **Forme della foto profilo:** `UserAvatar` disegna il contenuto in una texture e lo ritaglia con una maschera
+  (`MultiEffect`), così qualunque forma (anche quelle M3 Expressive) funziona allo stesso modo.

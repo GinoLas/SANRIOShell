@@ -189,7 +189,7 @@ Scope {
             Wallpaper.useCharacter();
         }
         function get(): string {
-            return Wallpaper.mode === "character" ? `personaggio (${Wallpaper.characterWallpaper || "nessun file"})` : (Wallpaper.customPath || "hyprpaper.conf");
+            return Wallpaper.mode === "character" ? `personaggio (${Wallpaper.characterWallpaper || "nessun file"})` : (Wallpaper.customPath || "nessuna immagine (colore del tema)");
         }
     }
 
@@ -273,6 +273,25 @@ Scope {
         }
         function isLocked(): bool {
             return LockService.locked;
+        }
+    }
+
+    IpcHandler {
+        target: "settings"
+
+        // SUPER+,
+        function toggle(): void {
+            if (GlobalStates.settingsOpen)
+                GlobalStates.settingsOpen = false;
+            else
+                GlobalStates.openSettings("");
+        }
+        // Apre una sezione: account, appearance, character, bar, notifications, motion, info.
+        function open(section: string): void {
+            GlobalStates.openSettings(section);
+        }
+        function close(): void {
+            GlobalStates.settingsOpen = false;
         }
     }
 }

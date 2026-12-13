@@ -3,7 +3,9 @@
 // spingono le vicine (le Row ricalcolano le posizioni a ogni fotogramma dell'animazione).
 import QtQuick
 import Quickshell
+import Quickshell.Services.SystemTray
 import qs.common
+import qs.services
 import qs.modules.launcher
 import qs.modules.media
 import qs.modules.notifications
@@ -38,6 +40,7 @@ Item {
         }
 
         WorkspacesPill {
+            visible: Settings.bar.showWorkspaces
             screen: root.screen
         }
     }
@@ -52,11 +55,13 @@ Item {
         spacing: Theme.bar.gap
 
         SearchPill {
+            visible: Settings.bar.showSearch
             screen: root.screen
             maxPanelHeight: root.maxPanelHeight
         }
 
         MediaPill {
+            visible: Settings.bar.showMedia && Media.hasPlayer
             screen: root.screen
             maxPanelHeight: root.maxPanelHeight
         }
@@ -71,9 +76,12 @@ Item {
         anchors.topMargin: Theme.bar.margin
         spacing: Theme.bar.gap
 
-        TrayPill {}
+        TrayPill {
+            visible: Settings.bar.showTray && SystemTray.items.values.length > 0
+        }
 
         StatusPill {
+            visible: Settings.bar.showStatus
             screen: root.screen
             maxPanelHeight: root.maxPanelHeight
         }
@@ -84,6 +92,7 @@ Item {
         }
 
         NotificationPill {
+            visible: Settings.bar.showNotifications
             screen: root.screen
             maxPanelHeight: root.maxPanelHeight
         }

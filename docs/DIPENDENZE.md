@@ -44,10 +44,10 @@ yay -S --needed ttf-roboto-flex ttf-material-symbols-variable-git
 | `noto-fonts-emoji` | extra | ✅ | Emoji nel launcher | 7 |
 | `pam` | core | ✅ | Autenticazione della lockscreen (modulo `Quickshell.Services.Pam`) | 8 |
 | `hypridle` | extra | ✅ | Blocco dopo inattività / prima della sospensione | 8 |
-| `xdg-desktop-portal`, `xdg-desktop-portal-gtk` | extra | ✅ | Selettore file di sistema (scelta della foto profilo) | 9 |
+| `xdg-desktop-portal`, `xdg-desktop-portal-gtk` | extra | ✅ | Selettore file di sistema: **non usato** (vedi note Fase 9) | 9 |
 | `xdg-desktop-portal-hyprland` | extra | ❌ **consigliato** | Portale ufficiale per Hyprland (condivisione schermo, ecc.). Non strettamente necessario alla shell, ma su Hyprland andrebbe sempre installato | 9 |
 | `xdg-user-dirs` | extra | ✅ | Trova la cartella Immagini (`xdg-user-dir PICTURES`) | 9 |
-| `imagemagick` | extra | ❌ **da installare** | Ritaglio quadrato della foto profilo prima di salvarla in `~/.face` | 9 |
+| `imagemagick` | extra | ✅ | Ritaglio quadrato della foto profilo prima di salvarla in `~/.face` | 9 |
 | `grim`, `slurp` | extra | ✅ | Screenshot (usati per la verifica delle fasi) | tutte |
 | `git` | extra | ✅ | Versionamento del progetto | 0 |
 
@@ -90,3 +90,16 @@ Grazie a `Networking` e `Bluetooth` **non servirà fare parsing di `nmcli`/`blue
   (prima non esisteva, quindi niente backup). Il servizio utente `hypridle.service` resta disattivato (non serve).
 - `hyprlock` resta installato e non viene più usato dalla shell (puoi tenerlo come riserva).
 - Il blocco usa PAM con `config/pam/lockscreen` (solo `pam_unix`): nessun file in `/etc` da modificare.
+
+## Note emerse in Fase 9
+
+- **Selettore file di sistema (portale XDG):** il portale manda la risposta solo al processo che ha fatto la
+  richiesta e annulla la richiesta se quel processo se ne va. Da QML e da script con `gdbus` non si riesce a tenere
+  aperta la conversazione (verificato: `gdbus call` esce subito → richiesta annullata). Il `FileDialog` di Qt con
+  `QT_QPA_PLATFORMTHEME=xdgdesktopportal` non ha aperto nulla. Si usa quindi l'alternativa prevista: un selettore
+  interno che sfoglia `xdg-user-dir PICTURES` e le sottocartelle. Per il portale servirebbe `python-gobject`
+  (facoltativo, non installato): `sudo pacman -S python-gobject`.
+- **hyprpaper:** lo sfondo ora lo disegna la shell. hyprpaper è ancora avviato da `hyprland.lua` (riga
+  `hl.exec_cmd("hyprpaper")` nell'autostart): non serve più e occupa memoria. Per disattivarlo commenta quella riga
+  (`-- hl.exec_cmd("hyprpaper")`); `~/.config/hypr/hyprpaper.conf` può restare. Finché è attivo non dà fastidio:
+  la shell disegna lo sfondo sul livello "Bottom", sopra quello di hyprpaper.

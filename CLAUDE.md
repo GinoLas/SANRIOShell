@@ -57,6 +57,12 @@ Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "
 - Echo Dot (e simili) si collega spesso come sorgente A2DP: per usarlo come cassa scollegarlo e
   `bluetoothctl connect MAC 0000110b-…` (`BluetoothService.connectAsSpeaker`). Con s2idle, sospendere subito dopo
   una scorciatoia fa risvegliare al rilascio dei tasti (`Motion.suspendSettleDelay`).
+- Proprietà chiamate come quelle di Item (`right`, `left`, `top`…) = "Cannot override FINAL property": la sezione
+  non si carica. Usare nomi diversi.
+- Portale XDG FileChooser: risponde solo al processo chiamante e annulla se esce → inutilizzabile con gdbus.
+- `Settings.loaded` diventa vero prima che i valori dell'adapter siano letti: calcolare dai valori (binding), non
+  "riapplicare" in onLoadedChanged.
+- Sfondo della shell su `WlrLayer.Bottom`: su Background hyprpaper (avviato dopo) lo copre.
 - Monitor eDP-1 scalato 1.2: coordinate `grim -g` logiche (1600×900).
 - Pagine della pill di stato (`quicksettings`/`wifi`/`bluetooth`/`audio`) = valori di `openPanel` gestiti da `StatusPanel`.
 - Singleton creati al primo accesso: il primo `qs ipc call … get` può restituire valori di default.
@@ -65,7 +71,7 @@ Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "
 `common/`: `Theme` (colori M3 animati + token shape/spacing/font/weight/icon/bar), `Motion` + `SpatialAnim`/`EffectAnim`/`ColorAnim`,
 `Settings` (config/settings.json), `Characters`, `GlobalStates` (`openPanel`). `components/`: `Pill`, `StateLayer`, `StyledText`,
 `MaterialIcon`, `MaterialShape`, `CharacterAvatar`. IPC tutto in `modules/ShellIpc.qml`.
-`services/`: `Workspaces`, `PaletteGenerator`, `Audio`, `Brightness`, `Battery`, `PowerProfile`, `Media`, `NetworkService`, `BluetoothService`, `NightLight`, `User`. `modules/media/`: pill e pannello musica. `modules/notifications/`: server (servizio `NotificationService`), toast, centro, campanella. `modules/lock/` + `services/LockService` (blocco, PAM `config/pam/lockscreen`), `modules/session/` + `services/Session` (menu sessione, `GlobalStates.sessionMenuOpen`). `modules/launcher/`: launcher (servizi `AppSearch`, `Calculator`, `Emoji`, `Clipboard`). `modules/themes/`: angolo dei temi (personaggi + sfondi, servizio `Wallpaper`). `modules/osd/`: OSD (layer Overlay, mask vuota).
+`services/`: `Workspaces`, `PaletteGenerator`, `Audio`, `Brightness`, `Battery`, `PowerProfile`, `Media`, `NetworkService`, `BluetoothService`, `NightLight`, `User`. `modules/media/`: pill e pannello musica. `modules/notifications/`: server (servizio `NotificationService`), toast, centro, campanella. `modules/lock/` + `services/LockService` (blocco, PAM `config/pam/lockscreen`), `modules/session/` + `services/Session` (menu sessione, `GlobalStates.sessionMenuOpen`). `modules/settings/` (menu della shell, `GlobalStates.settingsOpen/settingsSection`), `modules/background/` (sfondo, livello Bottom). `modules/launcher/`: launcher (servizi `AppSearch`, `Calculator`, `Emoji`, `Clipboard`). `modules/themes/`: angolo dei temi (personaggi + sfondi, servizio `Wallpaper`). `modules/osd/`: OSD (layer Overlay, mask vuota).
 Schermo col focus: `GlobalStates.focusedScreen`.
 **Pannelli:** `components/ExpandingPill.qml` (pill → pannello animando `progress`); `BarWindow` = finestra a tutto schermo
 con `mask` sui gruppi di pill, `HyprlandFocusGrab`, `keyboardFocus` OnDemand a pannello aperto. Stato: `GlobalStates.openPanel`

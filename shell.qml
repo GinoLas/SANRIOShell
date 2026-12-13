@@ -13,8 +13,17 @@ import qs.modules.osd
 import qs.modules.notifications
 import qs.modules.lock
 import qs.modules.session
+import qs.modules.background
+import qs.modules.settings
 
 ShellRoot {
+    // Sfondo del desktop, uno per monitor (sotto tutte le finestre).
+    Variants {
+        model: Quickshell.screens
+
+        Background {}
+    }
+
     // Una barra per ogni monitor: Variants crea un BarWindow per ogni elemento del
     // modello (gli schermi) e lo distrugge se il monitor viene scollegato.
     Variants {
@@ -32,6 +41,9 @@ ShellRoot {
     // Menu sessione (SUPER+Esc) e blocco schermo (su tutti i monitor).
     SessionMenu {}
     Lockscreen {}
+
+    // Menu della shell (SUPER+,).
+    SettingsWindow {}
 
     ShellIpc {}
 }

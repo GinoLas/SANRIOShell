@@ -263,6 +263,19 @@ Singleton {
         readonly property int shake: 14
     }
 
+    // Menu della shell (SUPER+,): finestra delle impostazioni.
+    readonly property QtObject settings: QtObject {
+        readonly property int width: 960
+        readonly property int height: 680
+        readonly property int navWidth: 232
+        readonly property int navItemHeight: 52
+        readonly property int rowMinHeight: 64
+        readonly property int contentMaxWidth: 640
+        readonly property int avatarSize: 112
+        readonly property int pickerColumns: 5
+        readonly property int cropSize: 360
+    }
+
     // Menu sessione (SUPER+Esc).
     readonly property QtObject session: QtObject {
         readonly property int buttonSize: 128
@@ -308,7 +321,9 @@ Singleton {
         readonly property int columnGap: root.spacing.xl
         readonly property int listHeight: 380
         readonly property int characterColumns: 3
-        readonly property int characterCellHeight: 124
+        readonly property int characterCellHeight: 140
+        // Pallini dell'anteprima della palette.
+        readonly property int swatchSize: 10
         readonly property int characterAvatarSize: 68
         readonly property int wallpaperColumns: 2
         readonly property int thumbRadius: root.shape.large
