@@ -83,3 +83,10 @@ Grazie a `Networking` e `Bluetooth` **non servirà fare parsing di `nmcli`/`blue
 - Le emoji si generano dal font **Noto Color Emoji** (già installato) con `scripts/generate-emoji.py`: niente download.
 - `wtype` **non** installato: il launcher copia negli appunti ma non può incollare da sé. Facoltativo:
   `sudo pacman -S wtype` (non usato per ora).
+
+## Note emerse in Fase 8
+
+- `hypridle` era installato ma non avviato: ora parte da `shell.lua`. Config nuova in `~/.config/hypr/hypridle.conf`
+  (prima non esisteva, quindi niente backup). Il servizio utente `hypridle.service` resta disattivato (non serve).
+- `hyprlock` resta installato e non viene più usato dalla shell (puoi tenerlo come riserva).
+- Il blocco usa PAM con `config/pam/lockscreen` (solo `pam_unix`): nessun file in `/etc` da modificare.

@@ -18,6 +18,15 @@ Singleton {
     // Schermo su cui il pannello è aperto: ogni barra mostra solo i pannelli del proprio.
     property ShellScreen panelScreen: null
 
+    // Menu sessione (finestra a sé sopra tutto, non un pannello della barra).
+    property bool sessionMenuOpen: false
+
+    function toggleSessionMenu(): void {
+        if (!sessionMenuOpen)
+            close();
+        sessionMenuOpen = !sessionMenuOpen;
+    }
+
     // Testo con cui aprire il launcher (es. ";" per la cronologia appunti con SUPER+SHIFT+V).
     property string launcherText: ""
 

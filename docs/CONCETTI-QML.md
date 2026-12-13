@@ -635,3 +635,35 @@ scelta in base alla modalità.
 
 Un `Timer` che riparte a ogni tasto (`restart()`) e scatta solo dopo una pausa: la calcolatrice lancia `qalc` una
 volta sola quando hai finito di scrivere, invece che a ogni carattere.
+
+---
+
+# Concetti introdotti in Fase 8
+
+## `WlSessionLock` e `WlSessionLockSurface`
+
+Il protocollo Wayland per i blocchi schermo: quando `locked` diventa vero il compositor nasconde tutto il resto e
+manda l'input solo alle superfici del blocco (una per monitor, create da sole come le `Variants`). Se il programma
+muore a schermo bloccato, il compositor **non** sblocca: è una garanzia di sicurezza.
+
+## `PamContext`
+
+PAM è la libreria di Linux che verifica le password (la usano login, sudo, hyprlock…). `PamContext` avvia una
+"conversazione": PAM manda messaggi (`onPamMessage`), alcuni chiedono una risposta (`responseRequired`) e noi
+rispondiamo con `respond(password)`; alla fine `onCompleted(result)` dice se è andata bene.
+
+## `PersistentProperties`
+
+Proprietà che sopravvivono al ricaricamento della config (identificate da `reloadableId`). Paragone C: una
+variabile `static` che non viene azzerata quando si "ricarica il programma".
+
+## `states` / `transitions`
+
+Uno stato è un insieme di valori di proprietà (`PropertyChanges`) attivo quando la sua condizione `when` è vera;
+la `Transition` anima il passaggio. Il blocco schermo ha uno stato "shown": contenuto visibile finché non c'è lo
+sblocco, poi la transizione lo fa svanire.
+
+## `MultiEffect`
+
+Effetti grafici (sfocatura, ombra, saturazione) applicati a un altro elemento (`source`), che di solito si
+nasconde (`visible: false`) per mostrare solo la versione con l'effetto.

@@ -272,3 +272,21 @@ focus da tastiera e `Keys`, `Region` legata a un item, `WlrLayershell.keyboardFo
 - IPC `user setAvatar/removeAvatar/get`.
 - Osservato: dopo un ricaricamento della config `qs ipc` risponde "Not ready" per qualche secondo, e compare
   "Cannot close destroyed notification" (notifiche tenute fra un ricaricamento e l'altro). Solo in sviluppo.
+
+## Fase 8 — Sessione e blocco schermo (2026-12-13)
+
+**Fatto**
+- Menu sessione `SUPER+Esc` (anche ⏻ nei quick settings): saluto con foto e tempo di accensione, 6 pulsanti
+  espressivi, lettere scorciatoia, conferma per riavvia/spegni/esci.
+- Blocco `SUPER+L`: WlSessionLock su tutti i monitor, PAM, sfondo sfocato, orologio, foto e nome, personaggio,
+  errore animato (scossa + chip), dissolvenza allo sblocco, stato che sopravvive ai ricaricamenti.
+- Sospensione/ibernazione: prima blocco confermato dal compositor, poi systemctl.
+- hypridle: blocco a 5 min, schermo spento a 5,5, sospensione a 15 solo a batteria, blocco prima di sospendere.
+- `misc.allow_session_lock_restore` in shell.lua: se la shell muore a schermo bloccato si può recuperare.
+
+**Problemi e soluzioni**
+- *Moduli nuovi (`qs.modules.lock/session`) "non installati" dopo il ricaricamento:* serve riavviare qs.
+- *PAM e faillock:* `/etc/pam.d/login` blocca l'account dopo 3 errori → config PAM propria con solo pam_unix.
+- *Verifica:* il test automatico (bloccare e inviare una password via IPC) è stato negato dal controllo dei
+  permessi. La grafica è stata verificata in una finestra di anteprima temporanea (`LockContent` separato apposta);
+  lo sblocco con la password vera lo verifica l'utente, con la procedura d'emergenza documentata in blocco.md.

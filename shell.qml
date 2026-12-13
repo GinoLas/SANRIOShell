@@ -11,6 +11,8 @@ import qs.modules
 import qs.modules.bar
 import qs.modules.osd
 import qs.modules.notifications
+import qs.modules.lock
+import qs.modules.session
 
 ShellRoot {
     // Una barra per ogni monitor: Variants crea un BarWindow per ogni elemento del
@@ -26,6 +28,10 @@ ShellRoot {
 
     // Toast delle notifiche (sul monitor col focus). Crea anche il server delle notifiche.
     NotificationPopups {}
+
+    // Menu sessione (SUPER+Esc) e blocco schermo (su tutti i monitor).
+    SessionMenu {}
+    Lockscreen {}
 
     ShellIpc {}
 }

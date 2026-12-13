@@ -1,0 +1,5 @@
+# PAM del blocco schermo della shell (services/LockService.qml): solo la password dell'utente.
+# Volutamente senza pam_faillock (incluso da /etc/pam.d/login): dopo 3 errori bloccherebbe
+# l'account per 10 minuti e non potresti sbloccare nemmeno con la password giusta.
+# pam_unix aspetta comunque ~2 s dopo ogni errore, il che rallenta i tentativi a caso.
+auth required pam_unix.so

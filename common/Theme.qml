@@ -250,6 +250,28 @@ Singleton {
         readonly property int avatarSaveSize: 512
     }
 
+    // Blocco schermo.
+    readonly property QtObject lock: QtObject {
+        readonly property int clockSize: 120
+        readonly property int avatarSize: 128
+        readonly property int characterSize: 132
+        readonly property int fieldWidth: 340
+        readonly property int fieldHeight: 56
+        readonly property int blur: 64
+        readonly property real scrimOpacity: 0.35
+        // Ampiezza (px) della "scossa" del campo dopo una password sbagliata.
+        readonly property int shake: 14
+    }
+
+    // Menu sessione (SUPER+Esc).
+    readonly property QtObject session: QtObject {
+        readonly property int buttonSize: 128
+        readonly property int iconSize: 36
+        readonly property int columns: 3
+        readonly property int avatarSize: 96
+        readonly property real scrimOpacity: 0.5
+    }
+
     // Launcher: si espande dalla lente al centro della barra.
     readonly property QtObject launcher: QtObject {
         readonly property int width: 560

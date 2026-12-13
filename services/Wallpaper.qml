@@ -27,6 +27,8 @@ Singleton {
     // id personaggio → percorso del suo wallpaper.* (riempito da scan()).
     property var characterWallpapers: ({})
     readonly property string characterWallpaper: characterWallpapers[Characters.currentId] ?? ""
+    // Sfondo in uso (per il blocco schermo): quello del personaggio se scelto ed esistente.
+    readonly property string current: mode === "character" && characterWallpaper !== "" ? characterWallpaper : customPath
 
     // Azione da fare appena la scansione finisce: "" | "apply" | "applyAndNotify".
     property string _afterScan: ""

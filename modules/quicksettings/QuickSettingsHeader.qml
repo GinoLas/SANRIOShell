@@ -108,14 +108,13 @@ Item {
         }
     }
 
-    // Menu sessione: arriva in Fase 8, per ora disattivato.
+    // Menu sessione (blocca, sospendi, spegni…): chiude i quick settings e apre il menu.
     IconButton {
         id: power
 
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
         icon: "power_settings_new"
-        opacity: 0.38
-        enabled: false
+        onClicked: GlobalStates.toggleSessionMenu()
     }
 }

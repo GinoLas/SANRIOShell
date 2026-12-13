@@ -147,3 +147,15 @@ La modalità dipende dal primo carattere del campo; ogni vista dei risultati esp
 (`move(dx, dy)`, `activate()`, `remove()`), così `LauncherPanel` inoltra i tasti senza sapere quale vista c'è.
 Il campo di testo non perde mai il focus: i tasti di spostamento vengono intercettati (`StyledTextField.navigation`).
 I servizi che lanciano processi (`Calculator` → qalc, `Clipboard` → cliphist, `Emoji` → generatore) restano in `services/`.
+
+## Sessione e blocco (Fase 8)
+
+- **Menu sessione:** finestra a sé (layer Overlay, tastiera esclusiva) e non un pannello della barra: è un momento
+  "di sistema", centrato, e deve stare sopra tutto. Stato in `GlobalStates.sessionMenuOpen`.
+- **Blocco:** `WlSessionLock` (protocollo ext-session-lock) con una superficie per monitor; la grafica è in
+  `LockContent` (un `Item` normale, così si può provare in una finestra qualsiasi senza bloccare la sessione).
+  `LockService.locked` è in `PersistentProperties`: un ricaricamento non sblocca.
+- **Sospensione sicura:** `Session` blocca e aspetta `WlSessionLock.secure` (il compositor conferma che il blocco è
+  a schermo) prima di chiamare `systemctl suspend`, con un limite di 2 s.
+- **Inattività:** hypridle (esterno) chiama la shell via IPC; `loginctl lock-session` passa da logind, così anche
+  la sospensione dal coperchio blocca prima.

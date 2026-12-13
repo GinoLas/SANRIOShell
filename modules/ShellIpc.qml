@@ -242,4 +242,33 @@ Scope {
             return `${User.displayName} (${User.login}), foto: ${User.hasAvatar ? User.avatarPath : "nessuna"}`;
         }
     }
+
+    IpcHandler {
+        target: "session"
+
+        // SUPER+Esc
+        function toggle(): void {
+            GlobalStates.toggleSessionMenu();
+        }
+        function close(): void {
+            GlobalStates.sessionMenuOpen = false;
+        }
+    }
+
+    IpcHandler {
+        target: "lock"
+
+        // SUPER+L, hypridle (inattività, prima della sospensione).
+        function lock(): void {
+            LockService.lock();
+        }
+        // EMERGENZA: sblocca senza password. Serve da un'altra TTY se il blocco non risponde
+        // (vedi docs/componenti/blocco.md). Richiede già una shell come questo utente.
+        function unlock(): void {
+            LockService.forceUnlock();
+        }
+        function isLocked(): bool {
+            return LockService.locked;
+        }
+    }
 }
