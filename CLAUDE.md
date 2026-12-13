@@ -37,6 +37,7 @@ Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "
 - Luminosità: sysfs non notifica; si usano gli eventi `udevadm monitor --subsystem-match=backlight`.
 - Icone Material Symbols: `renderType: Text.CurveRendering` (già in `MaterialIcon`), altrimenti FILL=1 si rompe.
 - Screenshot con copertine/immagini protette: non committarli.
+- Firefox/YouTube via MPRIS: dopo un seek ripubblica i metadati senza `mpris:length` e Quickshell riporta durata = posizione; `Media.length` tiene il massimo visto per brano. Da in pausa spesso non dà la durata.
 - Singleton creati al primo accesso: il primo `qs ipc call … get` può restituire valori di default.
 
 ## Componenti di base

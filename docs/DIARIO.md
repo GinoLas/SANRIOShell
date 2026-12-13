@@ -166,3 +166,7 @@ focus da tastiera e `Keys`, `Region` legata a un item, `WlrLayershell.keyboardFo
   ricordato in `settings.json`. Il pannello è stato diviso in file più piccoli (`ClassicLayout`, `ImmersiveLayout`,
   `MediaHeader`, `TrackInfo`, `MediaProgress`); componenti condivisi con colori configurabili per stare sopra la foto.
 - La copertina a tutto pannello esce dal padding (`x/y` negativi) e usa lo stesso raggio della superficie.
+- *Clic sulla barra non funzionante con YouTube (Firefox):* il seek in realtà avveniva (segnale `Seeked` verificato con
+  `dbus-monitor`), ma subito dopo Firefox ripubblica i metadati **senza durata** e Quickshell riporta come durata la
+  posizione corrente: la barra saltava in fondo e il clic successivo calcolava il punto sbagliato. Ora `Media.length`
+  ricorda la durata più lunga vista per lo stesso brano (lettore + titolo + url). Con Metrolist il problema non c'era.

@@ -38,7 +38,35 @@ Singleton {
     readonly property string album: active?.trackAlbum ?? ""
     readonly property string artUrl: active?.trackArtUrl ?? ""
     // Secondi.
-    readonly property real length: active?.length ?? 0
+    // Durata del brano. Firefox (YouTube) dopo ogni seek ripubblica i metadati SENZA durata e
+    // Quickshell allora riporta come durata la posizione corrente: la barra salterebbe in fondo.
+    // Teniamo quindi la durata più lunga vista per lo stesso brano (lettore + titolo + url).
+    property real length: 0
+    property string _lengthKey: ""
+
+    function _updateLength(): void {
+        const key = active ? `${active.dbusName}|${active.trackTitle}|${active.metadata["xesam:url"] ?? ""}` : "";
+        const raw = active?.lengthSupported ? active.length : 0;
+        if (key !== _lengthKey) {
+            _lengthKey = key;
+            length = raw;
+        } else if (raw > length) {
+            length = raw;
+        }
+    }
+
+    onActiveChanged: _updateLength()
+    onTitleChanged: _updateLength()
+
+    Connections {
+        target: root.active
+        function onLengthChanged(): void {
+            root._updateLength();
+        }
+        function onMetadataChanged(): void {
+            root._updateLength();
+        }
+    }
     readonly property bool canSeek: (active?.canSeek ?? false) && (active?.positionSupported ?? false) && length > 0
 
     function togglePlaying(): void {

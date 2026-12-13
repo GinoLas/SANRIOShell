@@ -56,6 +56,9 @@ e il pannello si chiude.
   ¼ di secondo. Si riallinea anche a cambio brano, play/pausa e seek. Tutto fermo se il pannello è chiuso o in pausa.
 - Nel layout a copertina intera bianco e nero non vengono dalla palette (`Theme.media.onImage`, `scrim…`): sopra una
   foto qualsiasi serve il massimo contrasto, indipendentemente dal personaggio.
+- **Firefox/YouTube**: dopo ogni seek pubblica i metadati senza durata; `Media.length` conserva quindi la durata più
+  lunga vista per il brano corrente. In pausa Firefox a volte non dichiara affatto la durata: la barra resta nascosta
+  finché il video non riparte.
 - Le copertine possono essere file locali o URL `https` (es. YouTube Music): `Image` le scarica da sé, in modo asincrono.
 - Barrette, onda e testo che scorre si fermano con "Riduci animazioni" e quando non sono visibili.
 
