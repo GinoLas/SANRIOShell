@@ -45,7 +45,7 @@ yay -S --needed ttf-roboto-flex ttf-material-symbols-variable-git
 | `pam` | core | ✅ | Autenticazione della lockscreen (modulo `Quickshell.Services.Pam`) | 8 |
 | `hypridle` | extra | ✅ | Blocco dopo inattività / prima della sospensione | 8 |
 | `xdg-desktop-portal`, `xdg-desktop-portal-gtk` | extra | ✅ | Selettore file di sistema: **non usato** (vedi note Fase 9) | 9 |
-| `xdg-desktop-portal-hyprland` | extra | ❌ **consigliato** | Portale ufficiale per Hyprland (condivisione schermo, ecc.). Non strettamente necessario alla shell, ma su Hyprland andrebbe sempre installato | 9 |
+| `xdg-desktop-portal-hyprland` | extra | ✅ | Portale ufficiale per Hyprland (condivisione schermo, ecc.). Non strettamente necessario alla shell, ma su Hyprland andrebbe sempre installato | 9 |
 | `xdg-user-dirs` | extra | ✅ | Trova la cartella Immagini (`xdg-user-dir PICTURES`) | 9 |
 | `imagemagick` | extra | ✅ | Ritaglio quadrato della foto profilo prima di salvarla in `~/.face` | 9 |
 | `grim`, `slurp` | extra | ✅ | Screenshot (usati per la verifica delle fasi) | tutte |
