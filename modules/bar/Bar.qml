@@ -20,7 +20,8 @@ Item {
     readonly property alias centerGroup: center
     readonly property alias rightGroup: right
     // Un pannello non può superare questa altezza (resta un margine dal fondo dello schermo).
-    readonly property real maxPanelHeight: height - Theme.bar.margin - Theme.panel.screenMargin
+    // Dallo schermo, non dalla finestra: la finestra è bassa finché nessun pannello è aperto.
+    readonly property real maxPanelHeight: screen.height - Theme.bar.margin - Theme.panel.screenMargin
 
     // Esc chiude il pannello aperto: arriva qui risalendo dal pannello che ha il focus.
     Keys.onEscapePressed: GlobalStates.close()

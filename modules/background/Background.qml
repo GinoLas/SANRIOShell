@@ -96,6 +96,8 @@ PanelWindow {
         anchors.fill: parent
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
+        // Decodificata alla misura dello schermo, non a quella del file (3000×2500 = ~30 MB).
+        sourceSize: Qt.size(root.width * root.devicePixelRatio, root.height * root.devicePixelRatio)
         opacity: 0
         onStatusChanged: if (this === root.back && status === Image.Ready)
             root.show()
@@ -107,6 +109,8 @@ PanelWindow {
         anchors.fill: parent
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
+        // Decodificata alla misura dello schermo, non a quella del file (3000×2500 = ~30 MB).
+        sourceSize: Qt.size(root.width * root.devicePixelRatio, root.height * root.devicePixelRatio)
         opacity: 0
         onStatusChanged: if (this === root.back && status === Image.Ready)
             root.show()

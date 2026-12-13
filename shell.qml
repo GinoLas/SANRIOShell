@@ -4,9 +4,13 @@
 //@ pragma UseQApplication
 // Tema di icone per tray e menu: senza, Qt trova solo "hicolor" e molte icone mancano.
 //@ pragma IconTheme breeze
+// Disegna con la grafica integrata (Mesa/Intel), come Hyprland: senza, la libreria EGL sceglie
+// il driver NVIDIA, che tiene sveglia la scheda dedicata e porta la memoria da ~0,5 a ~1,5 GB.
+//@ pragma Env __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
 
 import QtQuick
 import Quickshell
+import qs.common
 import qs.modules
 import qs.modules.bar
 import qs.modules.osd
@@ -42,8 +46,12 @@ ShellRoot {
     SessionMenu {}
     Lockscreen {}
 
-    // Menu della shell (SUPER+,).
-    SettingsWindow {}
+    // Menu della shell (SUPER+,): creato solo mentre è aperto (risparmia memoria).
+    LazyLoader {
+        active: GlobalStates.settingsOpen
+
+        SettingsWindow {}
+    }
 
     ShellIpc {}
 }

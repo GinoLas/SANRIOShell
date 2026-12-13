@@ -4,6 +4,7 @@ pragma Singleton
 // della shell a schermo bloccato non deve sbloccarlo. La grafica è in modules/lock/.
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Services.Pam
 import qs.common
 
@@ -50,6 +51,20 @@ Singleton {
         pam.abort();
         password = "";
         finishUnlock();
+    }
+
+    // All'avvio: se Hyprland risulta già bloccato (la shell è stata riavviata o è andata in crash
+    // a schermo bloccato), riprendiamo subito il blocco. Grazie a misc.allow_session_lock_restore
+    // il nuovo blocco "subentra" e si sblocca con la password, invece dello schermo rosso.
+    Process {
+        running: true
+        command: ["hyprctl", "locked"]
+        stdout: StdioCollector {
+            onStreamFinished: if (text.trim() === "true" && !persist.locked) {
+                console.info("Sessione già bloccata all'avvio: riprendo il blocco");
+                root.lock();
+            }
+        }
     }
 
     PersistentProperties {

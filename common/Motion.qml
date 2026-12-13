@@ -44,7 +44,7 @@ Singleton {
     // Onda della barra di avanzamento: un ciclo completo.
     readonly property int waveDuration: 2000
     // Barrette "equalizzatore": ogni quanto cambiano altezza.
-    readonly property int equalizerInterval: 220
+    readonly property int equalizerInterval: 500
     // Menu della tray: tempo per raggiungerlo dall'icona, e tolleranza quando il mouse esce.
     readonly property int menuReachDelay: 1500
     readonly property int menuLeaveDelay: 350

@@ -20,6 +20,8 @@ Rectangle {
         source: Wallpaper.current !== "" ? `file://${Wallpaper.current}` : ""
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
+        // Tanto verrà sfocata: basta un'immagine piccola.
+        sourceSize: Qt.size(width / 2, height / 2)
         visible: false
     }
 

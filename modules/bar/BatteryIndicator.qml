@@ -1,6 +1,7 @@
-// Indicatore della batteria: icona + percentuale. In carica l'icona "respira" piano
-// (delight); sotto il 15% diventa color errore.
+// Indicatore della batteria: icona + percentuale. All'inizio della carica l'icona "respira"
+// piano tre volte (delight); sotto il 15% diventa color errore.
 import QtQuick
+import Quickshell.Services.UPower
 import qs.common
 import qs.components
 import qs.services
@@ -13,18 +14,31 @@ StatusIcon {
     fill: 1
     color: Battery.low ? Theme.error : Theme.onSurfaceVariant
 
-    // Pulsazione lenta durante la carica. Con "Riduci animazioni" resta ferma.
-    SequentialAnimation on opacity {
-        running: Battery.charging && !Motion.reduced
-        loops: Animation.Infinite
-        alwaysRunToEnd: true
+    // Quando la carica inizia davvero (non "in attesa", es. limite di carica raggiunto) l'icona
+    // "respira" tre volte e poi si ferma: un'animazione infinita ridisegna la barra 60 volte al
+    // secondo per sempre (misurato: ~14% di CPU fisso).
+    readonly property bool reallyCharging: Battery.device?.state === UPowerDeviceState.Charging
+
+    onReallyChargingChanged: if (reallyCharging && !Motion.reduced)
+        breath.restart()
+    Component.onCompleted: if (reallyCharging && !Motion.reduced)
+        breath.restart()
+
+    SequentialAnimation {
+        id: breath
+
+        loops: 3
 
         NumberAnimation {
+            target: root
+            property: "opacity"
             to: 0.55
             duration: Motion.breathDuration
             easing.type: Easing.InOutSine
         }
         NumberAnimation {
+            target: root
+            property: "opacity"
             to: 1
             duration: Motion.breathDuration
             easing.type: Easing.InOutSine

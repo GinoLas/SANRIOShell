@@ -63,6 +63,10 @@ Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "
 - `Settings.loaded` diventa vero prima che i valori dell'adapter siano letti: calcolare dai valori (binding), non
   "riapplicare" in onLoadedChanged.
 - Sfondo della shell su `WlrLayer.Bottom`: su Background hyprpaper (avviato dopo) lo copre.
+- **Mai riavviare qs se `hyprctl locked` è `true`** (hypridle blocca dopo 5 min d'inattività, anche durante il
+  lavoro): Hyprland mostra lo schermo rosso. LockService ora riprende il blocco da solo all'avvio; a mano:
+  `qs ipc call lock lock`.
+- Schermo a 144 Hz: ogni animazione infinita costa ~20% di CPU. Niente loop infiniti a riposo.
 - Monitor eDP-1 scalato 1.2: coordinate `grim -g` logiche (1600×900).
 - Pagine della pill di stato (`quicksettings`/`wifi`/`bluetooth`/`audio`) = valori di `openPanel` gestiti da `StatusPanel`.
 - Singleton creati al primo accesso: il primo `qs ipc call … get` può restituire valori di default.

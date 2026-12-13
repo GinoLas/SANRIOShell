@@ -52,6 +52,8 @@ ExpandingPill {
     MarqueeText {
         anchors.verticalCenter: parent.verticalCenter
         maxWidth: Theme.media.pillTextWidth
+        continuous: false
+        active: Media.isPlaying
         text: Media.artist !== "" ? `${Media.title} · ${Media.artist}` : Media.title
         font.pixelSize: Theme.font.labelLarge
         font.weight: Theme.weight.medium

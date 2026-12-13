@@ -27,8 +27,29 @@ PanelWindow {
         right: true
     }
     // Non ancoriamo anche il fondo: ancorata a tutti e quattro i lati la zona esclusiva
-    // verrebbe ignorata. L'altezza la diamo noi.
-    implicitHeight: modelData.height
+    // verrebbe ignorata. L'altezza la diamo noi: tutto lo schermo solo mentre un pannello è
+    // aperto (o si sta chiudendo), altrimenti una striscia alta quanto la barra. Qt ridisegna
+    // l'intera finestra a ogni fotogramma di animazione: a schermo intero anche il solo titolo
+    // che scorre costava ~25% di CPU.
+    property bool tall: false
+    implicitHeight: tall ? modelData.height : Theme.bar.height + Theme.spacing.md
+
+    onPanelOpenChanged: {
+        if (panelOpen) {
+            shrinkDelay.stop();
+            tall = true;
+        } else {
+            shrinkDelay.restart();
+        }
+    }
+
+    // Dopo la chiusura si aspetta la fine dell'animazione (col rimbalzo) prima di rimpicciolire.
+    Timer {
+        id: shrinkDelay
+
+        interval: Motion.panelCloseDuration + Motion.effectsDefaultDuration
+        onTriggered: root.tall = false
+    }
     exclusiveZone: Theme.bar.exclusiveZone
     color: "transparent"
     WlrLayershell.namespace: "quickshell:bar"
