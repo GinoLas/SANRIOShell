@@ -79,6 +79,7 @@ Funzionano anche a schermo bloccato e si ripetono tenendo premuto.
 | Icona luminosità | rotellina | luminosità ±5% |
 | Icona nella tray | sinistro / destro / centrale / rotellina | azione dell'app / menu / azione secondaria / inoltrata all'app |
 | Foto nei quick settings | clic | pagina Foto profilo (immagini di ~/Pictures/Propics) |
+| Riquadro Prestazioni | clic | pagina Prestazioni; nei processi ✕ poi ✓ = chiudi |
 | ⚙ / ⏻ nei quick settings | clic | impostazioni / menu sessione |
 | Titolo del brano nella barra | mouse sopra | scorre se è troppo lungo |
 | Uscita audio (pannello Suono) | clic | sposta l'audio; dispositivi Bluetooth "al contrario" → ricollegati come altoparlante |

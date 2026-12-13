@@ -13,7 +13,7 @@ ExpandingPill {
     id: root
 
     required property ShellScreen screen
-    readonly property list<string> pages: ["quicksettings", "audio", "wifi", "bluetooth", "account"]
+    readonly property list<string> pages: ["quicksettings", "audio", "wifi", "bluetooth", "account", "performance"]
 
     function show(page: string): void {
         // Riclic su un'icona con il pannello già aperto = chiudi (come ogni pill).

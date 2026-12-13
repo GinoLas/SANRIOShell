@@ -12,6 +12,7 @@ e il contenuto compare in dissolvenza. La pagina è il nome del pannello aperto 
 | `bluetooth` | `SUPER + B`, clic sull'icona Bluetooth, freccia del riquadro | interruttore, associati, ricerca e associazione |
 | `audio` | clic su volume/luminosità, freccia accanto al volume | la pagina Suono della Fase 3 |
 | `account` | clic sulla **foto profilo** nell'intestazione (compare una matita) | foto profilo: attuale, "Rimuovi foto", immagini di `~/Pictures/Propics` |
+| `performance` | riquadro **Prestazioni** (o `qs ipc call panel open performance`) | CPU con storico dell'ultimo minuto, memoria e swap, temperatura, processi più pesanti per CPU o memoria |
 
 Nelle pagine di dettaglio la freccia ← torna ai quick settings. Clic sull'intestazione o `Esc` = chiudi.
 Riclic su un'icona della pill con il pannello aperto = chiudi.
@@ -29,6 +30,25 @@ Spento: superficie tonale a pillola. Acceso: `primaryContainer` con angoli più 
 
 **Profilo energetico**: gruppo di tre pulsanti connessi (Silenzioso · Bilanciato · Prestazioni).
 **Menu sessione** (pulsante ⏻ in alto): disattivato fino alla Fase 8.
+
+### Prestazioni
+
+`services/Performance.qml` legge `/proc` (uso della CPU, memoria, processi) e la temperatura del processore
+**solo mentre i quick settings sono aperti**: ogni vista che mostra i dati incrementa `Performance.users` e lo
+decrementa quando sparisce; a zero il timer si ferma. Una lettura ogni 2 s (`Motion.performanceInterval`) con un
+solo comando `sh` che stampa tutto, separato da `@@`.
+
+- **Uso della CPU:** differenza fra due letture di `/proc/stat` (tempo totale e tempo d'inattività); per ogni
+  processo la differenza di `utime+stime` di `/proc/<pid>/stat`, divisa per il tempo totale di tutti i thread: i
+  valori dei processi si sommano all'uso complessivo. I thread del kernel (memoria 0) sono esclusi.
+- **Memoria del processo:** RSS, cioè quella in RAM, comprese le librerie condivise (per questo la somma supera il
+  totale).
+- **Chiudere un processo:** ✕ e poi ✓ entro 4 s invia `SIGTERM` (come chiudere la finestra: il programma può
+  salvare). Solo per i processi dell'utente e non per quelli essenziali (Hyprland, la shell, audio, D-Bus,
+  hypridle…: elenco in `Performance.essential`).
+- Le righe seguono il PID (`ScriptModel` di numeri), quindi non vengono ricreate a ogni lettura e la conferma non
+  si perde quando cambia l'ordine.
+- I valori cambiano a scatti, senza animazione: a 144 Hz anche le barrette che scivolano costavano CPU.
 
 ### Foto profilo
 - Le immagini proposte sono quelle in **`~/Pictures/Propics`** (png, jpg, webp; la griglia si aggiorna da sola).
@@ -71,6 +91,8 @@ Spento: superficie tonale a pillola. Acceso: `primaryContainer` con angoli più 
 | `services/NightLight.qml` | Processo `hyprsunset` acceso finché serve |
 | `services/User.qml` | Nome (GECOS o login), `~/.face` osservato, ritaglio e salvataggio della foto |
 | `modules/quicksettings/AccountPage.qml` | Pagina Foto profilo |
+| `modules/quicksettings/PerformancePage.qml` | Pagina Prestazioni (`PerformanceStat`, `CpuHistory`, `ProcessRow`) |
+| `services/Performance.qml` | Lettura di CPU, memoria, temperatura e processi |
 | `modules/quicksettings/StatusPanel.qml` | Contenitore delle pagine |
 | `modules/quicksettings/QuickSettingsPage.qml`, `QuickSettingsHeader.qml` | Pagina principale |
 | `modules/quicksettings/PowerProfileSelector.qml` | Gruppo di pulsanti del profilo |

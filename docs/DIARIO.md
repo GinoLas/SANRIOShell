@@ -345,3 +345,13 @@ focus da tastiera e `Keys`, `Region` legata a un item, `WlrLayershell.keyboardFo
 
 **Rimasto fuori** (vedi resoconto): barra in basso, selettore file di sistema (serve python-gobject),
 navigazione con Tab dentro i quick settings.
+
+## Dopo la Fase 10 — Prestazioni e barra (2026-12-13)
+
+- **Pagina Prestazioni** nei quick settings (riquadro largo sotto la griglia): CPU con storico, memoria, swap,
+  temperatura, processi ordinabili, chiusura con conferma. Dati letti solo a pannello aperto.
+- **Barra che "si ricaricava"** all'apertura di un pannello: dalla Fase 10 la finestra della barra cambia altezza, e
+  Hyprland animava il cambio di misura del layer (animazione `layers`). Risolto con una regola in `shell.lua`
+  (`hl.layer_rule`, `no_anim` per `quickshell:bar`), senza toccare `hyprland.lua`.
+- Nota sulle misure: la CPU della shell sale mentre si usa il PC (workspace, mouse sulle pill). Le misure "a riposo"
+  vanno fatte controllando che il cursore sia fermo (`hyprctl cursorpos`).

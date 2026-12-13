@@ -1,5 +1,5 @@
 // Pagina principale dei quick settings: utente e batteria, riquadri (Wi-Fi, Bluetooth,
-// Non disturbare, Luce notturna), profilo energetico, volume e luminosità.
+// Non disturbare, Luce notturna, Prestazioni), profilo energetico, volume e luminosità.
 // I riquadri con la freccia e la freccia del volume aprono le pagine di dettaglio.
 import QtQuick
 import qs.common
@@ -14,6 +14,10 @@ Column {
     }
 
     spacing: Theme.panel.sectionGap
+
+    // Il riquadro Prestazioni mostra CPU e memoria: si leggono finché questa pagina è aperta.
+    Component.onCompleted: Performance.users++
+    Component.onDestruction: Performance.users--
 
     QuickSettingsHeader {
         width: parent.width
@@ -67,6 +71,17 @@ Column {
             active: NightLight.enabled
             onToggled: NightLight.toggle()
         }
+    }
+
+    // Largo quanto la griglia: è l'unico riquadro senza interruttore, apre solo la pagina.
+    QuickTile {
+        width: parent.width
+        icon: "monitoring"
+        title: "Prestazioni"
+        subtitle: Performance.memTotal > 0 ? `CPU ${Math.round(Performance.cpu * 100)}% · Memoria ${Performance.formatBytes(Performance.memUsed)} di ${Performance.formatBytes(Performance.memTotal)}` : "Lettura…"
+        hasDetails: true
+        onToggled: root.openPage("performance")
+        onDetailsClicked: root.openPage("performance")
     }
 
     Column {

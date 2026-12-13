@@ -10,7 +10,7 @@ launcher, lockscreen… a tema con personaggi Sanrio e lo stile *Material 3 Expr
 | Barra con pill: personaggio, workspace, launcher, musica, tray, stato, orologio, notifiche | sempre visibile | [barra](componenti/barra.md) |
 | Angolo dei temi: personaggi (palette) e sfondi | `SUPER + .` · icona del personaggio | [temi](componenti/temi.md) |
 | Musica: copertina, controlli, avanzamento, due layout | `SUPER + SHIFT + M` · pill centrale | [musica](componenti/musica.md) |
-| Quick settings: Wi-Fi, Bluetooth, suono, luminosità, profili, luce notturna, foto | `SUPER + A` / `W` / `B` | [quicksettings](componenti/quicksettings.md) |
+| Quick settings: Wi-Fi, Bluetooth, suono, luminosità, profili, luce notturna, foto, prestazioni e processi | `SUPER + A` / `W` / `B` | [quicksettings](componenti/quicksettings.md) |
 | Notifiche: toast e centro con cronologia | `SUPER + N` · campanella | [notifiche](componenti/notifiche.md) |
 | Launcher: app, `=` calcoli, `:` emoji, `;` appunti | `SUPER + Spazio` · `SUPER + SHIFT + V` | [launcher](componenti/launcher.md) |
 | Menu sessione e blocco schermo, inattività | `SUPER + Esc` · `SUPER + L` | [blocco](componenti/blocco.md) |

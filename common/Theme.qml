@@ -316,6 +316,11 @@ Singleton {
         readonly property int avatarGridHeight: 260
         // Lato del quadrato salvato in ~/.face.
         readonly property int avatarSaveSize: 512
+        // Pagina "Prestazioni": riquadri con il valore, barretta di riempimento, storico della CPU.
+        readonly property int meterHeight: 6
+        readonly property int historyHeight: 56
+        readonly property int historyBarGap: 2
+        readonly property int processValueWidth: 64
     }
 
     // Blocco schermo.
