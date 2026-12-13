@@ -6,7 +6,7 @@ Una barra in alto **su ogni monitor**, fatta di pill separate che "galleggiano" 
 | Posizione | Pill | Interazione |
 |---|---|---|
 | sinistra | **Personaggio** (`CharacterButton`) | clic = personaggio successivo, con transizione dei colori |
-| sinistra | **Workspace** (`WorkspacesPill` + `WorkspaceSlot`) | clic = vai al workspace; rotellina su = successivo, giù = precedente |
+| sinistra | **Workspace** (`WorkspacesPill` + `WorkspaceSlot`) | clic = vai al workspace; rotellina su = successivo, giù = precedente (si ferma al primo e all'ultimo slot mostrato, senza ricominciare dal fondo) |
 | centro | (vuoto: musica in Fase 4) | — |
 | destra | **Ora e data** (`ClockPill`) | — (calendario in Fase 3) |
 
@@ -30,6 +30,11 @@ Componenti generici usati: `components/Pill.qml`, `StateLayer.qml`, `StyledText.
 L'indicatore del workspace attivo ha due bordi, `leftEdge` e `rightEdge`, ognuno con la sua animazione.
 Andando a destra il bordo destro usa la molla veloce e il sinistro quella lenta: la pillola prima si allunga, poi
 "raggiunge" la nuova posizione. Al contrario andando a sinistra.
+
+## Scroll veloce senza passi persi
+Ogni tacca della rotellina vale 120; scorrendo veloce un singolo evento può valerne 2 o 3, e gli eventi arrivano
+prima che Hyprland confermi il cambio. Per questo `WorkspacesPill` consuma tutte le tacche accumulate e calcola la
+destinazione a partire dall'ultima richiesta inviata (`_pendingId`), non dal workspace attivo, che è ancora "vecchio".
 
 ## Come personalizzarlo
 - **Spazio tra barra e finestre:** `Theme.bar.exclusiveZone` (altezza della barra meno `spacing.md`). Hyprland aggiunge sotto il suo `gaps_out` (20 px); il valore sottratto deve restare minore di `gaps_out`, altrimenti le finestre toccherebbero le pill.

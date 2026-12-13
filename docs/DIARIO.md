@@ -62,3 +62,9 @@ moduli `qs.*`, singleton, `FileView` + `JsonAdapter`, `Process`, `PanelWindow`, 
 - Rotellina sui workspace invertita: su = numero più alto.
 - Troppo spazio tra barra e finestre (pill 36 px + margine + `gaps_out` 20 di Hyprland): la zona riservata ora è
   12 px più bassa della barra, così le finestre iniziano a y=54 invece di 64. Fatto lato shell, senza toccare `hyprland.lua`.
+- Icona del personaggio ritagliata a cerchio (`ClippingRectangle` di `Quickshell.Widgets`, `PreserveAspectCrop`) con un
+  bordino `primary`. Durante la modifica è comparso un *binding loop* (misura → ricarica dell'immagine → stato → misura):
+  risolto separando `hasImage` (c'è il file, decide le misure) da `showsImage` (il file è leggibile, decide cosa si vede).
+- Scroll veloce sui workspace che "perdeva" passi: un evento poteva valere più tacche ma ne veniva usata una sola, e la
+  posizione di partenza era il workspace attivo non ancora aggiornato da Hyprland. Ora si consumano tutte le tacche e si
+  parte dall'ultima destinazione richiesta; si va direttamente al numero (`focus(n)`), fermandosi agli estremi.

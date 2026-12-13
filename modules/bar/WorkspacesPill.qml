@@ -84,19 +84,38 @@ Pill {
     // impostiamo quando cambia l'attivo, confrontando con la posizione corrente.
     onActiveIndexChanged: indicator.movingRight = activeIndex * slot >= indicator.x
 
-    // Le rotelline "a scatti" danno 120 per tacca; i touchpad tanti valori piccoli:
-    // accumuliamo finché non si arriva a una tacca intera.
+    // Le rotelline "a scatti" danno 120 per tacca; i touchpad tanti valori piccoli;
+    // scorrendo veloce un solo evento può valere più tacche (240, 360…).
+    // Accumuliamo e consumiamo TUTTE le tacche intere, non una sola per evento.
     property real _wheelAcc: 0
+    // Destinazione dell'ultimo scroll, non ancora confermata da Hyprland. Scorrendo veloce
+    // arrivano eventi prima che `activeId` si aggiorni: partire da qui evita di "perdere" passi.
+    property int _pendingId: -1
+
+    Timer {
+        id: pendingReset
+
+        interval: 400
+        onTriggered: root._pendingId = -1
+    }
 
     WheelHandler {
         acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
         onWheel: event => {
             root._wheelAcc += event.angleDelta.y;
-            if (Math.abs(root._wheelAcc) >= 120) {
-                // Rotellina in su (delta positivo) = workspace con numero più alto.
-                Workspaces.focusRelative(root._wheelAcc > 0 ? 1 : -1);
-                root._wheelAcc = 0;
+            const steps = Math.trunc(root._wheelAcc / 120);
+            if (steps === 0)
+                return;
+            root._wheelAcc -= steps * 120;
+            // Rotellina in su (delta positivo) = workspace con numero più alto.
+            // Si resta dentro gli slot mostrati (niente giro dall'ultimo al primo).
+            const base = root._pendingId > 0 ? root._pendingId : root.activeId;
+            const target = Math.max(1, Math.min(Workspaces.shownCount, base + steps));
+            if (target !== base) {
+                root._pendingId = target;
+                Workspaces.focus(target);
             }
+            pendingReset.restart();
         }
     }
 }

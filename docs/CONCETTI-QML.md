@@ -286,3 +286,10 @@ https://doc.qt.io/qt-6/qml-qt-labs-folderlistmodel-folderlistmodel.html
 
 Un font variabile ha "manopole" continue invece di stili fissi. Material Symbols ha `FILL` (contorno → pieno),
 `wght` (spessore), `opsz` (dimensione ottica). In `MaterialIcon.qml` `fill` è animato: un'icona può "riempirsi".
+
+## Binding loop (ciclo di binding)
+
+Se A dipende da B e B (anche indirettamente) da A, QML non sa quale calcolare prima e scrive nel log
+"Binding loop detected". Esempio vero del progetto: la misura dell'avatar dipendeva da "l'immagine è caricata", ma
+cambiare misura ricaricava l'immagine. Rimedio: spezzare la catena, cioè far dipendere le misure solo da dati
+stabili (il file esiste) e lo stato di caricamento solo da ciò che si vede.

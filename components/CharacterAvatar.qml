@@ -1,8 +1,10 @@
 // Immagine di un personaggio, oppure — se l'utente non ha messo il file — un placeholder
 // originale: la forma M3 del personaggio piena di colore con l'iniziale del nome.
 // Cerca assets/characters/<id>/icon.* e si aggiorna da sola quando il file compare.
+// L'immagine viene ritagliata a cerchio (riempiendolo) e contornata da un bordino del tema.
 import QtQuick
 import Qt.labs.folderlistmodel
+import Quickshell.Widgets
 import qs.common
 
 Item {
@@ -13,8 +15,15 @@ Item {
     property string shape: "cookie9"
     property color color: Theme.primary
     property color textColor: Theme.onPrimary
+    // Bordino attorno all'immagine (non al placeholder, che ha già la sua forma).
+    property color ringColor: Theme.primary
+    property int ringWidth: Theme.spacing.xxs
 
-    readonly property bool hasImage: icons.count > 0 && image.status !== Image.Error
+    // C'è un file immagine nella cartella (usato anche da chi ci contiene per decidere le misure).
+    readonly property bool hasImage: icons.count > 0
+    // L'immagine c'è ED è leggibile. Tenuto separato da hasImage: se le misure dipendessero
+    // dallo stato di caricamento si creerebbe un ciclo (misura → ricarica → stato → misura).
+    readonly property bool showsImage: hasImage && image.status !== Image.Error
 
     // FolderListModel osserva la cartella: niente polling e nessun warning se il file manca.
     FolderListModel {
@@ -25,21 +34,33 @@ Item {
         showDirs: false
     }
 
-    Image {
-        id: image
-
+    // ClippingRectangle (Quickshell.Widgets) taglia il contenuto lungo i suoi angoli
+    // arrotondati, con antialiasing: con raggio = metà lato diventa un ritaglio circolare.
+    ClippingRectangle {
         anchors.fill: parent
-        visible: root.hasImage
-        source: icons.count > 0 ? icons.get(0, "fileUrl") : ""
-        fillMode: Image.PreserveAspectFit
-        sourceSize: Qt.size(width * 2, height * 2)
-        smooth: true
-        mipmap: true
+        visible: root.showsImage
+        radius: width / 2
+        color: Theme.primaryContainer
+        border.width: root.ringWidth
+        border.color: root.ringColor
+
+        Image {
+            id: image
+
+            anchors.fill: parent
+            source: icons.count > 0 ? icons.get(0, "fileUrl") : ""
+            // Crop: l'immagine riempie tutto il cerchio, le parti in eccesso vengono tagliate.
+            fillMode: Image.PreserveAspectCrop
+            // Dimensione di decodifica fissa: non dipende dalla misura, quindi niente ricaricamenti.
+            sourceSize: Qt.size(256, 256)
+            smooth: true
+            mipmap: true
+        }
     }
 
     MaterialShape {
         anchors.fill: parent
-        visible: !root.hasImage
+        visible: !root.showsImage
         shape: root.shape
         color: root.color
 

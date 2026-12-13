@@ -32,7 +32,9 @@ Rectangle {
         id: avatar
 
         anchors.centerIn: parent
-        width: root.size - Theme.spacing.xs * 2
+        // Con l'immagine vera quasi tutto il pulsante è foto (resta un alone sottile);
+        // il placeholder invece ha bisogno di più respiro attorno alla sua forma.
+        width: root.size - (hasImage ? Theme.spacing.xxs : Theme.spacing.xs) * 2
         height: width
         characterId: Characters.currentId
         name: Characters.name

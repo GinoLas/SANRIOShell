@@ -14,7 +14,7 @@ assets/characters/
 
 | File | Dove si vede | Consigli |
 |---|---|---|
-| `icon.png` (oppure `.webp`, `.jpg`, `.jpeg`, `.svg`) | Pulsante del personaggio nella barra, selettore (Fase 9), lockscreen | Quadrata, **sfondo trasparente**, almeno 256×256 |
+| `icon.png` (oppure `.webp`, `.jpg`, `.jpeg`, `.svg`) | Pulsante del personaggio nella barra, selettore (Fase 9), lockscreen | Almeno 256×256. Viene **ritagliata a cerchio** (riempiendolo, come una foto profilo) con un bordino nel colore del tema: centra il soggetto |
 | `wallpaper.png` (oppure `.jpg`, `.webp`) | Sfondo del desktop (Fase 9) | Risoluzione dello schermo o superiore (1920×1080) |
 
 Basta copiare il file: la shell lo nota **da sola, senza riavvio** (finché la cartella esisteva già all'avvio).
