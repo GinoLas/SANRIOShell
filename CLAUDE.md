@@ -52,6 +52,8 @@ Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "
 - Cartelle nuove sotto `modules/` (nuovo modulo `qs.modules.x`) non si vedono con un ricaricamento: riavviare qs.
 - Blocco: per vederlo senza bloccare la sessione, mostrare `LockContent` in una `FloatingWindow` temporanea.
   Non bloccare/inviare password via IPC nei test automatici (negato dal controllo dei permessi): lo prova l'utente.
+- Dopo un ciclo blocco/sblocco, il ricaricamento successivo scrive "Session lock object was destroyed without
+  unlocking": innocuo se `hyprctl locked` risponde `false` (controllarlo sempre).
 - Monitor eDP-1 scalato 1.2: coordinate `grim -g` logiche (1600×900).
 - Pagine della pill di stato (`quicksettings`/`wifi`/`bluetooth`/`audio`) = valori di `openPanel` gestiti da `StatusPanel`.
 - Singleton creati al primo accesso: il primo `qs ipc call … get` può restituire valori di default.
