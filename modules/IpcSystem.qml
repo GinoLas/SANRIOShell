@@ -120,4 +120,13 @@ Scope {
             GlobalStates.openLauncher(text);
         }
     }
+
+    IpcHandler {
+        target: "overview"
+
+        // SUPER+Tab: panoramica dei workspace.
+        function toggle(): void {
+            GlobalStates.overviewOpen = !GlobalStates.overviewOpen;
+        }
+    }
 }

@@ -32,6 +32,7 @@ Nota: i tasti multimediali `XF86Audio*` / `XF86MonBrightness*` sono già definit
 | Blocca e sospendi | `SUPER + L` | 8 | ✅ |
 | Blocca soltanto | `SUPER + SHIFT + L` | 8 | ✅ |
 | Cronologia appunti (launcher con `;`) | `SUPER + SHIFT + V` | 7 | ✅ |
+| Panoramica dei workspace | `SUPER + Tab` | extra | ✅ |
 | Screenshot: selezione (o ferma la registrazione) | `Stamp` · `SUPER + SHIFT + P` | extra | ✅ |
 | Screenshot dello schermo intero, subito | `Maiusc + Stamp` | extra | ✅ |
 | Chiudi pannello / menu / impostazioni | `Esc` | 3 | ✅ |
@@ -44,6 +45,7 @@ Nota: i tasti multimediali `XF86Audio*` / `XF86MonBrightness*` sono già definit
 | Launcher | prefissi `=` `:` `;` | calcolatrice · emoji · appunti |
 | Menu sessione | frecce/Tab · Invio/Spazio · lettere L S I R P E · Esc | scegli · conferma (2 volte per riavvia/spegni/esci) · annulla |
 | Blocco schermo | scrivi · Invio · Esc | password · sblocca · cancella |
+| Panoramica | ← → ↑ ↓ Tab · Invio · 1–9 · Esc | scegli workspace · vai · vai a quel numero · chiudi |
 | Selezione screenshot | trascina · clic su una finestra · clic (schermo) · Invio (schermo) · Esc | regione · finestra · schermo intero · annulla |
 | Richiesta password (polkit) | scrivi · Invio · Esc | password · conferma · annulla |
 | Impostazioni | ↑ ↓ (o Ctrl+PagSu/PagGiù, Ctrl+Tab) · Esc | sezione precedente/successiva · chiudi |

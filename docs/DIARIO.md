@@ -380,3 +380,4 @@ navigazione con Tab dentro i quick settings.
   configurazione non si carica).
 - **Screenshot e registrazione** con un selettore nostro (regione/finestra/schermo), notifica con anteprima e azioni.
 - **Tema dallo sfondo** (matugen sull'immagine). Trappola bash: un apostrofo dentro `${1:?messaggio}` apre una stringa e rompe tutto lo script.
+- **Panoramica dei workspace** (SUPER+Tab). Trappola: `hl.dsp.window.move` porta con sé la vista se non si passa `follow = false`.

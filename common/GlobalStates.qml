@@ -30,6 +30,8 @@ Singleton {
     }
 
     // Menu sessione (finestra a sé sopra tutto, non un pannello della barra).
+    // Panoramica dei workspace (SUPER+Tab).
+    property bool overviewOpen: false
     // Selezione dello screenshot (Stamp / SUPER+SHIFT+P).
     property bool screenshotOpen: false
     property bool sessionMenuOpen: false

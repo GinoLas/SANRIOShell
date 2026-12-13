@@ -358,6 +358,14 @@ Singleton {
         readonly property real scrimOpacity: 0.5
     }
 
+    // Panoramica dei workspace (SUPER+Tab): miniature dello schermo, in righe da `columns`.
+    readonly property QtObject overview: QtObject {
+        readonly property int columns: 5
+        readonly property real thumbScale: 0.17
+        readonly property int gap: root.spacing.lg
+        readonly property int appIconSize: 32
+    }
+
     // Richiesta di password di polkit (PolkitDialog).
     readonly property QtObject polkit: QtObject {
         readonly property int width: 420

@@ -46,6 +46,13 @@ ShellRoot {
     SessionMenu {}
     Lockscreen {}
 
+    // Panoramica dei workspace (SUPER+Tab): creata solo mentre è aperta.
+    LazyLoader {
+        active: GlobalStates.overviewOpen
+
+        OverviewWindow {}
+    }
+
     // Selezione dello screenshot (Stamp, SUPER+SHIFT+P).
     ScreenshotOverlay {}
 
