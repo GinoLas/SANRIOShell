@@ -64,12 +64,23 @@ Singleton {
     onSortByChanged: _sort()
     onActiveChanged: {
         if (active) {
+            resetDelay.stop();
             refresh();
         } else {
-            // Ripartenza pulita alla prossima apertura (niente salti nello storico).
-            _lastTotal = 0;
-            _lastTicks = {};
-            cpuHistory = [];
+            resetDelay.restart();
+        }
+    }
+
+    // Ripartenza pulita alla prossima apertura (niente salti nello storico), ma non subito: passando
+    // dai quick settings alla pagina Prestazioni la prima vista sparisce prima che compaia l'altra.
+    Timer {
+        id: resetDelay
+
+        interval: Motion.performanceInterval
+        onTriggered: {
+            root._lastTotal = 0;
+            root._lastTicks = {};
+            root.cpuHistory = [];
         }
     }
 
@@ -112,11 +123,20 @@ Singleton {
         // 3) Temperatura in millesimi di grado.
         const t = parseInt(sections[2]);
         temperature = isNaN(t) ? -1 : t / 1000;
-        // 4) PID dell'utente, 5) /proc/<pid>/stat di tutti i processi.
+        // 4) PID dell'utente, 5) memoria propria (statm: residente − condivisa, in pagine),
+        // 6) /proc/<pid>/stat di tutti i processi.
         const own = new Set(sections[3].split("\n").filter(s => s !== ""));
+        // La RSS conta per intero librerie e font condivisi (la shell risultava 1,3 GB per il font
+        // delle icone mappato più volte): come i monitor di sistema si mostra la parte propria.
+        const privateMem = {};
+        for (const l of (sections[4] ?? "").split("\n")) {
+            const [p, pages] = l.split(" ");
+            if (pages !== undefined)
+                privateMem[p] = Number(pages) * 4096;
+        }
         const ticks = {};
         const list = [];
-        for (const l of (sections[4] ?? "").split("\n")) {
+        for (const l of (sections[5] ?? "").split("\n")) {
             // Il nome sta tra parentesi e può contenere spazi: si divide dopo l'ultima ")".
             const open = l.indexOf("(");
             const close = l.lastIndexOf(")");
@@ -135,7 +155,7 @@ Singleton {
                 pid: Number(pid),
                 name: l.slice(open + 1, close),
                 cpu: prev !== undefined && dTotal > 0 ? Math.max(0, (used - prev) / dTotal) : 0,
-                mem: rss,
+                mem: privateMem[pid] ?? rss,
                 closable: own.has(pid) && !essential.includes(l.slice(open + 1, close))
             });
         }
@@ -153,7 +173,7 @@ Singleton {
         onTriggered: root.refresh()
     }
 
-    // Sezioni separate da "@@": stat, meminfo, temperatura, PID propri, stat dei processi.
+    // Sezioni separate da "@@": stat, meminfo, temperatura, PID propri, memoria propria, stat dei processi.
     Process {
         id: probe
 
@@ -161,6 +181,7 @@ Singleton {
 grep -E '^(MemTotal|MemAvailable|SwapTotal|SwapFree):' /proc/meminfo; echo @@
 for z in /sys/class/thermal/thermal_zone*; do [ "$(cat $z/type)" = x86_pkg_temp ] && cat $z/temp && break; done; echo @@
 find /proc -maxdepth 1 -regex '/proc/[0-9]+' -user "$(id -u)" -printf '%f\\n'; echo @@
+awk '{ split(FILENAME, p, "/"); print p[3], $2 - $3 }' /proc/[0-9]*/statm 2>/dev/null; echo @@
 cat /proc/[0-9]*/stat 2>/dev/null`]
         stdout: StdioCollector {
             onStreamFinished: root._parse(text)

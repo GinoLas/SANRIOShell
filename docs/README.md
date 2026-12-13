@@ -17,7 +17,7 @@ launcher, lockscreen… a tema con personaggi Sanrio e lo stile *Material 3 Expr
 | Menu della shell (impostazioni), foto profilo, sfondo | `SUPER + ,` | [impostazioni](componenti/impostazioni.md) |
 | OSD di volume e luminosità | tasti multimediali | [osd](componenti/osd.md) |
 
-Tutte le scorciatoie: [KEYBINDS.md](KEYBINDS.md). Screenshot in `docs/screenshot/`.
+Tutte le scorciatoie: [KEYBINDS.md](KEYBINDS.md). **Giro con le schermate di ogni parte: [GIRO.md](GIRO.md).**
 
 ## Come si avvia
 
@@ -61,6 +61,7 @@ Quickshell ricarica da solo i file `.qml` quando li salvi: non serve riavviare p
 |---|---|
 | [ARCHITETTURA.md](ARCHITETTURA.md) | Come sono collegati i pezzi e perché |
 | [CONCETTI-QML.md](CONCETTI-QML.md) | Glossario QML/Quickshell spiegato a chi conosce il C |
+| [GIRO.md](GIRO.md) | Schermate di tutta la UI, una parte alla volta |
 | [KEYBINDS.md](KEYBINDS.md) | Tutte le scorciatoie |
 | [DIPENDENZE.md](DIPENDENZE.md) | Pacchetti necessari e a cosa servono |
 | [DIARIO.md](DIARIO.md) | Cosa è stato fatto in ogni fase, problemi e soluzioni |

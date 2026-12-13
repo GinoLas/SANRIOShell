@@ -46,3 +46,7 @@ destinazione a partire dall'ultima richiesta inviata (`_pendingId`), non dal wor
 - **Numero minimo di workspace mostrati:** `minShown` in `services/Workspaces.qml`.
 - **Fin dove arriva la rotellina:** `scrollLimit` in `services/Workspaces.qml` (ultimo occupato + 1, almeno `minShown`).
 - **Formato della data:** `ClockPill.qml`, stringa `"ddd d MMM"` (formati Qt: https://doc.qt.io/qt-6/qml-qtqml-qt.html#formatDateTime-method).
+
+## Pill al centro e pannelli
+Lente e musica svaniscono mentre è aperto un pannello che arriva al centro (temi, quick settings, calendario,
+notifiche; la musica anche col launcher). Non ricevono clic finché sono nascoste.

@@ -358,3 +358,12 @@ navigazione con Tab dentro i quick settings.
 - **Musica e pannelli laterali:** l'angolo dei temi (~780 punti) e i quick settings arrivano al centro e coprivano la
   pill della musica. Scelta dell'utente fra 5 opzioni: la pill svanisce finché un pannello laterale è aperto.
 - **OSD** ridisegnato come lo slider dei quick settings, in verticale.
+- **Giro della UI** (`docs/GIRO.md`): 22 schermate. Il giro ha fatto trovare cinque difetti, corretti:
+  - lente del launcher sotto l'angolo dei temi;
+  - pill della musica spinta sopra quelle di destra dal launcher;
+  - storico della CPU azzerato passando alla pagina Prestazioni;
+  - campanella con "1" ma centro notifiche vuoto (notifica ritirata dall'app);
+  - versione di Quickshell con testo in più.
+
+  Inoltre la memoria dei processi ora è quella propria (statm) e non la RSS: il font delle icone mappato centinaia
+  di volte faceva risultare la shell a 1,3 GB, contro i ~460 MB reali.

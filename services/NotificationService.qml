@@ -172,6 +172,8 @@ Singleton {
 
             target: modelData
             function onClosed(): void {
+                // Una notifica ritirata dall'app (es. il lettore al cambio brano) non è più "da leggere".
+                Qt.callLater(() => root.unread = Math.min(root.unread, root.count));
                 root.hidePopup(modelData);
             }
         }

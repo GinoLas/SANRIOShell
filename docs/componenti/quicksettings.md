@@ -41,8 +41,9 @@ solo comando `sh` che stampa tutto, separato da `@@`.
 - **Uso della CPU:** differenza fra due letture di `/proc/stat` (tempo totale e tempo d'inattività); per ogni
   processo la differenza di `utime+stime` di `/proc/<pid>/stat`, divisa per il tempo totale di tutti i thread: i
   valori dei processi si sommano all'uso complessivo. I thread del kernel (memoria 0) sono esclusi.
-- **Memoria del processo:** RSS, cioè quella in RAM, comprese le librerie condivise (per questo la somma supera il
-  totale).
+- **Memoria del processo:** quella propria, da `/proc/<pid>/statm` (residente meno condivisa), come nei monitor di
+  sistema. La RSS conterebbe per intero librerie e font condivisi: la shell risultava 1,3 GB perché il font delle
+  icone (15 MB) è mappato centinaia di volte, una per ogni variante usata, ma in RAM c'è una volta sola.
 - **Chiudere un processo:** ✕ e poi ✓ entro 4 s invia `SIGTERM` (come chiudere la finestra: il programma può
   salvare). Solo per i processi dell'utente e non per quelli essenziali (Hyprland, la shell, audio, D-Bus,
   hypridle…: elenco in `Performance.essential`).

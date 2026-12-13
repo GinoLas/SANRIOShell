@@ -28,7 +28,8 @@ Singleton {
         stdout: StdioCollector {
             onStreamFinished: {
                 const l = text.split("\n");
-                root.quickshell = (l[0] ?? "").replace(/^quickshell\s*/i, "");
+                // "quickshell 0.3.2 (revision , distributed by Arch Linux)" → "0.3.2".
+                root.quickshell = (l[0] ?? "").replace(/^quickshell\s*/i, "").replace(/\s*\(.*$/, "");
                 root.hyprland = l[1] ?? "";
                 root.kernel = l[2] ?? "";
                 root.shellVersion = l[3] ?? "";
