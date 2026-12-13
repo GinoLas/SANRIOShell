@@ -109,3 +109,15 @@ flowchart TB
 ```
 
 Dettagli e "ricetta" per nuove pill: `componenti/espansione.md`.
+
+## Pannelli con più pagine (Fase 5)
+
+La pill di stato ha un solo pannello (`StatusPanel`) con più pagine: `quicksettings`, `wifi`, `bluetooth`, `audio`.
+Non sono pannelli separati perché devono espandersi **dallo stesso punto** della barra e passare l'uno nell'altro
+senza chiudersi: il nome della pagina è semplicemente il valore di `GlobalStates.openPanel`, quindi IPC e keybind
+(`panel toggle wifi`) funzionano come per qualsiasi pannello. `StatusPill` si considera espansa se `openPanel` è una
+delle sue pagine; `StatusPanel` carica la pagina con un `Loader` e anima l'altezza (le pagine hanno la stessa larghezza).
+
+Servizi di sistema nuovi, tutti con moduli nativi (niente parsing di `nmcli`/`bluetoothctl`):
+`NetworkService` (Quickshell.Networking → NetworkManager), `BluetoothService` (Quickshell.Bluetooth → BlueZ),
+`NightLight` (processo `hyprsunset`), `User` (`getent` + `~/.face`).

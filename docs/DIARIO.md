@@ -173,3 +173,27 @@ focus da tastiera e `Keys`, `Region` legata a un item, `WlrLayershell.keyboardFo
 - *Colore della superficie visibile oltre la copertina durante il rimbalzo (layout intero):* la copertina stava nel
   contenuto, che ha misura fissa. Aggiunto `backdrop` a `ExpandingPill` (sfondo che segue la superficie) e spostata lì
   la copertina col velo (`ImmersiveBackdrop`). Verificato fotogramma per fotogramma in apertura e chiusura.
+
+## Fase 5 — Quick settings, Wi-Fi e Bluetooth (2026-12-13)
+
+**Fatto**
+- Quick settings che si espandono dalla pill di stato, con pagine Wi-Fi, Bluetooth e Suono (freccia ← per tornare).
+- Riquadri Wi-Fi, Bluetooth, Non disturbare, Luce notturna; profilo energetico come gruppo di pulsanti connessi;
+  slider volume e luminosità; intestazione con foto profilo (iniziale se manca `~/.face`), nome e batteria.
+- Wi-Fi: elenco reti, password in linea, errori, disconnetti/dimentica, scansione solo a pagina aperta.
+- Bluetooth: ricerca automatica a pagina aperta, associa → fidato → collega, batteria dei dispositivi, dimentica.
+- Pill di stato: nuove icone rete e Bluetooth; ogni icona apre la sua pagina.
+- `SUPER+A/W/B` in `shell.lua`; IPC `network`, `bluetooth`, `nightlight`, `dnd`.
+- Nuovi componenti: `QuickTile`, `M3Switch`, `ListRow`, `TextButton`, `StyledTextField`, `UserAvatar`.
+  `PanelHeader` ha ora freccia indietro ed elementi a destra; `StateLayer` copia gli angoli diversi del genitore.
+
+**Problemi e soluzioni**
+- *`bluetooth.service` spento e disabilitato* (scoperto quando `bluetoothctl` si è bloccato in attesa del demone):
+  serve `sudo`, comando nel resoconto. La pagina Bluetooth lo spiega invece di restare vuota.
+- *Fuso orario di sistema non impostato* (`/etc/localtime` → `Area/Location`): avviso di Qt nel log, segnalato.
+- *Errore all'avvio:* nell'interruttore avevo messo un `Behavior` su una proprietà `readonly` ("size is a read-only
+  property"): la shell non partiva. Corretto animando direttamente `width`. **Per qualche secondo la barra è sparita.**
+- *Cattura dello schermo:* il monitor è scalato 1.2, quindi le coordinate di `grim` sono logiche (1600×900).
+
+**Concetti nuovi:** `Instantiator`, `Binding`, `ListView`, `Grid`, `TextInput`, angoli diversi per lato
+(`topLeftRadius`…), operatore `??` sulle proprietà del genitore.

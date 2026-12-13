@@ -63,3 +63,13 @@ yay -S --needed ttf-roboto-flex ttf-material-symbols-variable-git
 Presenti in `/usr/lib/qt6/qml/Quickshell/`: `Hyprland`, `Io`, `Wayland` (layer shell, session lock, idle, screencopy…),
 `Widgets`, `Bluetooth`, `Networking`, `DBusMenu`, `Services.{Pipewire, Mpris, Notifications, Pam, Polkit, SystemTray, UPower, Greetd}`.
 Grazie a `Networking` e `Bluetooth` **non servirà fare parsing di `nmcli`/`bluetoothctl`**.
+
+## Note emerse in Fase 5
+
+- **`bluetooth.service` è installato (bluez 5.88) ma spento e disabilitato.** Senza, il Bluetooth non funziona
+  (né nella shell né altrove). Comando: `sudo systemctl enable --now bluetooth.service`.
+  Finché è spento, il log della shell mostra un avviso `Failed to create DBusObjectManagerInterface for "org.bluez"`.
+- **Fuso orario di sistema non configurato:** `/etc/localtime` punta a `/usr/share/zoneinfo/Area/Location`
+  (un segnaposto rimasto dall'installazione), quindi Qt avvisa "Unable to determine system time zone".
+  Comando: `sudo timedatectl set-timezone Europe/Rome` (o il tuo fuso).
+- `hyprsunset` (luce notturna), `NetworkManager` e i moduli nativi `Networking`/`Bluetooth`: già presenti.

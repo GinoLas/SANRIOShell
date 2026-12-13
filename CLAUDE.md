@@ -38,13 +38,16 @@ Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "
 - Icone Material Symbols: `renderType: Text.CurveRendering` (già in `MaterialIcon`), altrimenti FILL=1 si rompe.
 - Screenshot con copertine/immagini protette: non committarli.
 - Firefox/YouTube via MPRIS: dopo un seek ripubblica i metadati senza `mpris:length` e Quickshell riporta durata = posizione; `Media.length` tiene il massimo visto per brano. Da in pausa spesso non dà la durata.
+- `Behavior` su una proprietà `readonly` = errore di caricamento: la shell non parte (la barra sparisce!). Riavviare subito dopo il fix.
+- Monitor eDP-1 scalato 1.2: coordinate `grim -g` logiche (1600×900).
+- Pagine della pill di stato (`quicksettings`/`wifi`/`bluetooth`/`audio`) = valori di `openPanel` gestiti da `StatusPanel`.
 - Singleton creati al primo accesso: il primo `qs ipc call … get` può restituire valori di default.
 
 ## Componenti di base
 `common/`: `Theme` (colori M3 animati + token shape/spacing/font/weight/icon/bar), `Motion` + `SpatialAnim`/`EffectAnim`/`ColorAnim`,
 `Settings` (config/settings.json), `Characters`, `GlobalStates` (`openPanel`). `components/`: `Pill`, `StateLayer`, `StyledText`,
 `MaterialIcon`, `MaterialShape`, `CharacterAvatar`. IPC tutto in `modules/ShellIpc.qml`.
-`services/`: `Workspaces`, `PaletteGenerator`, `Audio`, `Brightness`, `Battery`, `PowerProfile`, `Media`. `modules/media/`: pill e pannello musica. `modules/osd/`: OSD (layer Overlay, mask vuota).
+`services/`: `Workspaces`, `PaletteGenerator`, `Audio`, `Brightness`, `Battery`, `PowerProfile`, `Media`, `NetworkService`, `BluetoothService`, `NightLight`, `User`. `modules/media/`: pill e pannello musica. `modules/osd/`: OSD (layer Overlay, mask vuota).
 Schermo col focus: `GlobalStates.focusedScreen`.
 **Pannelli:** `components/ExpandingPill.qml` (pill → pannello animando `progress`); `BarWindow` = finestra a tutto schermo
 con `mask` sui gruppi di pill, `HyprlandFocusGrab`, `keyboardFocus` OnDemand a pannello aperto. Stato: `GlobalStates.openPanel`

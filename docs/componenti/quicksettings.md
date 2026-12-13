@@ -1,0 +1,72 @@
+# Quick settings, Wi-Fi e Bluetooth (`modules/quicksettings/`)
+
+## Cosa fa
+Si espande dalla **pill di stato** a destra (rete · Bluetooth · volume · luminosità · batteria).
+Il pannello ha più **pagine**, tutte larghe uguali; passando da una all'altra cambia solo l'altezza (con la molla)
+e il contenuto compare in dissolvenza. La pagina è il nome del pannello aperto in `GlobalStates.openPanel`.
+
+| Pagina | Come si apre | Contenuto |
+|---|---|---|
+| `quicksettings` | `SUPER + A`, clic sulla pill o sulla batteria | foto e nome utente, batteria, riquadri, profilo energetico, volume e luminosità |
+| `wifi` | `SUPER + W`, clic sull'icona della rete, freccia del riquadro Wi-Fi | interruttore, elenco reti, password, disconnetti/dimentica |
+| `bluetooth` | `SUPER + B`, clic sull'icona Bluetooth, freccia del riquadro | interruttore, associati, ricerca e associazione |
+| `audio` | clic su volume/luminosità, freccia accanto al volume | la pagina Suono della Fase 3 |
+
+Nelle pagine di dettaglio la freccia ← torna ai quick settings. Clic sull'intestazione o `Esc` = chiudi.
+Riclic su un'icona della pill con il pannello aperto = chiudi.
+
+### Riquadri
+Clic = accendi/spegni; la freccia `›` a destra (dove c'è) apre la pagina di dettaglio.
+Spento: superficie tonale a pillola. Acceso: `primaryContainer` con angoli più squadrati e cerchio dell'icona pieno.
+
+| Riquadro | Effetto |
+|---|---|
+| Wi-Fi | accende/spegne la scheda (NetworkManager) |
+| Bluetooth | accende/spegne l'adattatore; se il servizio di sistema è spento apre la pagina, che lo spiega |
+| Non disturbare | salvato in `settings.json` (`notifications.doNotDisturb`); **lo userà il centro notifiche della Fase 6** |
+| Luce notturna | avvia/termina `hyprsunset -t 4000` (temperatura in `settings.json`, `nightLight.temperature`) |
+
+**Profilo energetico**: gruppo di tre pulsanti connessi (Silenzioso · Bilanciato · Prestazioni).
+**Menu sessione** (pulsante ⏻ in alto): disattivato fino alla Fase 8.
+
+### Wi-Fi
+- Reti in ordine: connessa, salvate, poi per segnale. Lucchetto = protetta.
+- Clic su una rete aperta o salvata → si connette. Clic su una rete protetta nuova → sotto la riga compare il campo
+  **password** (Invio o "Connetti"; almeno 8 caratteri).
+- Freccia ⌄ sulle reti salvate/connessa → **Disconnetti** / **Connetti** e **Dimentica**.
+- Se la connessione fallisce, la riga mostra il motivo in rosso (es. "Password errata o mancante").
+- La ricerca delle reti è attiva **solo** mentre la pagina è aperta (consuma batteria).
+
+### Bluetooth
+- La **ricerca** parte da sola quando apri la pagina e si ferma quando la chiudi (tre puntini = in corso).
+- Clic su un dispositivo associato → collega/scollega. Cestino → dimentica.
+- Clic su un dispositivo trovato → **associa**, lo segna come fidato e lo **collega** appena l'associazione riesce.
+- Se il dispositivo comunica la batteria: "Connesso · batteria 80%".
+- **Serve il servizio di sistema `bluetooth.service`** (vedi DIPENDENZE.md). Senza, la pagina lo dice.
+
+## File
+| File | Ruolo |
+|---|---|
+| `services/NetworkService.qml` | Wi-Fi/cavo con `Quickshell.Networking`: reti ordinate, connessione, errori, scansione |
+| `services/BluetoothService.qml` | `Quickshell.Bluetooth`: adattatore, elenchi, associa→collega, icone per tipo |
+| `services/NightLight.qml` | Processo `hyprsunset` acceso finché serve |
+| `services/User.qml` | Nome (GECOS o login), `~/.face` osservato |
+| `modules/quicksettings/StatusPanel.qml` | Contenitore delle pagine |
+| `modules/quicksettings/QuickSettingsPage.qml`, `QuickSettingsHeader.qml` | Pagina principale |
+| `modules/quicksettings/PowerProfileSelector.qml` | Gruppo di pulsanti del profilo |
+| `modules/quicksettings/WifiPage.qml`, `WifiNetworkRow.qml` | Wi-Fi |
+| `modules/quicksettings/BluetoothPage.qml`, `BluetoothDeviceRow.qml` | Bluetooth |
+| `components/QuickTile.qml`, `M3Switch.qml`, `ListRow.qml`, `TextButton.qml`, `StyledTextField.qml`, `UserAvatar.qml` | Componenti riutilizzabili |
+
+## Comandi da terminale
+```bash
+qs ipc call panel toggle quicksettings | wifi | bluetooth
+qs ipc call network get | toggleWifi
+qs ipc call bluetooth get | toggle
+qs ipc call nightlight get | toggle
+qs ipc call dnd get | toggle
+```
+
+## Personalizzare
+`Theme.quickSettings` (larghezza, altezza riquadri e righe, altezza massima delle liste), `settings.json`
+(`nightLight.temperature`).

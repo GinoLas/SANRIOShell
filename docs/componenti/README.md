@@ -11,3 +11,4 @@ Un documento per ogni modulo della shell.
 | [espansione.md](espansione.md) — **come le pill diventano pannelli** | 3 |
 | [pannelli.md](pannelli.md) — pannelli Suono e Calendario | 3 |
 | [musica.md](musica.md) — pill e pannello della musica | 4 |
+| [quicksettings.md](quicksettings.md) — quick settings, Wi-Fi, Bluetooth | 5 |

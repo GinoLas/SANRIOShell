@@ -541,3 +541,39 @@ https://doc.qt.io/qt-6/qml-qtquick-frameanimation.html
 
 Riempimento sfumato di un `Rectangle`: una serie di `GradientStop { position: 0…1; color: … }` dall'alto in basso.
 Usato per il velo scuro sopra la copertina.
+
+---
+
+# Concetti introdotti in Fase 5
+
+## `Instantiator`
+
+Come `Repeater`, ma crea oggetti **non grafici** (es. un `Connections` per ogni rete Wi-Fi, per ricevere il segnale
+`connectionFailed` di ciascuna). Paragone C: un ciclo che registra una callback per ogni elemento di una lista, e la
+toglie da solo quando l'elemento sparisce.
+
+## `Binding`
+
+Collega una proprietà di **un altro oggetto** a un'espressione, solo `when` una condizione è vera:
+`Binding { target: wifiDevice; property: "scannerEnabled"; value: scanning }`. Serve quando l'oggetto non l'hai creato
+tu (qui la scheda Wi-Fi fornita da Quickshell) e quindi non puoi scrivere il binding dentro la sua dichiarazione.
+
+## `ListView`
+
+Elenco che scorre (con la rotellina o trascinando), creando solo le righe visibili: adatto a liste lunghe (reti
+Wi-Fi). `model` = i dati, `delegate` = come disegnare una riga, `contentHeight` = altezza totale del contenuto.
+Qui l'altezza è `min(contentHeight, massimo)`: cresce con le righe fino a un limite, poi scorre.
+
+## `Grid`
+
+Come `Row`/`Column` ma su più colonne (`columns: 2`): i riquadri dei quick settings.
+
+## `TextInput`
+
+Il campo di testo "nudo" di Qt Quick (senza stile): `echoMode: TextInput.Password` mostra pallini, `onAccepted`
+scatta con Invio. `StyledTextField` gli aggiunge sfondo, bordo e segnaposto del tema.
+
+## Angoli diversi per lato
+
+`Rectangle` accetta `topLeftRadius`, `topRightRadius`, `bottomLeftRadius`, `bottomRightRadius`: così il gruppo di
+pulsanti del profilo energetico ha angoli grandi all'esterno e piccoli tra un pulsante e l'altro (stile Expressive).
