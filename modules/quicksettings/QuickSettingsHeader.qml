@@ -1,6 +1,7 @@
 // Intestazione dei quick settings: foto profilo e nome dell'utente, stato della batteria,
 // pulsante del menu sessione. Clic sulla parte vuota = chiudi (come ogni intestazione).
 import QtQuick
+import Quickshell.Services.UPower
 import qs.common
 import qs.components
 import qs.services
@@ -14,6 +15,9 @@ Item {
         let s = `Batteria ${Math.round(Battery.percentage * 100)}%`;
         if (Battery.full)
             return s + " · carica";
+        // "In attesa" = collegato ma fermo (es. limite di carica all'80% raggiunto).
+        if (Battery.device?.state === UPowerDeviceState.PendingCharge)
+            return s + " · collegato, non in carica";
         if (Battery.charging)
             return s + (Battery.timeToFull > 0 ? ` · piena tra ${Battery.formatDuration(Battery.timeToFull)}` : " · in carica");
         if (Battery.timeToEmpty > 0)
