@@ -30,6 +30,9 @@ Singleton {
     // Quanto resta visibile l'OSD dopo l'ultimo cambiamento.
     readonly property int osdHideDelay: 1500
     // Testo che scorre (marquee): pausa agli estremi e velocità in px al secondo.
+    // Durata dei toast per urgenza (le critiche restano finché non le chiudi).
+    readonly property int toastLowTimeout: 4000
+    readonly property int toastNormalTimeout: 6500
     readonly property int marqueePause: 2000
     readonly property int marqueeSpeed: 35
     // Onda della barra di avanzamento: un ciclo completo.

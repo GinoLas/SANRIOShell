@@ -10,6 +10,7 @@ import Quickshell
 import qs.modules
 import qs.modules.bar
 import qs.modules.osd
+import qs.modules.notifications
 
 ShellRoot {
     // Una barra per ogni monitor: Variants crea un BarWindow per ogni elemento del
@@ -22,6 +23,9 @@ ShellRoot {
 
     // OSD di volume e luminosità (uno solo, sul monitor col focus).
     Osd {}
+
+    // Toast delle notifiche (sul monitor col focus). Crea anche il server delle notifiche.
+    NotificationPopups {}
 
     ShellIpc {}
 }

@@ -192,4 +192,19 @@ Scope {
             return Wallpaper.mode === "character" ? `personaggio (${Wallpaper.characterWallpaper || "nessun file"})` : (Wallpaper.customPath || "hyprpaper.conf");
         }
     }
+
+    IpcHandler {
+        target: "notifications"
+
+        // Centro notifiche (SUPER+N).
+        function toggle(): void {
+            GlobalStates.toggle("notifications", null);
+        }
+        function clear(): void {
+            NotificationService.clearAll();
+        }
+        function get(): string {
+            return `${NotificationService.count} in cronologia, ${NotificationService.popups.length} toast, ${NotificationService.unread} non lette, non disturbare: ${NotificationService.doNotDisturb}`;
+        }
+    }
 }

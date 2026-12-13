@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell
 import qs.common
 import qs.modules.media
+import qs.modules.notifications
 import qs.modules.themes
 
 Item {
@@ -72,6 +73,11 @@ Item {
         }
 
         ClockPill {
+            screen: root.screen
+            maxPanelHeight: root.maxPanelHeight
+        }
+
+        NotificationPill {
             screen: root.screen
             maxPanelHeight: root.maxPanelHeight
         }

@@ -244,6 +244,22 @@ Singleton {
         readonly property int fieldHeight: 48
     }
 
+    // Notifiche: toast in alto a destra e centro notifiche.
+    readonly property QtObject notifications: QtObject {
+        readonly property int width: 380
+        readonly property int iconSize: 40
+        readonly property int imageSize: 56
+        readonly property int bodyLines: 4
+        readonly property int compactBodyLines: 2
+        // Toast visibili insieme (i più vecchi spariscono dallo schermo, restano nel centro).
+        readonly property int maxToasts: 4
+        // Notifiche mostrate per app nel centro prima di "Mostra altre".
+        readonly property int perGroup: 3
+        readonly property int centerMaxHeight: 560
+        // Frazione della larghezza oltre la quale lo swipe chiude il toast.
+        readonly property real swipeThreshold: 0.35
+    }
+
     // Angolo dei temi: due colonne (personaggi | sfondi) con altezza fissa e scorrimento interno.
     readonly property QtObject themes: QtObject {
         readonly property int characterColumnWidth: 330
