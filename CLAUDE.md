@@ -36,7 +36,7 @@ Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "
 - Tasti già definiti in `hyprland.lua`: in `shell.lua` fare `hl.unbind(key)` prima di `hl.bind` (altrimenti scattano due volte).
 - Luminosità: sysfs non notifica; si usano gli eventi `udevadm monitor --subsystem-match=backlight`.
 - Icone Material Symbols: `renderType: Text.CurveRendering` (già in `MaterialIcon`), altrimenti FILL=1 si rompe.
-- Screenshot con copertine/immagini protette: non committarli.
+- Screenshot: l'utente ha autorizzato a committarli anche con copertine/sfondi (uso personale). Mai a schermo intero.
 - Firefox/YouTube via MPRIS: dopo un seek ripubblica i metadati senza `mpris:length` e Quickshell riporta durata = posizione; `Media.length` tiene il massimo visto per brano. Da in pausa spesso non dà la durata.
 - `Behavior` su una proprietà `readonly` = errore di caricamento: la shell non parte (la barra sparisce!). Riavviare subito dopo il fix.
 - Quickshell non registra un agente BlueZ: `BluetoothService` usa `bluetoothctl` come agente (sì solo per 60 s dopo un pair chiesto dall'utente).
