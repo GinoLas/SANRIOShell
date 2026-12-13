@@ -242,6 +242,12 @@ Singleton {
         readonly property int switchWidth: 52
         readonly property int switchHeight: 32
         readonly property int fieldHeight: 48
+        // Pagina "Foto profilo".
+        readonly property int avatarLargeSize: 96
+        readonly property int avatarColumns: 4
+        readonly property int avatarGridHeight: 260
+        // Lato del quadrato salvato in ~/.face.
+        readonly property int avatarSaveSize: 512
     }
 
     // Launcher: si espande dalla lente al centro della barra.

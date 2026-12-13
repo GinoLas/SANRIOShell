@@ -227,4 +227,19 @@ Scope {
             GlobalStates.openLauncher(text);
         }
     }
+
+    IpcHandler {
+        target: "user"
+
+        // Imposta la foto profilo da un'immagine (ritagliata quadrata in ~/.face).
+        function setAvatar(path: string): void {
+            User.setAvatar(path);
+        }
+        function removeAvatar(): void {
+            User.removeAvatar();
+        }
+        function get(): string {
+            return `${User.displayName} (${User.login}), foto: ${User.hasAvatar ? User.avatarPath : "nessuna"}`;
+        }
+    }
 }

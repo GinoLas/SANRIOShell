@@ -29,12 +29,46 @@ Item {
         onClicked: GlobalStates.close()
     }
 
-    // Clic sull'avatar: in Fase 9 aprirà le impostazioni dell'account.
+    // Clic sulla foto = pagina "Foto profilo". Al passaggio del mouse compare una matita.
     UserAvatar {
         id: avatar
 
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
+        scale: avatarMouse.pressed ? 0.9 : 1
+
+        Behavior on scale {
+            SpatialAnim {
+                speed: "fast"
+            }
+        }
+
+        Rectangle {
+            anchors.fill: parent
+            color: Theme.scrim
+            opacity: avatarMouse.containsMouse ? 0.45 : 0
+
+            Behavior on opacity {
+                EffectAnim {}
+            }
+
+            MaterialIcon {
+                anchors.centerIn: parent
+                icon: "edit"
+                fill: 1
+                size: Theme.icon.medium
+                color: Theme.media.onImage
+            }
+        }
+
+        MouseArea {
+            id: avatarMouse
+
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: GlobalStates.open("account", GlobalStates.panelScreen)
+        }
     }
 
     Column {

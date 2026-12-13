@@ -23,6 +23,7 @@ Singleton {
     property alias nightLight: adapter.nightLight
     property alias wallpaper: adapter.wallpaper
     property alias launcher: adapter.launcher
+    property alias user: adapter.user
     property alias notifications: adapter.notifications
 
     // true dopo la prima lettura: evita di applicare valori di default "provvisori".
@@ -75,6 +76,11 @@ Singleton {
                 // "character" = il wallpaper.* del personaggio attivo, che cambia con lui.
                 property string mode: "custom"
                 property string path: ""
+            }
+
+            property JsonObject user: JsonObject {
+                // Immagine da cui è stata ricavata ~/.face (per evidenziarla nella griglia).
+                property string avatarSource: ""
             }
 
             property JsonObject launcher: JsonObject {

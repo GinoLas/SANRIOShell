@@ -1,5 +1,5 @@
 // Pannello che si espande dalla pill di stato. Contiene più "pagine" con la stessa larghezza:
-// quicksettings (principale), audio, wifi, bluetooth. La pagina è il nome del pannello aperto
+// quicksettings (principale), audio, wifi, bluetooth, account (foto profilo). La pagina è il nome del pannello aperto
 // in GlobalStates, quindi SUPER+A / SUPER+W / SUPER+B aprono direttamente quella giusta.
 // Cambiando pagina l'altezza si adatta con la molla e il nuovo contenuto compare in dissolvenza.
 import QtQuick
@@ -14,7 +14,7 @@ Item {
     readonly property string page: GlobalStates.openPanel
     // Durante la chiusura openPanel è già "": si tiene l'ultima pagina, per non far sparire il contenuto.
     property string _shown: "quicksettings"
-    onPageChanged: if (["quicksettings", "audio", "wifi", "bluetooth"].includes(page))
+    onPageChanged: if (["quicksettings", "audio", "wifi", "bluetooth", "account"].includes(page))
         _shown = page
     Component.onCompleted: pageChanged()
 
@@ -36,7 +36,8 @@ Item {
                 "quicksettings": quickSettings,
                 "audio": audio,
                 "wifi": wifi,
-                "bluetooth": bluetooth
+                "bluetooth": bluetooth,
+                "account": account
             })[root._shown]
         onLoaded: fadeIn.restart()
     }
@@ -73,5 +74,11 @@ Item {
         id: bluetooth
 
         BluetoothPage {}
+    }
+
+    Component {
+        id: account
+
+        AccountPage {}
     }
 }

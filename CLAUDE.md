@@ -47,6 +47,7 @@ Sviluppo a fasi: a fine fase fermarsi, resoconto (§6 di PROMPT.md), attendere "
 - `Quickshell.iconPath(nome, true)` → "" se l'icona manca; `image://icon/…` di un'icona mancante dà il riquadro a scacchi.
 - Liste di oggetti che cambiano: `ScriptModel` (con `objectProp` se gli oggetti sono ricreati), non array nudi nei Repeater.
 - mako è attivato da D-Bus: finché gira, il NotificationServer non registra il nome (warning nel log, ritenta da solo).
+- Dopo un ricaricamento `qs ipc` può rispondere "Not ready" per qualche secondo: attendere, non è un errore.
 - `qs ipc` mentre l'utente usa la shell: i test via IPC possono sovrapporsi ai suoi gesti (è successo col launcher).
 - Monitor eDP-1 scalato 1.2: coordinate `grim -g` logiche (1600×900).
 - Pagine della pill di stato (`quicksettings`/`wifi`/`bluetooth`/`audio`) = valori di `openPanel` gestiti da `StatusPanel`.

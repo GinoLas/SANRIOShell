@@ -262,3 +262,13 @@ focus da tastiera e `Keys`, `Region` legata a un item, `WlrLayershell.keyboardFo
 - *qalc in italiano:* "15% of 80" non funziona; esempi del suggerimento aggiornati.
 - *Test sovrapposti all'utente:* mentre provavo via IPC l'utente stava già usando il launcher (ricerche ":hou", "fir",
   Telegram avviato) → le prove sono state interrotte; le sue ricerche hanno confermato app, icone ed emoji.
+
+## Tra Fase 7 e 8 — Foto profilo (2026-12-13, richiesta dell'utente)
+
+- Clic sulla foto nell'intestazione dei quick settings → pagina "Foto profilo" con le immagini di `~/Pictures/Propics`.
+- Scelta = ritaglio quadrato centrato 512×512 con `magick` e salvataggio atomico in `~/.face` (percorsi passati come
+  argomenti a `sh -c`, mai incollati nel comando). "Rimuovi foto" cancella `~/.face`.
+- `FileView` non si accorge di un file creato dopo l'avvio: dopo il ritaglio lo si ricarica a mano.
+- IPC `user setAvatar/removeAvatar/get`.
+- Osservato: dopo un ricaricamento della config `qs ipc` risponde "Not ready" per qualche secondo, e compare
+  "Cannot close destroyed notification" (notifiche tenute fra un ricaricamento e l'altro). Solo in sviluppo.

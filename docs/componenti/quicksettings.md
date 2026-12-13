@@ -11,6 +11,7 @@ e il contenuto compare in dissolvenza. La pagina è il nome del pannello aperto 
 | `wifi` | `SUPER + W`, clic sull'icona della rete, freccia del riquadro Wi-Fi | interruttore, elenco reti, password, disconnetti/dimentica |
 | `bluetooth` | `SUPER + B`, clic sull'icona Bluetooth, freccia del riquadro | interruttore, associati, ricerca e associazione |
 | `audio` | clic su volume/luminosità, freccia accanto al volume | la pagina Suono della Fase 3 |
+| `account` | clic sulla **foto profilo** nell'intestazione (compare una matita) | foto profilo: attuale, "Rimuovi foto", immagini di `~/Pictures/Propics` |
 
 Nelle pagine di dettaglio la freccia ← torna ai quick settings. Clic sull'intestazione o `Esc` = chiudi.
 Riclic su un'icona della pill con il pannello aperto = chiudi.
@@ -28,6 +29,13 @@ Spento: superficie tonale a pillola. Acceso: `primaryContainer` con angoli più 
 
 **Profilo energetico**: gruppo di tre pulsanti connessi (Silenzioso · Bilanciato · Prestazioni).
 **Menu sessione** (pulsante ⏻ in alto): disattivato fino alla Fase 8.
+
+### Foto profilo
+- Le immagini proposte sono quelle in **`~/Pictures/Propics`** (png, jpg, webp; la griglia si aggiorna da sola).
+- Clic su un'immagine: viene **ritagliata quadrata al centro** (512×512, con ImageMagick) e salvata in **`~/.face`**,
+  il percorso standard Linux che userà anche la lockscreen (Fase 8). La miniatura in uso ha anello e spunta.
+- "Rimuovi foto" cancella `~/.face`: torna l'iniziale del nome.
+- Da terminale: `qs ipc call user setAvatar /percorso/immagine.jpg`, `qs ipc call user removeAvatar`, `qs ipc call user get`.
 
 ### Wi-Fi
 - Due sezioni: **Reti memorizzate** (la connessa in cima) e **Reti disponibili** (per segnale; "Ricerca delle reti…"
@@ -61,7 +69,8 @@ Spento: superficie tonale a pillola. Acceso: `primaryContainer` con angoli più 
 | `services/NetworkService.qml` | Wi-Fi/cavo con `Quickshell.Networking`: reti ordinate, connessione, errori, scansione |
 | `services/BluetoothService.qml` | `Quickshell.Bluetooth`: adattatore, elenchi, associa→collega, icone per tipo |
 | `services/NightLight.qml` | Processo `hyprsunset` acceso finché serve |
-| `services/User.qml` | Nome (GECOS o login), `~/.face` osservato |
+| `services/User.qml` | Nome (GECOS o login), `~/.face` osservato, ritaglio e salvataggio della foto |
+| `modules/quicksettings/AccountPage.qml` | Pagina Foto profilo |
 | `modules/quicksettings/StatusPanel.qml` | Contenitore delle pagine |
 | `modules/quicksettings/QuickSettingsPage.qml`, `QuickSettingsHeader.qml` | Pagina principale |
 | `modules/quicksettings/PowerProfileSelector.qml` | Gruppo di pulsanti del profilo |
