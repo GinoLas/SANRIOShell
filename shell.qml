@@ -46,6 +46,9 @@ ShellRoot {
     SessionMenu {}
     Lockscreen {}
 
+    // Agente polkit: finestra della password quando un programma chiede i permessi di amministratore.
+    PolkitDialog {}
+
     // Menu della shell (SUPER+,): creato solo mentre è aperto (risparmia memoria).
     LazyLoader {
         active: GlobalStates.settingsOpen

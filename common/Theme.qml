@@ -358,6 +358,13 @@ Singleton {
         readonly property real scrimOpacity: 0.5
     }
 
+    // Richiesta di password di polkit (PolkitDialog).
+    readonly property QtObject polkit: QtObject {
+        readonly property int width: 420
+        readonly property int iconSize: 64
+        readonly property int fieldHeight: 52
+    }
+
     // Launcher: si espande dalla lente al centro della barra.
     readonly property QtObject launcher: QtObject {
         readonly property int width: 560
