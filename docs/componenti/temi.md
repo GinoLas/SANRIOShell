@@ -66,3 +66,8 @@ automatica il tema è scuro se l'immagine è scura (luminosità media < 0,5). La
 - Non è in `characters.json`: lo aggiunge `Characters.qml` in coda (`builtin: true`), con forma `cookie12`.
 
 ![Dallo sfondo](../screenshot/tema-dallo-sfondo.png)
+
+## Chiara / scura
+In alto a destra nell'angolo dei temi: **Auto** (quella del personaggio, o dell'immagine per "Dallo sfondo"), **Chiara**, **Scura**. È la stessa impostazione di Impostazioni → Aspetto (`Settings.colorMode`).
+
+![Chiara/scura](../screenshot/temi-chiara-scura.png)

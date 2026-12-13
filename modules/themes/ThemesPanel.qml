@@ -34,6 +34,29 @@ Item {
             title: "Temi"
             subtitle: `${Characters.name} · ${root.wallpaperLabel}`
             onClicked: GlobalStates.close()
+
+            // Chiara/scura: la stessa scelta di Impostazioni → Aspetto (Auto = quella del personaggio).
+            SegmentedButtons {
+                current: Settings.colorMode
+                options: [
+                    {
+                        value: "auto",
+                        label: "Auto",
+                        icon: "brightness_auto"
+                    },
+                    {
+                        value: "light",
+                        label: "Chiara",
+                        icon: "light_mode"
+                    },
+                    {
+                        value: "dark",
+                        label: "Scura",
+                        icon: "dark_mode"
+                    }
+                ]
+                onSelected: value => Settings.colorMode = value
+            }
         }
 
         Row {
