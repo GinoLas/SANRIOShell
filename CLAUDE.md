@@ -77,6 +77,7 @@ Sviluppo a fasi (0–10, tutte completate): a fine fase fermarsi, resoconto (§6
 - `Qt.callLater(() => root…)` in un delegate di Instantiator: `root` non esiste più quando parte. Passare una funzione del singleton (`Qt.callLater(root.f)`).
 - `hl.dsp.window.move({ workspace, window = "address:0x…" })` sposta anche la VISTA dell'utente: sempre `follow = false`. Test con finestre proprie (`kitty --class qstest`), poi `kill`.
 - Screenshot con finestre dell'utente visibili (es. la panoramica): negati dal controllo dei permessi; verificare col log.
+- Finestre che compaiono da sole (toast, OSD): `keyboardFocus` None, mai OnDemand fisso: Hyprland dà loro il focus alla comparsa e l'utente perde quello che scrive.
 - Polkit: test con `pkexec --disable-internal-agent true &` e poi `kill` del PID (mai inserire password).
 - Misure di CPU: valide solo con il cursore fermo (`hyprctl cursorpos` uguale prima e dopo); l'utente usa il PC.
 - Singleton creati al primo accesso: il primo `qs ipc call … get` può restituire valori di default.

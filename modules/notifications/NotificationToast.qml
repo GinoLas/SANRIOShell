@@ -15,6 +15,8 @@ Item {
     readonly property Notification notification: modelData
     readonly property bool critical: notification.urgency === NotificationUrgency.Critical
     property bool leaving: false
+    // Risposta in linea aperta: la finestra dei toast chiede la tastiera solo in questo caso.
+    readonly property bool replying: card.content.replying
     // 1 = altezza piena; scende a 0 dopo l'uscita per far risalire i toast sotto.
     property real collapse: 1
 

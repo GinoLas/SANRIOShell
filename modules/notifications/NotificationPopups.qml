@@ -28,8 +28,15 @@ PanelWindow {
     exclusiveZone: 0
     WlrLayershell.namespace: "quickshell:notifications"
     WlrLayershell.layer: WlrLayer.Overlay
-    // Serve la tastiera solo per la risposta in linea (clic sul campo).
-    WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
+    // La tastiera serve solo durante una risposta in linea (Exclusive: Invio o Esc la chiudono). Con OnDemand fisso Hyprland dava il
+    // focus ai toast appena comparivano e si perdeva quello che si stava scrivendo: None a riposo.
+    readonly property bool replying: {
+        for (let i = 0; i < toasts.count; i++)
+            if (toasts.itemAt(i)?.replying)
+                return true;
+        return false;
+    }
+    WlrLayershell.keyboardFocus: replying ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
     // Spazio per l'ombra ai lati.
     implicitWidth: Theme.notifications.width + Theme.spacing.xl
@@ -54,6 +61,8 @@ PanelWindow {
         }
 
         Repeater {
+            id: toasts
+
             model: ScriptModel {
                 values: NotificationService.popups.slice(0, Theme.notifications.maxToasts)
             }
