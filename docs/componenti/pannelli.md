@@ -22,6 +22,7 @@ basta quel clic.
 Dati: `services/Audio.qml` (`sinks`, `appStreams`, `setDefaultSink`, `setStreamVolume`, `setMicVolume`) e `services/Brightness.qml`.
 
 ## Calendario (`CalendarPanel.qml`, `CalendarGrid.qml`) — dalla pill dell'orologio
+In fondo c'è il [timer pomodoro](pomodoro.md).
 - Intestazione con data completa e ora; clic = chiudi.
 - Mese e anno, frecce ‹ ›, pulsante "oggi" (compare solo se stai guardando un altro mese).
 - Griglia da lunedì; oggi in un cerchio `primary`, weekend in colore terziario, giorni di altri mesi attenuati.

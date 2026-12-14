@@ -1,10 +1,11 @@
 // Calendario mensile: si espande dalla pill dell'orologio.
 // Frecce o rotellina per cambiare mese (la griglia scivola nella direzione giusta),
-// "Oggi" per tornare al mese corrente. Settimana da lunedì, nomi in italiano (locale di sistema).
+// "Oggi" per tornare al mese corrente. In fondo il timer pomodoro (Spazio: avvia/pausa). Settimana da lunedì, nomi in italiano (locale di sistema).
 import QtQuick
 import Quickshell
 import qs.common
 import qs.components
+import qs.services
 
 Item {
     id: root
@@ -102,6 +103,10 @@ Item {
             direction: root.direction
             onScrolled: steps => root.changeMonth(-steps)
         }
+
+        PomodoroCard {
+            width: parent.width
+        }
     }
 
     // Tastiera: frecce sinistra/destra = mese precedente/successivo, Home = oggi.
@@ -111,6 +116,9 @@ Item {
     Keys.onPressed: event => {
         if (event.key === Qt.Key_Home) {
             goToday();
+            event.accepted = true;
+        } else if (event.key === Qt.Key_Space) {
+            Pomodoro.toggle();
             event.accepted = true;
         }
     }

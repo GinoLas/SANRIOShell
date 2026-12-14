@@ -74,7 +74,7 @@ Funzionano anche a schermo bloccato e si ripetono tenendo premuto.
 | Pill dei workspace | rotellina su / giù | workspace successivo / precedente |
 | Icona volume | rotellina / clic / clic centrale o destro | volume ±5% / pannello Suono / muto |
 | Icona luminosità, batteria, sfondo della pill | clic | pannello Suono |
-| Orologio | clic | calendario |
+| Orologio | clic | calendario (con timer pomodoro; Spazio = avvia/pausa) |
 | Calendario | rotellina | mese precedente-successivo |
 | Pill della musica | clic / rotellina / clic centrale | pannello / cambia lettore / play-pausa |
 | Pill di stato | clic / clic su un'icona | quick settings / pagina di quell'icona (Wi-Fi, Bluetooth, Suono) |

@@ -25,6 +25,7 @@ Singleton {
     property alias launcher: adapter.launcher
     property alias user: adapter.user
     property alias notifications: adapter.notifications
+    property alias pomodoro: adapter.pomodoro
 
     // true dopo la prima lettura: evita di applicare valori di default "provvisori".
     readonly property bool loaded: file.loaded
@@ -102,6 +103,14 @@ Singleton {
                 property bool doNotDisturb: false
                 // Durata dei toast normali in secondi (quelli a bassa priorità durano il 60%).
                 property real toastSeconds: 6.5
+            }
+
+            property JsonObject pomodoro: JsonObject {
+                // Durate in minuti; dopo `rounds` sessioni di concentrazione c'è la pausa lunga.
+                property int focusMinutes: 25
+                property int shortBreakMinutes: 5
+                property int longBreakMinutes: 15
+                property int rounds: 4
             }
         }
     }

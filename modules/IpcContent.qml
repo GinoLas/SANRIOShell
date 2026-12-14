@@ -109,4 +109,28 @@ Scope {
             Screenshot.stopRecording();
         }
     }
+
+    IpcHandler {
+        target: "pomodoro"
+
+        // Avvia/pausa il timer pomodoro (anche dal pulsante della notifica di fine fase).
+        function toggle(): void {
+            Pomodoro.toggle();
+        }
+        function start(): void {
+            Pomodoro.start();
+        }
+        function pause(): void {
+            Pomodoro.pause();
+        }
+        function skip(): void {
+            Pomodoro.skip();
+        }
+        function reset(): void {
+            Pomodoro.resetAll();
+        }
+        function get(): string {
+            return `${Pomodoro.phase} ${Pomodoro.running ? "running" : "stopped"} ${Pomodoro.remainingText} ${Pomodoro.completed}/${Pomodoro.rounds}`;
+        }
+    }
 }

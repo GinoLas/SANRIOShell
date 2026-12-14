@@ -358,6 +358,12 @@ Singleton {
         readonly property real scrimOpacity: 0.5
     }
 
+    // Timer pomodoro nel pannello del calendario.
+    readonly property QtObject pomodoro: QtObject {
+        readonly property int timeSize: root.font.displaySmall
+        readonly property int dotSize: 8
+    }
+
     // Panoramica dei workspace (SUPER+Tab): miniature dello schermo, in righe da `columns`.
     readonly property QtObject overview: QtObject {
         readonly property int columns: 5
