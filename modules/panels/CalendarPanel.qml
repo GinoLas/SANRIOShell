@@ -10,7 +10,7 @@ import qs.services
 Item {
     id: root
 
-    readonly property date today: clock.date
+    readonly property date today: Clock.date
     // Mese mostrato: primo giorno del mese.
     property date shownMonth: new Date(today.getFullYear(), today.getMonth(), 1)
     readonly property bool isCurrentMonth: shownMonth.getFullYear() === today.getFullYear() && shownMonth.getMonth() === today.getMonth()
@@ -30,12 +30,6 @@ Item {
 
     implicitWidth: grid.implicitWidth
     implicitHeight: content.implicitHeight
-
-    SystemClock {
-        id: clock
-
-        precision: SystemClock.Minutes
-    }
 
     Column {
         id: content

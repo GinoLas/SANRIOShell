@@ -383,3 +383,4 @@ navigazione con Tab dentro i quick settings.
 - **Panoramica dei workspace** (SUPER+Tab). Trappola: `hl.dsp.window.move` porta con sé la vista se non si passa `follow = false`.
 - **Toast che rubavano la tastiera:** la finestra dei toast aveva `keyboardFocus: OnDemand` e Hyprland le dava il focus a ogni notifica. Ora `None`, ed `Exclusive` solo durante una risposta in linea.
 - **Pomodoro** nel calendario, con notifica a fine fase. Trappola: dei backtick nel commento di testa di un singleton lo rendono invisibile ("Pomodoro is not defined").
+- **Orologio in ritardo dopo il risveglio:** i timer di Qt (anche SystemClock) contano un tempo fermo durante la sospensione. Nuovo servizio `Clock` che si riallinea al segnale `PrepareForSleep(false)` di logind.
