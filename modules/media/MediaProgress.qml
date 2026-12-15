@@ -30,8 +30,14 @@ Column {
         function onTitleChanged(): void {
             root.sync();
         }
+        // In pausa NON si rilegge subito: il primo valore che Quickshell dà dopo la pausa può
+        // essere 0 (posizione mai chiesta al lettore) e la barra tornava all'inizio. Si tiene
+        // quella interpolata (giusta entro 1 s) e la si corregge poco dopo con pauseCheck.
         function onIsPlayingChanged(): void {
-            root.sync();
+            if (Media.isPlaying)
+                root.sync();
+            else
+                pauseCheck.restart();
         }
         function onActiveChanged(): void {
             root.sync();
@@ -42,6 +48,20 @@ Column {
     FrameAnimation {
         running: Media.isPlaying && root.visible
         onTriggered: root.position = Math.min(Media.length, root.position + frameTime * (root.player?.rate ?? 1))
+    }
+
+    // Dopo la pausa: chiede la posizione vera; uno 0 lontano da quella mostrata è un valore
+    // non ancora aggiornato, non un salto all'inizio, e viene ignorato.
+    Timer {
+        id: pauseCheck
+
+        interval: Motion.mediaPauseCheckDelay
+        onTriggered: {
+            root.player?.positionChanged();
+            const real = root.player?.position ?? 0;
+            if (real > 0 || root.position < 1)
+                root.position = real;
+        }
     }
 
     // Controllo col lettore: chiede la posizione vera e corregge se lo scarto supera ¼ di secondo.

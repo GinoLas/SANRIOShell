@@ -47,6 +47,8 @@ Singleton {
     readonly property int equalizerInterval: 500
     // Pagina Prestazioni: ogni quanto si rileggono CPU, memoria e processi (solo a pannello aperto).
     readonly property int performanceInterval: 2000
+    // Dopo una pausa della musica: attesa prima di rileggere la posizione dal lettore (MediaProgress).
+    readonly property int mediaPauseCheckDelay: 600
     // Screenshot: attesa fra la chiusura della selezione e lo scatto (la selezione non deve finire nella foto).
     readonly property int screenshotHideDelay: 150
 
