@@ -65,7 +65,7 @@ diverse fra loro, nell'ordine di Hyprland. Quello attivo mostra il numero e le i
 
 ## Workspace speciale (`SpecialWorkspacePill.qml`)
 A destra dei workspace. **Non esiste** finché il workspace speciale (scratchpad, `SUPER+S`; ci mandi una finestra con
-`SUPER+SHIFT+S`) è vuoto; appena contiene una finestra compare con una stellina e le icone delle sue app (al massimo
+`SUPER+SHIFT+S`) è vuoto e chiuso (aperto ma vuoto si vede, con la sola stellina); appena contiene una finestra compare con una stellina e le icone delle sue app (al massimo
 `Theme.bar.appIcons`). Mentre è aperto su quello schermo si colora (`primaryContainer`). Clic = mostra/nasconde.
 
 Dati in `Workspaces`: `specialOccupied` (workspace con id negativo e finestre) e `shownSpecial` (quale è aperto su ogni

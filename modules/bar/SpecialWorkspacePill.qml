@@ -1,5 +1,5 @@
 // Pill del workspace speciale (scratchpad, SUPER+S), a destra dei workspace. Esiste solo se
-// il workspace speciale ha finestre: mostra una stellina e le icone delle sue app.
+// il workspace speciale ha finestre o è aperto: una stellina e le icone delle sue app.
 // Colorata (primaryContainer) mentre è aperto su questo schermo. Clic = mostra/nasconde.
 import QtQuick
 import Quickshell
@@ -16,7 +16,8 @@ Pill {
     readonly property string shown: Workspaces.specialShownOn(screen)
     readonly property bool open: shown !== ""
 
-    visible: Workspaces.specialOccupied.length > 0
+    // Anche vuoto, se è aperto su questo schermo: si vede dove si è.
+    visible: Workspaces.specialOccupied.length > 0 || open
     padding: Theme.spacing.md
     color: open ? Theme.primaryContainer : Theme.surfaceContainer
 
