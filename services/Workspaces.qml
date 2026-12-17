@@ -6,9 +6,63 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
+import Quickshell.Io
 
 Singleton {
     id: root
+
+    // Workspace speciali (scratchpad, es. "special:magic" con SUPER+S) che hanno finestre.
+    readonly property var specialOccupied: Hyprland.workspaces.values.filter(w => w.id < 0 && (w.toplevels?.values?.length ?? 0) > 0)
+    // Workspace speciale aperto su ogni monitor (nome del monitor → "special:x", "" se chiuso).
+    // Hyprland lo annuncia con l'evento activespecial; all'avvio si legge da hyprctl monitors.
+    property var shownSpecial: ({})
+
+    function specialShownOn(screen): string {
+        return shownSpecial[Hyprland.monitorFor(screen)?.name ?? ""] ?? "";
+    }
+
+    // App diverse nelle finestre dei workspace speciali occupati (come appsIn).
+    function specialApps(max: int): var {
+        const apps = [];
+        for (const ws of specialOccupied)
+            for (const t of ws.toplevels.values) {
+                const id = t.wayland?.appId || t.lastIpcObject?.class || "";
+                if (id !== "" && !apps.includes(id) && apps.length < max)
+                    apps.push(id);
+            }
+        return apps;
+    }
+
+    // Mostra/nasconde il workspace speciale ("special:magic" → toggle_special("magic")).
+    function toggleSpecial(name: string): void {
+        Hyprland.dispatch(`hl.dsp.workspace.toggle_special("${name.replace(/^special:/, "")}")`);
+    }
+
+    Connections {
+        target: Hyprland
+        // "activespecial>>special:magic,eDP-1" all'apertura, ">>,eDP-1" alla chiusura.
+        function onRawEvent(event): void {
+            if (event.name !== "activespecial")
+                return;
+            const comma = event.data.lastIndexOf(",");
+            const map = Object.assign({}, root.shownSpecial);
+            map[event.data.slice(comma + 1)] = event.data.slice(0, comma);
+            root.shownSpecial = map;
+        }
+    }
+
+    Process {
+        running: true
+        command: ["hyprctl", "monitors", "-j"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const map = {};
+                for (const m of JSON.parse(text))
+                    map[m.name] = m.specialWorkspace?.name ?? "";
+                root.shownSpecial = map;
+            }
+        }
+    }
 
     // Quanti workspace mostrare come minimo nella barra.
     readonly property int minShown: 5

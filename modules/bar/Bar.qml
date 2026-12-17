@@ -44,6 +44,10 @@ Item {
             visible: Settings.bar.showWorkspaces
             screen: root.screen
         }
+
+        SpecialWorkspacePill {
+            screen: root.screen
+        }
     }
 
     // Centro: la lente del launcher e la pill della musica (si espandono verso entrambi i lati).

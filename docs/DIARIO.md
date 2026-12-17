@@ -385,3 +385,4 @@ navigazione con Tab dentro i quick settings.
 - **Pomodoro** nel calendario, con notifica a fine fase. Trappola: dei backtick nel commento di testa di un singleton lo rendono invisibile ("Pomodoro is not defined").
 - **Orologio in ritardo dopo il risveglio:** i timer di Qt (anche SystemClock) contano un tempo fermo durante la sospensione. Nuovo servizio `Clock` che si riallinea al segnale `PrepareForSleep(false)` di logind.
 - **Barra della musica all'inizio alla prima pausa:** alla pausa si rileggeva la posizione dal lettore, ma il primo valore può essere 0. Ora si tiene quella interpolata e si ricontrolla dopo `Motion.mediaPauseCheckDelay`, ignorando uno 0 sospetto.
+- **Pill del workspace speciale**: compare solo se lo scratchpad ha finestre. Stato aperto/chiuso dall'evento `activespecial` (Quickshell non lo espone come proprietà).
