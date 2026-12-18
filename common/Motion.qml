@@ -39,6 +39,8 @@ Singleton {
     readonly property int toastLowTimeout: Math.round(toastNormalTimeout * 0.6)
     // Dissolvenza fra uno sfondo e il successivo.
     readonly property int wallpaperDuration: Math.round(900 * factor)
+    // Attesa prima di ricopiare il tema nella schermata di accesso SDDM (la palette arriva dopo).
+    readonly property int sddmSyncDelay: 3000
     readonly property int marqueePause: 2000
     readonly property int marqueeSpeed: 35
     // Onda della barra di avanzamento: un ciclo completo.

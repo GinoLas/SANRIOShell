@@ -114,3 +114,12 @@ Grazie a `Networking` e `Bluetooth` **non servirà fare parsing di `nmcli`/`blue
 sudo pacman -S wf-recorder
 ```
 Non serve riavviare nulla a mano: la shell controlla all'avvio se c'è (oppure ricaricala).
+
+## Facoltativo: schermata di accesso SDDM
+
+| Pacchetto | A cosa serve |
+|---|---|
+| `sddm` | Schermata di accesso all'accensione nello stile della shell (tema in `sddm/`). |
+| `xorg-server` | Il greeter di SDDM si disegna con X11 (solo la schermata di accesso). |
+
+Comandi completi (installazione, tema, tastiera italiana): [componenti/accesso.md](componenti/accesso.md).

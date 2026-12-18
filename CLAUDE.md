@@ -84,6 +84,8 @@ Sviluppo a fasi (0–10, tutte completate): a fine fase fermarsi, resoconto (§6
 - Ora: usare il servizio `Clock` (`Clock.date`), mai `SystemClock`: i timer di Qt si fermano in sospensione e l'ora resta vecchia fino a un minuto al risveglio.
 - Polkit: test con `pkexec --disable-internal-agent true &` e poi `kill` del PID (mai inserire password).
 - Misure di CPU: valide solo con il cursore fermo (`hyprctl cursorpos` uguale prima e dopo); l'utente usa il PC.
+- Un file QML chiamato come un tipo di QtQuick (`Palette.qml`) viene oscurato dal tipo predefinito: proprietà `undefined`.
+- Anteprime QML con `QT_QPA_PLATFORM=offscreen`: renderer software, MultiEffect/maschere non disegnati. Log di `qml6` su stderr solo con `QT_FORCE_STDERR_LOGGING=1`.
 - Singleton creati al primo accesso: il primo `qs ipc call … get` può restituire valori di default.
 
 ## Componenti di base
@@ -91,6 +93,7 @@ Sviluppo a fasi (0–10, tutte completate): a fine fase fermarsi, resoconto (§6
 `Settings` (config/settings.json), `Characters`, `GlobalStates` (`openPanel`). `components/`: `Pill`, `StateLayer`, `StyledText`,
 `MaterialIcon`, `MaterialShape`, `CharacterAvatar`. IPC in `modules/ShellIpc.qml` → `IpcSystem`, `IpcHardware`, `IpcContent`. Token: `Theme.opacity.*`, `Theme.pressedScale`, `Theme.borderWidth`.
 `services/`: `Workspaces`, `PaletteGenerator`, `Audio`, `Brightness`, `Battery`, `PowerProfile`, `Media`, `NetworkService`, `BluetoothService`, `NightLight`, `User`, `Performance` (letture solo con `users` > 0), `PolkitService` (agente; finestra `modules/session/PolkitDialog`), `Clock` (ora al minuto, riallineata al risveglio), `DateTime` (NTP e fuso), `Pomodoro` (scheda `modules/panels/PomodoroCard`, IPC `pomodoro`), Panoramica `modules/Overview*` (`GlobalStates.overviewOpen`, LazyLoader). `Screenshot` (grim/wf-recorder; selezione `modules/ScreenshotOverlay`, `GlobalStates.screenshotOpen`). `modules/media/`: pill e pannello musica. `modules/notifications/`: server (servizio `NotificationService`), toast, centro, campanella. `modules/lock/` + `services/LockService` (blocco, PAM `config/pam/lockscreen`), `modules/session/` + `services/Session` (menu sessione, `GlobalStates.sessionMenuOpen`). `modules/settings/` (menu della shell, `GlobalStates.settingsOpen/settingsSection`), `modules/background/` (sfondo, livello Bottom). `modules/launcher/`: launcher (servizi `AppSearch`, `Calculator`, `Emoji`, `Clipboard`). `modules/themes/`: angolo dei temi (personaggi + sfondi, servizio `Wallpaper`). `modules/osd/`: OSD (layer Overlay, mask vuota).
+`sddm/`: tema della schermata di accesso SDDM (QML a sé, niente `qs.*`; installato come copia da `scripts/sync-sddm-theme.sh`, rilanciato da `services/SddmSync`; anteprima `sddm/preview/Preview.qml`).
 Schermo col focus: `GlobalStates.focusedScreen`.
 **Pannelli:** `components/ExpandingPill.qml` (pill → pannello animando `progress`); `BarWindow` = finestra a tutto schermo
 con `mask` sui gruppi di pill, `HyprlandFocusGrab`, `keyboardFocus` OnDemand a pannello aperto. Stato: `GlobalStates.openPanel`

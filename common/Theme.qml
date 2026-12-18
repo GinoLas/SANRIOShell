@@ -437,10 +437,11 @@ Singleton {
         readonly property int waveAmplitude: 3
         readonly property int waveLength: 28
         readonly property int strokeWidth: 4
-        // Layout "copertina intera": altezza del pannello e colori sopra l'immagine.
+        // Layout "copertina intera": pannello quadrato (altezza = larghezza), così la copertina
+        // si vede tutta senza tagli; colori sopra l'immagine.
         // Qui il bianco/nero non viene dalla palette: sopra una foto qualsiasi serve
         // il massimo contrasto, a prescindere dal personaggio.
-        readonly property int immersiveHeight: 460
+        readonly property int immersiveHeight: panelWidth
         readonly property color onImage: "#ffffff"
         readonly property color onImageVariant: Qt.rgba(1, 1, 1, 0.78)
         readonly property color imageButton: Qt.rgba(1, 1, 1, 0.2)

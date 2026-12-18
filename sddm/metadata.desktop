@@ -1,0 +1,14 @@
+[SddmGreeterTheme]
+Name=Sanrio Shell
+Description=Schermata di accesso nello stile della shell Quickshell (Sanrio × Material 3 Expressive)
+Author=ginolas
+Type=sddm-theme
+Version=1.0
+Website=
+Screenshot=
+MainScript=Main.qml
+ConfigFile=theme.conf
+TranslationsDirectory=
+Theme-Id=sanrio-shell
+Theme-API=2.0
+QtVersion=6

@@ -13,7 +13,8 @@ copertina piccola · titolo e artista che scorrono se troppo lunghi · tre barre
 **Pannello** (si espande dalla pill verso entrambi i lati), in due layout che si alternano col pulsantino in alto a
 destra (la scelta è salvata in `settings.json`, `"media": { "layout": "classic" | "immersive" }`):
 - **classico**: copertina in alto, testi e controlli sotto;
-- **copertina intera**: la copertina riempie tutto il pannello fino ai bordi arrotondati, con sopra un velo nero
+- **copertina intera**: pannello **quadrato** (`immersiveHeight` = `panelWidth`), così la copertina si vede tutta senza
+  tagli; riempie il pannello fino ai bordi arrotondati, con sopra un velo nero
   sfumato (più scuro in alto e in basso, dove ci sono testi e pulsanti) e tutti i controlli in bianco.
 Al cambio l'altezza del pannello si adatta con la molla e il nuovo layout compare in dissolvenza.
 
@@ -78,3 +79,5 @@ qs ipc call media toggle | playPause | next | previous | get
 ## Con un pannello laterale aperto
 Angolo dei temi, quick settings, calendario e notifiche sono larghi e possono arrivare al centro: mentre uno di loro è
 aperto sullo stesso schermo la pill svanisce (`MediaPill.yielding`) e non riceve clic; torna alla chiusura.
+
+![Copertina intera, quadrata](../screenshot/musica-intera-quadrata.png)

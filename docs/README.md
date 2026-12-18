@@ -14,6 +14,7 @@ launcher, lockscreen… a tema con personaggi Sanrio e lo stile *Material 3 Expr
 | Notifiche: toast e centro con cronologia | `SUPER + N` · campanella | [notifiche](componenti/notifiche.md) |
 | Launcher: app, `=` calcoli, `:` emoji, `;` appunti | `SUPER + Spazio` · `SUPER + SHIFT + V` | [launcher](componenti/launcher.md) |
 | Menu sessione e blocco schermo, inattività | `SUPER + Esc` · `SUPER + L` | [blocco](componenti/blocco.md) |
+| Schermata di accesso all'accensione (SDDM) | — | [accesso](componenti/accesso.md) |
 | Menu della shell (impostazioni), foto profilo, sfondo | `SUPER + ,` | [impostazioni](componenti/impostazioni.md) |
 | Panoramica dei workspace con anteprime, trascina le finestre | `SUPER + Tab` | [panoramica](componenti/panoramica.md) |
 | Screenshot (regione, finestra, schermo) e registrazione | `Stamp` · `SUPER + SHIFT + P` | [screenshot](componenti/screenshot.md) |

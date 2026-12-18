@@ -11,6 +11,7 @@
 import QtQuick
 import Quickshell
 import qs.common
+import qs.services
 import qs.modules
 import qs.modules.bar
 import qs.modules.osd
@@ -21,6 +22,9 @@ import qs.modules.background
 import qs.modules.settings
 
 ShellRoot {
+    // Schermata di accesso SDDM allineata a tema, sfondo e foto (singleton: va "toccato" per crearlo).
+    readonly property bool sddmSync: SddmSync.state !== ""
+
     // Sfondo del desktop, uno per monitor (sotto tutte le finestre).
     Variants {
         model: Quickshell.screens

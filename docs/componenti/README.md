@@ -17,3 +17,4 @@ Un documento per ogni modulo della shell.
 | [launcher.md](launcher.md) — app, calcolatrice, emoji, appunti | 7 |
 | [impostazioni.md](impostazioni.md) — menu della shell, foto profilo, sfondo | 9 |
 | [blocco.md](blocco.md) — menu sessione, blocco schermo, inattività, **emergenza** | 8 |
+| [accesso.md](accesso.md) — schermata di accesso SDDM all'accensione | extra |
