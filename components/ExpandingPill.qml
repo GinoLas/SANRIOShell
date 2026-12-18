@@ -28,6 +28,8 @@ Item {
     property alias spacing: collapsedRow.spacing
     // Il contenuto della pill a riposo (icone, testo…).
     default property alias content: collapsedRow.data
+    // Colore della superficie (pill e pannello): di solito quello del tema, il meteo lo tinge.
+    property color surfaceColor: Theme.surfaceContainer
     // Effetto hover/pressione sull'intera pill (es. l'orologio, cliccabile ovunque).
     property bool hoverable: false
 
@@ -78,7 +80,7 @@ Item {
 
         anchors.fill: parent
         radius: root.lerp(root.collapsedHeight / 2, Theme.panel.radius, Math.min(1, root.sizeProgress))
-        color: Theme.surfaceContainer
+        color: root.surfaceColor
         // Durante l'animazione il pannello è più grande della superficie: va ritagliato.
         clip: true
 

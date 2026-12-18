@@ -8,6 +8,7 @@ Versioni rilevate il 2026-12-13 (Fase 0):
 | Hyprland | 0.57.2 (config in Lua) |
 | Qt | 6.12.0 (`qt6-base`, `qt6-declarative`) |
 | matugen (da installare) | 4.2.0 (repo `extra`) |
+| curl | già installato (meteo: Open-Meteo, senza chiave) |
 
 La documentazione di riferimento è quella di **Quickshell 0.3.x** (https://quickshell.org/docs/) e del wiki Hyprland (https://wiki.hypr.land/).
 

@@ -358,6 +358,23 @@ Singleton {
         readonly property real scrimOpacity: 0.5
     }
 
+    // Meteo: pill e pannello si tingono del colore della condizione, mescolato alla superficie
+    // del tema (Qt.tint) così resta in armonia col personaggio e il testo resta leggibile.
+    readonly property QtObject weather: QtObject {
+        readonly property int panelWidth: 360
+        readonly property int iconLarge: 64
+        readonly property int hourWidth: 52
+        readonly property real tint: root.dark ? 0.28 : 0.38
+        readonly property color clear: "#ffb300"
+        readonly property color partly: "#f6c15b"
+        readonly property color cloudy: "#90a4ae"
+        readonly property color fog: "#b0bec5"
+        readonly property color rain: "#42a5f5"
+        readonly property color snow: "#b3e5fc"
+        readonly property color storm: "#7e57c2"
+        readonly property color night: "#3f51b5"
+    }
+
     // Timer pomodoro nel pannello del calendario.
     readonly property QtObject pomodoro: QtObject {
         readonly property int timeSize: root.font.displaySmall

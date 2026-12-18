@@ -48,6 +48,11 @@ Item {
         SpecialWorkspacePill {
             screen: root.screen
         }
+
+        WeatherPill {
+            screen: root.screen
+            maxPanelHeight: root.maxPanelHeight
+        }
     }
 
     // Centro: la lente del launcher e la pill della musica (si espandono verso entrambi i lati).

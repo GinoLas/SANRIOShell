@@ -26,6 +26,7 @@ Singleton {
     property alias user: adapter.user
     property alias notifications: adapter.notifications
     property alias pomodoro: adapter.pomodoro
+    property alias weather: adapter.weather
 
     // true dopo la prima lettura: evita di applicare valori di default "provvisori".
     readonly property bool loaded: file.loaded
@@ -103,6 +104,14 @@ Singleton {
                 property bool doNotDisturb: false
                 // Durata dei toast normali in secondi (quelli a bassa priorità durano il 60%).
                 property real toastSeconds: 6.5
+            }
+
+            property JsonObject weather: JsonObject {
+                // Località scelta nel pannello meteo (vuota = nessuna: la pill invita a sceglierla).
+                property string name: ""
+                property string region: ""
+                property real latitude: 0
+                property real longitude: 0
             }
 
             property JsonObject pomodoro: JsonObject {

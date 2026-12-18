@@ -133,4 +133,18 @@ Scope {
             return `${Pomodoro.phase} ${Pomodoro.running ? "running" : "stopped"} ${Pomodoro.remainingText} ${Pomodoro.completed}/${Pomodoro.rounds}`;
         }
     }
+
+    IpcHandler {
+        target: "weather"
+
+        function refresh(): void {
+            Weather.refresh();
+        }
+        // "Milano: 6° Pioggia leggera" (o lo stato se non c'è ancora).
+        function get(): string {
+            if (!Weather.hasLocation)
+                return "nessuna località";
+            return Weather.ready ? `${Settings.weather.name}: ${Weather.temperature} ${Weather.label}` : (Weather.error || "in caricamento");
+        }
+    }
 }
