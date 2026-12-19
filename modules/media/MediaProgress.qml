@@ -84,7 +84,7 @@ Column {
         value: Media.length > 0 ? root.position / Media.length : 0
         playing: Media.isPlaying
         interactive: Media.canSeek
-        activeColor: root.onImage ? Theme.media.onImage : Theme.primary
+        activeColor: root.onImage ? Media.albumLight : Theme.primary
         inactiveColor: root.onImage ? Theme.media.imageTrack : Theme.secondaryContainer
         onSeekRequested: v => {
             Media.seek(v * Media.length);

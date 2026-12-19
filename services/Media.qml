@@ -7,6 +7,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Mpris
+import qs.common
 
 Singleton {
     id: root
@@ -83,6 +84,11 @@ Singleton {
         }
         return best;
     }
+    // Versioni del colore della copertina leggibili sopra la copertina scurita (layout a copertina
+    // intera): una chiara per barra e pulsante play, una molto scura per l'icona sul pulsante.
+    // Senza colore (copertina grigia o assente) restano bianco e nero.
+    readonly property color albumLight: albumColor.a > 0 ? Qt.hsla(albumColor.hslHue, Math.min(1, albumColor.hslSaturation * 1.1), Math.max(0.72, Math.min(0.82, albumColor.hslLightness)), 1) : Theme.media.onImage
+    readonly property color albumDark: albumColor.a > 0 ? Qt.hsla(albumColor.hslHue, Math.min(1, albumColor.hslSaturation), 0.16, 1) : Theme.scrim
     property string _coverFile: ""
 
     onArtUrlChanged: {

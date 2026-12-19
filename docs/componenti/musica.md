@@ -112,3 +112,11 @@ copertina grigia resta il colore del tema.
 IPC: `qs ipc call media albumColors`.
 
 ![Pill tinta](../screenshot/musica-pill-tinta.png)
+
+### Colore della copertina nel layout a copertina intera
+Barra di avanzamento e pulsante play prendono il colore della copertina, schiarito per restare leggibile sopra
+l'immagine scurita (`Media.albumLight`: stessa tinta, luminosità 72–82%); l'icona sul pulsante usa la versione molto
+scura (`Media.albumDark`). Copertina grigia o assente: bianco e nero come prima. Al cambio di brano il pulsante sfuma
+nel nuovo colore.
+
+![Colore della copertina](../screenshot/musica-intera-colore.png)

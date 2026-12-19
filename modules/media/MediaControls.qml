@@ -34,15 +34,19 @@ Row {
         implicitHeight: Theme.media.controlSize
         implicitWidth: baseWidth + (root.pressedIndex === index ? root.grow : root.pressedIndex >= 0 ? -root.grow / 2 : 0)
         radius: pressed ? Theme.shape.medium : playRadius
-        readonly property color fg: root.onImage ? (primary ? Theme.scrim : Theme.media.onImage) : (primary ? Theme.onPrimary : Theme.onSecondaryContainer)
+        readonly property color fg: root.onImage ? (primary ? Media.albumDark : Theme.media.onImage) : (primary ? Theme.onPrimary : Theme.onSecondaryContainer)
 
-        color: root.onImage ? (primary ? Theme.media.onImage : Theme.media.imageButton) : (primary ? Theme.primary : Theme.secondaryContainer)
+        color: root.onImage ? (primary ? Media.albumLight : Theme.media.imageButton) : (primary ? Theme.primary : Theme.secondaryContainer)
         opacity: enabledButton ? 1 : Theme.opacity.disabled
 
         Behavior on implicitWidth {
             SpatialAnim {
                 speed: "fast"
             }
+        }
+        // Cambio di brano: il colore della copertina sfuma nel nuovo.
+        Behavior on color {
+            ColorAnim {}
         }
         Behavior on radius {
             SpatialAnim {
