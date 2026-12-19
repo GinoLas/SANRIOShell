@@ -24,6 +24,9 @@ Item {
         y = Math.max(0, Math.min(parent.height - height, center.y * parent.height - height / 2));
     }
 
+    // Deve vedersi o sta ancora sfumando (indipendente dalla visibilità della finestra).
+    readonly property bool present: shown || opacity > 0
+
     width: holder.childrenRect.width
     height: holder.childrenRect.height
     visible: opacity > 0

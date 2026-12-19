@@ -86,6 +86,7 @@ Sviluppo a fasi (0–10, tutte completate): a fine fase fermarsi, resoconto (§6
 - PipeWire: `PwNode.isSink` è vero anche per gli stream in USCITA (un'app che suona): per le catture usare `type === PwNodeType.AudioInStream`. Le `properties` arrivano solo con `PwObjectTracker`. Test del microfono: `pw-record - > /dev/null &` e poi `kill`.
 - Test della raccolta screenshot: filtrare su uno screenshot proprio (es. `@21-02-34`), non guardare quelli dell'utente.
 - Elementi posizionati in `Component.onCompleted` di una PanelWindow: la finestra non ha ancora misura (0×0), riposizionare su `widthChanged`/`heightChanged`.
+- `visible` di una finestra calcolato dal `visible` dei suoi figli = circolo vizioso: in una finestra nascosta i figli sono sempre invisibili e non si riapre più. Usare stati propri (es. `shown || opacity > 0`).
 - Meteo nei test: non lasciare una località di prova in settings.json (la sceglie l'utente).
 - Polkit: test con `pkexec --disable-internal-agent true &` e poi `kill` del PID (mai inserire password).
 - Misure di CPU: valide solo con il cursore fermo (`hyprctl cursorpos` uguale prima e dopo); l'utente usa il PC.

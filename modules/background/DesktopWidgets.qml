@@ -25,18 +25,20 @@ PanelWindow {
     WlrLayershell.namespace: "quickshell:desktop"
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
     color: "transparent"
-    // Nulla da disegnare né da cliccare finché nessun widget è visibile.
-    visible: clock.visible || weather.visible || media.visible
+    // Nulla da disegnare né da cliccare finché nessun widget deve vedersi (o sta ancora sfumando).
+    // Non usare "visible" dei widget: in una finestra nascosta sono sempre invisibili e la
+    // finestra non si riaprirebbe più.
+    visible: clock.present || weather.present || media.present
 
     mask: Region {
         Region {
-            item: clock.visible ? clock : null
+            item: clock.present ? clock : null
         }
         Region {
-            item: weather.visible ? weather : null
+            item: weather.present ? weather : null
         }
         Region {
-            item: media.visible ? media : null
+            item: media.present ? media : null
         }
     }
 

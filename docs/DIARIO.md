@@ -396,3 +396,4 @@ navigazione con Tab dentro i quick settings.
 - **Raccolta screenshot nel launcher** (`@`): copia, apri, trascina, cestino.
 - **Widget del desktop** nei workspace vuoti (orologio, meteo, musica), trascinabili; le pill lasciano la barra (`ExpandingPill.tucked`). Trappola: posizionati a finestra ancora 0×0 finivano tutti in alto a sinistra.
 - Impostazioni → Barra: interruttori dei widget del desktop e ripristino delle posizioni. Per vedere sezioni lunghe: `hl.dsp.window.resize({ x, y, exact = true, window = "address:…" })` sulla finestra delle impostazioni (il layer non scorre da IPC).
+- **Widget del desktop che non ricomparivano:** la finestra si mostrava solo se un widget era `visible`, ma in una finestra nascosta i figli lo sono sempre: dopo la prima scomparsa non tornava più. Ora `present` (shown o ancora in dissolvenza).
