@@ -70,6 +70,8 @@ Singleton {
             }
 
             property JsonObject media: JsonObject {
+                // Testi della canzone visibili nel pannello musica.
+                property bool lyrics: false
                 // "classic" = copertina sopra e controlli sotto; "immersive" = copertina a tutto pannello.
                 property string layout: "classic"
             }

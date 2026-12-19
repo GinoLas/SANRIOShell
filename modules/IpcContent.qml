@@ -35,6 +35,13 @@ Scope {
             if (Media.hasPlayer)
                 GlobalStates.toggle("media", null);
         }
+        // Mostra/nasconde i testi della canzone nel pannello musica.
+        function lyrics(): void {
+            Lyrics.toggle();
+        }
+        function lyricsStatus(): string {
+            return `${Lyrics.status} (${Lyrics.lines.length} righe)`;
+        }
         function playPause(): void {
             Media.togglePlaying();
         }

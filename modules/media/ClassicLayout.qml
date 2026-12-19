@@ -18,11 +18,29 @@ Column {
         visible: Media.players.length > 1
     }
 
-    CoverArt {
+    // Copertina, oppure i testi nello stesso riquadro quadrato.
+    Item {
         width: parent.width
         height: width
-        radius: Theme.media.coverRadius
-        source: Media.artUrl
+
+        CoverArt {
+            anchors.fill: parent
+            visible: !Lyrics.shown
+            radius: Theme.media.coverRadius
+            source: Media.artUrl
+        }
+
+        Rectangle {
+            anchors.fill: parent
+            visible: Lyrics.shown
+            radius: Theme.media.coverRadius
+            color: Theme.surfaceContainerHigh
+
+            LyricsView {
+                anchors.fill: parent
+                anchors.margins: Theme.spacing.lg
+            }
+        }
     }
 
     TrackInfo {

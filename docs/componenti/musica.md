@@ -81,3 +81,22 @@ Angolo dei temi, quick settings, calendario e notifiche sono larghi e possono ar
 aperto sullo stesso schermo la pill svanisce (`MediaPill.yielding`) e non riceve clic; torna alla chiusura.
 
 ![Copertina intera, quadrata](../screenshot/musica-intera-quadrata.png)
+
+## Testi delle canzoni (`services/Lyrics.qml`, `LyricsView.qml`)
+Pulsante con l'icona dei testi nell'intestazione del pannello (accanto a quello del layout); la scelta resta in
+`settings.json` → `media.lyrics`. Nel layout classico i testi prendono il posto della copertina nello stesso riquadro;
+in quello a copertina intera stanno sopra la copertina (scurita di più, `Theme.media.lyricsScrim`) al posto del titolo.
+
+- **Sincronizzati:** la riga che si sta cantando è in grassetto e piena, le altre attenuate; la lista scorre da sola
+  tenendola poco sopra il centro. **Clic su una riga = salta lì** nel brano (se il lettore lo permette).
+- **Non sincronizzati:** testo semplice da scorrere. Stati senza righe: "Ricerca del testo…", "Brano strumentale",
+  "Testo non disponibile", "Testo non raggiungibile".
+- **Fonte:** [LRCLIB](https://lrclib.net), gratuito e senza chiave. Si inviano artista, titolo e durata del brano,
+  **solo quando i testi sono aperti**; un brano già cercato resta in memoria (cache) fino al riavvio della shell.
+  Prima la ricerca esatta, poi quella libera con il titolo ripulito da "(Official Video)" e simili.
+- **Costo:** la posizione si rilegge ogni `Motion.lyricsPollInterval` (200 ms) solo con i testi visibili e il brano in
+  riproduzione; a pannello chiuso nulla.
+- IPC: `qs ipc call media lyrics` (mostra/nasconde), `qs ipc call media lyricsStatus`.
+
+![Testi, copertina intera](../screenshot/musica-testi-intera.png)
+![Testi, classico](../screenshot/musica-testi-classico.png)

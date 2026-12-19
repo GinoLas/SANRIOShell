@@ -12,6 +12,8 @@ Item {
     implicitHeight: Theme.media.immersiveHeight
 
     Column {
+        id: top
+
         anchors.top: parent.top
         width: parent.width
         spacing: Theme.spacing.sm
@@ -28,13 +30,27 @@ Item {
         }
     }
 
+    // Testi sopra la copertina, fra intestazione e controlli (il titolo lascia loro il posto).
+    LyricsView {
+        anchors.top: top.bottom
+        anchors.bottom: bottom.top
+        anchors.topMargin: Theme.spacing.md
+        anchors.bottomMargin: Theme.spacing.md
+        width: parent.width
+        visible: Lyrics.shown
+        onImage: true
+    }
+
     Column {
+        id: bottom
+
         anchors.bottom: parent.bottom
         width: parent.width
         spacing: Theme.panel.sectionGap
 
         TrackInfo {
             width: parent.width
+            visible: !Lyrics.shown
             onImage: true
         }
 

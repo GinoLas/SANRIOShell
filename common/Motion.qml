@@ -51,6 +51,10 @@ Singleton {
     readonly property int performanceInterval: 2000
     // Meteo: ogni quanto riscaricare le previsioni (controllato a ogni minuto dell'orologio).
     readonly property int weatherInterval: 30 * 60 * 1000
+    // Testi delle canzoni: ogni quanto si rilegge la posizione per evidenziare la riga (solo a testi visibili).
+    readonly property int lyricsPollInterval: 200
+    // Attesa dopo un cambio di brano prima di cercare il testo (titolo e durata arrivano a pezzi).
+    readonly property int lyricsFetchDelay: 600
     // Dopo una pausa della musica: attesa prima di rileggere la posizione dal lettore (MediaProgress).
     readonly property int mediaPauseCheckDelay: 600
     // Screenshot: attesa fra la chiusura della selezione e lo scatto (la selezione non deve finire nella foto).

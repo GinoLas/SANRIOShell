@@ -459,6 +459,10 @@ Singleton {
         // Qui il bianco/nero non viene dalla palette: sopra una foto qualsiasi serve
         // il massimo contrasto, a prescindere dal personaggio.
         readonly property int immersiveHeight: panelWidth
+        // Testi delle canzoni: dimensione delle righe e opacità di quelle non correnti.
+        readonly property int lyricsSize: root.font.titleMedium
+        readonly property real lyricsDimmed: 0.5
+        readonly property color lyricsScrim: Qt.rgba(0, 0, 0, 0.45)
         readonly property color onImage: "#ffffff"
         readonly property color onImageVariant: Qt.rgba(1, 1, 1, 0.78)
         readonly property color imageButton: Qt.rgba(1, 1, 1, 0.2)

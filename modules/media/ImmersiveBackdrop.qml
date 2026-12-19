@@ -47,4 +47,17 @@ Item {
             }
         }
     }
+
+    // Con i testi aperti la copertina si scurisce di più: le righe bianche restano leggibili
+    // anche sopra un'immagine chiara.
+    Rectangle {
+        anchors.fill: parent
+        radius: root.radius
+        color: Theme.media.lyricsScrim
+        opacity: Lyrics.shown ? 1 : 0
+
+        Behavior on opacity {
+            EffectAnim {}
+        }
+    }
 }
