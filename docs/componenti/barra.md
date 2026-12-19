@@ -72,3 +72,13 @@ Dati in `Workspaces`: `specialOccupied` (workspace con id negativo e finestre) e
 monitor), aggiornato dall'evento `activespecial` di Hyprland.
 
 ![Workspace speciale](../screenshot/barra-workspace-speciale.png)
+
+## Indicatore privacy del microfono (`PrivacyPill.qml`)
+Prima del vassoio. **Compare solo mentre un'app usa il microfono**, come su Android e iOS: icona arancio e nome
+dell'app (o "2 app" se sono di più). Se il microfono è silenziato l'icona diventa barrata: l'app lo tiene aperto ma
+non sente nulla. Clic = pannello Audio.
+
+Dati in `Audio.micUsers`: nodi PipeWire di tipo `AudioInStream` (stream di cattura), esclusi quelli che catturano
+l'uscita (monitor) e quelli della shell. IPC: `qs ipc call audio micUsers`.
+
+![Privacy microfono](../screenshot/barra-privacy-microfono.png)

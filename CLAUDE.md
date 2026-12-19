@@ -83,6 +83,7 @@ Sviluppo a fasi (0–10, tutte completate): a fine fase fermarsi, resoconto (§6
   usato non è seguito dal ricaricamento automatico: dopo averlo corretto, modificare un file già caricato.
 - Ora: usare il servizio `Clock` (`Clock.date`), mai `SystemClock`: i timer di Qt si fermano in sospensione e l'ora resta vecchia fino a un minuto al risveglio.
 - `ColorQuantizer` legge solo file locali (URL http → "Failed to load image"): scaricare prima in `Quickshell.cacheDir`.
+- PipeWire: `PwNode.isSink` è vero anche per gli stream in USCITA (un'app che suona): per le catture usare `type === PwNodeType.AudioInStream`. Le `properties` arrivano solo con `PwObjectTracker`. Test del microfono: `pw-record - > /dev/null &` e poi `kill`.
 - Meteo nei test: non lasciare una località di prova in settings.json (la sceglie l'utente).
 - Polkit: test con `pkexec --disable-internal-agent true &` e poi `kill` del PID (mai inserire password).
 - Misure di CPU: valide solo con il cursore fermo (`hyprctl cursorpos` uguale prima e dopo); l'utente usa il PC.

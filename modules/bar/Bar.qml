@@ -88,6 +88,10 @@ Item {
 
         RecordingPill {}
 
+        PrivacyPill {
+            screen: root.screen
+        }
+
         TrayPill {
             visible: Settings.bar.showTray && SystemTray.items.values.length > 0
         }

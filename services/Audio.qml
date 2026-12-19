@@ -61,6 +61,14 @@ Singleton {
         Pipewire.preferredDefaultAudioSink = node;
     }
 
+    // App che stanno usando il microfono: stream di cattura audio (Stream/Input/Audio).
+    // Esclusi quelli che catturano l'uscita (monitor, es. visualizzatori o pavucontrol)
+    // e quelli della shell stessa.
+    // Nota: si guarda il tipo esatto; isSink è vero anche per gli stream in uscita (riproduzione).
+    readonly property list<PwNode> micUsers: Pipewire.nodes.values.filter(n => n.type === PwNodeType.AudioInStream && n.properties["stream.capture.sink"] !== "true" && n.properties["stream.monitor"] !== "true" && n.properties["application.process.id"] !== String(Quickshell.processId))
+    // Nomi delle app senza doppioni (un'app può aprire più stream).
+    readonly property var micUserNames: [...new Set(micUsers.map(n => nodeName(n)).filter(s => s !== ""))]
+
     // Nome leggibile di un nodo: per le app il nome dell'applicazione.
     function nodeName(node: PwNode): string {
         return node?.properties["application.name"] ?? node?.description ?? node?.nickname ?? node?.name ?? "";
@@ -92,6 +100,6 @@ Singleton {
 
     // Senza tracker Pipewire non invia volume e muto dei nodi (risparmio di risorse).
     PwObjectTracker {
-        objects: [root.sink, root.source, ...root.sinks, ...root.appStreams]
+        objects: [root.sink, root.source, ...root.sinks, ...root.appStreams, ...root.micUsers]
     }
 }

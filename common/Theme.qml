@@ -358,6 +358,13 @@ Singleton {
         readonly property real scrimOpacity: 0.5
     }
 
+    // Indicatore privacy (microfono in uso): arancio come su iOS/Android, mescolato alla superficie
+    // del tema per lo sfondo, così resta in armonia col personaggio.
+    readonly property QtObject privacy: QtObject {
+        readonly property color mic: "#ff9800"
+        readonly property color container: Qt.tint(root.surfaceContainer, Qt.rgba(1, 0.6, 0, root.dark ? 0.22 : 0.3))
+    }
+
     // Meteo: pill e pannello si tingono del colore della condizione, mescolato alla superficie
     // del tema (Qt.tint) così resta in armonia col personaggio e il testo resta leggibile.
     readonly property QtObject weather: QtObject {
