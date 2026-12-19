@@ -27,6 +27,7 @@ Singleton {
     property alias notifications: adapter.notifications
     property alias pomodoro: adapter.pomodoro
     property alias weather: adapter.weather
+    property alias desktop: adapter.desktop
 
     // true dopo la prima lettura: evita di applicare valori di default "provvisori".
     readonly property bool loaded: file.loaded
@@ -106,6 +107,16 @@ Singleton {
                 property bool doNotDisturb: false
                 // Durata dei toast normali in secondi (quelli a bassa priorità durano il 60%).
                 property real toastSeconds: 6.5
+            }
+
+            property JsonObject desktop: JsonObject {
+                // Widget sullo sfondo nei workspace vuoti (le loro pill lasciano la barra).
+                property bool widgets: true
+                property bool clock: true
+                property bool weather: true
+                property bool media: true
+                // Posizioni scelte trascinando: nome → {x, y} del centro, in frazioni dello schermo.
+                property var positions: ({})
             }
 
             property JsonObject weather: JsonObject {

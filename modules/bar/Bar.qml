@@ -49,7 +49,11 @@ Item {
             screen: root.screen
         }
 
+        // Meteo, musica e orologio lasciano la barra quando il loro widget è sul desktop
+        // (workspace vuoto, vedi modules/background/DesktopWidgets.qml).
         WeatherPill {
+            visible: presence > 0.01
+            tucked: Workspaces.onDesktop("weather", root.screen)
             screen: root.screen
             maxPanelHeight: root.maxPanelHeight
         }
@@ -71,7 +75,8 @@ Item {
         }
 
         MediaPill {
-            visible: Settings.bar.showMedia && Media.hasPlayer
+            visible: Settings.bar.showMedia && Media.hasPlayer && presence > 0.01
+            tucked: Workspaces.onDesktop("media", root.screen)
             screen: root.screen
             maxPanelHeight: root.maxPanelHeight
         }
@@ -103,6 +108,8 @@ Item {
         }
 
         ClockPill {
+            visible: presence > 0.01
+            tucked: Workspaces.onDesktop("clock", root.screen)
             screen: root.screen
             maxPanelHeight: root.maxPanelHeight
         }

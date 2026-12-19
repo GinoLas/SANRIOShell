@@ -7,6 +7,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
+import qs.common
 
 Singleton {
     id: root
@@ -62,6 +63,23 @@ Singleton {
                 root.shownSpecial = map;
             }
         }
+    }
+
+    // Workspace attivo vuoto (e scratchpad chiuso) su questo schermo: si vede il desktop.
+    function emptyOn(screen): bool {
+        return !isOccupied(activeIdFor(screen)) && specialShownOn(screen) === "";
+    }
+
+    // Il widget "clock" | "weather" | "media" sta sullo sfondo di questo schermo: allora la sua
+    // pill lascia la barra. Meteo e musica solo se hanno qualcosa da mostrare.
+    function onDesktop(name: string, screen): bool {
+        if (!Settings.desktop.widgets || !Settings.desktop[name] || !emptyOn(screen))
+            return false;
+        if (name === "weather")
+            return Weather.hasLocation;
+        if (name === "media")
+            return Media.hasPlayer;
+        return true;
     }
 
     // Quanti workspace mostrare come minimo nella barra.

@@ -382,6 +382,18 @@ Singleton {
         readonly property color night: "#3f51b5"
     }
 
+    // Widget sullo sfondo dei workspace vuoti (modules/background/Desktop*).
+    readonly property QtObject desktop: QtObject {
+        readonly property int clockSize: 120
+        readonly property int weatherWidth: 300
+        readonly property int mediaWidth: 380
+        readonly property int coverSize: 96
+        readonly property int iconLarge: 72
+        readonly property real cardOpacity: 0.94
+        // Ombra del testo dell'orologio, che sta direttamente sullo sfondo.
+        readonly property color textShadow: Qt.rgba(0, 0, 0, 0.55)
+    }
+
     // Timer pomodoro nel pannello del calendario.
     readonly property QtObject pomodoro: QtObject {
         readonly property int timeSize: root.font.displaySmall

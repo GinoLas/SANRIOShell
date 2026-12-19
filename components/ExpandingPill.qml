@@ -33,6 +33,17 @@ Item {
     // Effetto hover/pressione sull'intera pill (es. l'orologio, cliccabile ovunque).
     property bool hoverable: false
 
+    // La pill lascia la barra (es. il suo widget è sul desktop): si stringe e sfuma, poi sparisce.
+    // Mai mentre il pannello è aperto.
+    property bool tucked: false
+    property real presence: tucked && !expanded ? 0 : 1
+
+    Behavior on presence {
+        SpatialAnim {
+            speed: "fast"
+        }
+    }
+
     // Clic sulla pill a riposo, fuori dagli elementi che gestiscono il clic da soli.
     signal pillClicked
 
@@ -62,7 +73,7 @@ Item {
         }
     }
 
-    implicitWidth: lerp(collapsedWidth, expandedWidth, sizeProgress) * (1 + undershoot)
+    implicitWidth: lerp(collapsedWidth, expandedWidth, sizeProgress) * (1 + undershoot) * Math.max(0, presence)
     implicitHeight: lerp(collapsedHeight, expandedHeight, sizeProgress) * (1 + undershoot)
 
     // Ombra leggera solo da aperto: separa il pannello dalle finestre sotto (M3: poca ombra).
@@ -79,6 +90,7 @@ Item {
         id: bg
 
         anchors.fill: parent
+        opacity: Math.max(0, Math.min(1, root.presence))
         radius: root.lerp(root.collapsedHeight / 2, Theme.panel.radius, Math.min(1, root.sizeProgress))
         color: root.surfaceColor
         // Durante l'animazione il pannello è più grande della superficie: va ritagliato.

@@ -16,6 +16,7 @@ launcher, lockscreen… a tema con personaggi Sanrio e lo stile *Material 3 Expr
 | Menu sessione e blocco schermo, inattività | `SUPER + Esc` · `SUPER + L` | [blocco](componenti/blocco.md) |
 | Schermata di accesso all'accensione (SDDM) | — | [accesso](componenti/accesso.md) |
 | Menu della shell (impostazioni), foto profilo, sfondo | `SUPER + ,` | [impostazioni](componenti/impostazioni.md) |
+| Widget su workspace vuoti: orologio, meteo, musica (trascinabili; le pill lasciano la barra) | automatico | [desktop](componenti/desktop.md) |
 | Raccolta screenshot nel launcher: copia, apri, trascina, cestino | `SUPER+Spazio`, poi `@` | [launcher](componenti/launcher.md) |
 | Indicatore privacy: compare quando un'app usa il microfono | automatico | [barra](componenti/barra.md) |
 | Testi delle canzoni sincronizzati (clic su una riga = salta lì) | pulsante nel pannello musica | [musica](componenti/musica.md) |

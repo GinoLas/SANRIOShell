@@ -32,6 +32,13 @@ ShellRoot {
         Background {}
     }
 
+    // Widget del desktop (orologio, meteo, musica) nei workspace vuoti, sopra lo sfondo.
+    Variants {
+        model: Quickshell.screens
+
+        DesktopWidgets {}
+    }
+
     // Una barra per ogni monitor: Variants crea un BarWindow per ogni elemento del
     // modello (gli schermi) e lo distrugge se il monitor viene scollegato.
     Variants {
