@@ -12,6 +12,8 @@ Item {
     id: root
 
     readonly property bool immersive: Settings.media.layout === "immersive"
+    // Usato come widget del desktop: barra di avanzamento leggera (vedi MediaProgress).
+    property bool frugal: false
 
     implicitWidth: Theme.media.panelWidth
     implicitHeight: layout.item?.implicitHeight ?? 0
@@ -48,12 +50,16 @@ Item {
     Component {
         id: classicComponent
 
-        ClassicLayout {}
+        ClassicLayout {
+            frugal: root.frugal
+        }
     }
 
     Component {
         id: immersiveComponent
 
-        ImmersiveLayout {}
+        ImmersiveLayout {
+            frugal: root.frugal
+        }
     }
 }

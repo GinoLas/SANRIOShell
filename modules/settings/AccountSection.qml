@@ -132,7 +132,7 @@ Column {
             description: "Cerchio, quadrato arrotondato o una forma Material Expressive"
 
             Repeater {
-                model: ["circle", "square", "cookie9", "cookie12", "flower", "clover"]
+                model: Theme.avatarShapes
 
                 Rectangle {
                     required property string modelData

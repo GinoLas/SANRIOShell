@@ -79,6 +79,8 @@ Singleton {
             return Weather.hasLocation;
         if (name === "media")
             return Media.hasPlayer;
+        if (name === "santino")
+            return Settings.desktop.santinoPath !== "";
         return true;
     }
 

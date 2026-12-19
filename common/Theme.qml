@@ -248,7 +248,11 @@ Singleton {
         readonly property int extraExtraLarge: 48
         // "full" = pillola/cerchio: il raggio viene limitato a metà del lato più corto.
         readonly property int full: 9999
+        // Forma "square" di foto profilo e santino: raggio = questa frazione del lato.
+        readonly property real avatarSquareRatio: 0.28
     }
+    // Forme offerte per foto profilo e santino.
+    readonly property var avatarShapes: ["circle", "square", "cookie9", "cookie12", "flower", "clover"]
 
     // ── Spaziature (dp) ──────────────────────────────────────────────────
     readonly property QtObject spacing: QtObject {
@@ -363,6 +367,8 @@ Singleton {
 
     // Menu della shell (SUPER+,): finestra delle impostazioni.
     readonly property QtObject settings: QtObject {
+        // Anteprima del santino nella sezione Desktop.
+        readonly property int santinoPreview: 56
         readonly property int width: 960
         readonly property int height: 680
         readonly property int navWidth: 232
@@ -411,8 +417,6 @@ Singleton {
     readonly property QtObject desktop: QtObject {
         readonly property int clockSize: 120
         readonly property int weatherWidth: 300
-        readonly property int mediaWidth: 380
-        readonly property int coverSize: 96
         readonly property int iconLarge: 72
         readonly property real cardOpacity: 0.94
         // Ombra del testo dell'orologio, che sta direttamente sullo sfondo.
@@ -427,7 +431,17 @@ Singleton {
         readonly property int clockWidth: 120
         // Righe dell'orologio "stacked" sovrapposte di questa frazione della dimensione.
         readonly property real clockStackOverlap: 0.3
-        readonly property int progressHeight: 4
+        // Dimensioni a scatti, uguali per tutti i widget (così restano proporzionati fra loro):
+        // fattori rispetto alla misura di base. Si cambiano con Ctrl+rotellina o l'angolo.
+        readonly property var sizeSteps: [0.6, 0.8, 1, 1.25, 1.5, 2]
+        // Al rilascio l'angolo in alto a sinistra si aggancia a questa griglia.
+        readonly property int snap: 16
+        // Maniglia di ridimensionamento nell'angolo in basso a destra.
+        readonly property int gripSize: 28
+        // Rotellina: angleDelta di una tacca (i touchpad mandano frazioni, che si sommano).
+        readonly property int wheelNotch: 120
+        // Lato del santino alla misura di base.
+        readonly property int santinoSize: 220
     }
 
     // Timer pomodoro nel pannello del calendario.

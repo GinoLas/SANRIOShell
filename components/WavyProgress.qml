@@ -10,6 +10,8 @@ Item {
 
     property real value: 0
     property bool playing: false
+    // Onda disegnata ma ferma (niente animazione infinita: es. widget del desktop, sempre visibile).
+    property bool still: false
     property bool interactive: true
     property color activeColor: Theme.primary
     property color inactiveColor: Theme.secondaryContainer
@@ -38,7 +40,7 @@ Item {
         to: 2 * Math.PI
         duration: Motion.waveDuration
         loops: Animation.Infinite
-        running: root.playing && root.visible && !Motion.reduced
+        running: root.playing && root.visible && !root.still && !Motion.reduced
     }
 
     // Parte ascoltata: onda sinusoidale da 0 fino a poco prima della maniglia.

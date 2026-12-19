@@ -124,9 +124,12 @@ Singleton {
                 // "flex" (Roboto Flex pesante e largo) o "character" (font del personaggio).
                 property string clockFont: "flex"
                 property bool clockDate: true
-                // Musica: barra di avanzamento e riga del testo che si sta cantando.
-                property bool mediaProgress: true
-                property bool mediaLyrics: false
+                // Santino: un'immagine a scelta, ritagliata in una forma come la foto profilo.
+                property bool santino: true
+                property string santinoPath: ""
+                property string santinoShape: "cookie12"
+                // Dimensioni scelte: nome → fattore (uno di Theme.desktop.sizeSteps).
+                property var sizes: ({})
                 // Posizioni scelte trascinando: nome → {x, y} del centro, in frazioni dello schermo.
                 property var positions: ({})
             }

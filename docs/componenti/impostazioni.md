@@ -10,7 +10,7 @@ A sinistra le sezioni, a destra il contenuto. Tutto è salvato in `config/settin
 | **Aspetto** | Modalità colori Auto/Chiara/Scura · formato ora 24/12 · sfondo (immagine scelta o del personaggio; scelta dell'immagine nell'angolo dei temi) · luce notturna e temperatura |
 | **Personaggio** | La griglia dei personaggi con l'**anteprima della palette** (quattro pallini: primary, secondary, tertiary, container) |
 | **Barra** | Altezza delle pill (36–56 px) · quali elementi mostrare (workspace, lente, musica, tray, stato, campanella) |
-| **Desktop** | Widget dei workspace vuoti (generale, orologio, meteo, musica, posizioni) · orologio (stile Pixel/una riga/classico, dimensione, colore, font, data) · musica (barra, testo) |
+| **Desktop** | Widget dei workspace vuoti (generale, orologio, meteo, musica, posizioni) · orologio (stile Pixel/una riga/classico, dimensione, colore, font, data) · santino (immagine, forma) · ripristino di posizioni e dimensioni |
 | **Notifiche** | Non disturbare · durata dei toast (3–15 s) · cancella la cronologia |
 | **Animazioni** | "Riduci animazioni" + anteprima che rimbalza |
 | **Info** | Versioni (shell, Quickshell, Hyprland, kernel), percorsi di configurazione e documentazione |

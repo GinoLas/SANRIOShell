@@ -1,6 +1,7 @@
 // Widget del desktop, uno strato per monitor sopra lo sfondo e sotto le finestre: orologio,
-// meteo e musica compaiono quando il workspace attivo è vuoto (le loro pill lasciano la barra,
-// vedi Workspaces.onDesktop) e spariscono appena si apre un'app. Si spostano trascinandoli.
+// meteo, musica e santino compaiono quando il workspace attivo è vuoto (le loro pill lasciano la barra,
+// vedi Workspaces.onDesktop) e spariscono appena si apre un'app. Si spostano trascinandoli e si
+// ridimensionano a scatti (DesktopWidget).
 // La maschera di input copre solo i widget: altrove i clic passano.
 import QtQuick
 import Quickshell
@@ -28,7 +29,7 @@ PanelWindow {
     // Nulla da disegnare né da cliccare finché nessun widget deve vedersi (o sta ancora sfumando).
     // Non usare "visible" dei widget: in una finestra nascosta sono sempre invisibili e la
     // finestra non si riaprirebbe più.
-    visible: clock.present || weather.present || media.present
+    visible: clock.present || weather.present || media.present || santino.present
 
     mask: Region {
         Region {
@@ -40,6 +41,9 @@ PanelWindow {
         Region {
             item: media.present ? media : null
         }
+        Region {
+            item: santino.present ? santino : null
+        }
     }
 
     DesktopWidget {
@@ -49,7 +53,9 @@ PanelWindow {
         fallback: Qt.point(0.5, 0.3)
         wanted: Workspaces.onDesktop("clock", root.screen)
 
-        DesktopClock {}
+        DesktopClock {
+            renderScale: clock.factor
+        }
     }
 
     DesktopWidget {
@@ -69,8 +75,18 @@ PanelWindow {
         fallback: Qt.point(0.64, 0.62)
         wanted: Workspaces.onDesktop("media", root.screen)
 
-        DesktopMedia {
-            active: media.shown
+        DesktopMedia {}
+    }
+
+    DesktopWidget {
+        id: santino
+
+        key: "santino"
+        fallback: Qt.point(0.18, 0.3)
+        wanted: Workspaces.onDesktop("santino", root.screen)
+
+        DesktopSantino {
+            renderScale: santino.factor
         }
     }
 }

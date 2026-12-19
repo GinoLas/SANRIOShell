@@ -13,6 +13,9 @@ Column {
     id: root
 
     readonly property var opts: Settings.desktop
+    // Ingrandimento del widget (DesktopWidget.factor): l'ombra è disegnata in una texture che
+    // deve essere grande quanto l'orologio ingrandito, altrimenti le cifre si sfocano.
+    property real renderScale: 1
     readonly property bool classic: opts.clockStyle === "classic"
     readonly property int size: Theme.desktop.clockSizes[opts.clockSize] ?? Theme.desktop.clockSizes.m
     readonly property string hours: Qt.locale().toString(Clock.date, Settings.clock.use24h ? "HH" : "hh")
@@ -23,6 +26,7 @@ Column {
     spacing: classic ? Theme.spacing.xs : Theme.spacing.sm
     // Ombra morbida: le cifre stanno direttamente sullo sfondo.
     layer.enabled: true
+    layer.textureSize: Qt.size(width * renderScale * Screen.devicePixelRatio, height * renderScale * Screen.devicePixelRatio)
     layer.effect: MultiEffect {
         shadowEnabled: true
         shadowColor: Theme.desktop.textShadow

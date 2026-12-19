@@ -1,6 +1,6 @@
 // Sezione Desktop: i widget che compaiono sullo sfondo nei workspace vuoti (le loro pill
 // lasciano la barra). Quali mostrare, stile dell'orologio (Pixel, una riga, classico; dimensione,
-// colori, font, data), cosa aggiungere alla musica (barra, testo) e ripristino delle posizioni.
+// colori, font, data), il santino (immagine e forma) e ripristino di posizioni e dimensioni.
 import QtQuick
 import qs.common
 import qs.components
@@ -9,7 +9,7 @@ Column {
     id: root
 
     readonly property var d: Settings.desktop
-    readonly property bool hasPositions: Object.keys(d.positions ?? {}).length > 0
+    readonly property bool hasPositions: Object.keys(d.positions ?? {}).length > 0 || Object.keys(d.sizes ?? {}).length > 0
     readonly property var widgets: [
         {
             key: "clock",
@@ -27,7 +27,13 @@ Column {
             key: "media",
             icon: "music_note",
             title: "Musica",
-            description: "Solo quando un lettore è attivo"
+            description: "Il pannello della pill, quando un lettore è attivo"
+        },
+        {
+            key: "santino",
+            icon: "photo_frame",
+            title: "Santino",
+            description: "Un'immagine a scelta (sotto)"
         }
     ]
 
@@ -35,7 +41,7 @@ Column {
 
     SectionTitle {
         title: "Desktop"
-        subtitle: "Nei workspace vuoti orologio, meteo e musica scendono sullo sfondo; si spostano trascinandoli"
+        subtitle: "Nei workspace vuoti i widget compaiono sullo sfondo. Trascinali per spostarli; rotellina o angolo in basso a destra per cambiarne la dimensione (a scatti, uguali per tutti)"
     }
 
     SettingsCard {
@@ -82,14 +88,17 @@ Column {
             enabled: root.d.widgets && root.hasPositions
             opacity: enabled ? 1 : Theme.opacity.disabled
             icon: "restart_alt"
-            title: "Posizioni"
-            description: root.hasPositions ? "Spostati a mano" : "Quelle predefinite"
+            title: "Posizioni e dimensioni"
+            description: root.hasPositions ? "Scelte a mano" : "Quelle predefinite"
 
             TextButton {
                 text: "Ripristina"
                 tonal: true
                 enabledButton: parent.enabled
-                onClicked: root.d.positions = {}
+                onClicked: {
+                    root.d.positions = {};
+                    root.d.sizes = {};
+                }
             }
         }
     }
@@ -100,35 +109,9 @@ Column {
         opacity: enabled ? 1 : Theme.opacity.disabled
     }
 
-    SettingsCard {
+    DesktopSantinoSettings {
         width: parent.width
-        title: "Musica"
-        enabled: root.d.widgets && root.d.media
+        enabled: root.d.widgets && root.d.santino
         opacity: enabled ? 1 : Theme.opacity.disabled
-
-        SettingRow {
-            icon: "linear_scale"
-            title: "Barra di avanzamento"
-            clickable: true
-            onClicked: root.d.mediaProgress = !root.d.mediaProgress
-
-            M3Switch {
-                checked: root.d.mediaProgress
-                onToggled: root.d.mediaProgress = !root.d.mediaProgress
-            }
-        }
-
-        SettingRow {
-            icon: "format_quote"
-            title: "Testo della canzone"
-            description: "La riga che si sta cantando, se il testo è sincronizzato (LRCLIB)"
-            clickable: true
-            onClicked: root.d.mediaLyrics = !root.d.mediaLyrics
-
-            M3Switch {
-                checked: root.d.mediaLyrics
-                onToggled: root.d.mediaLyrics = !root.d.mediaLyrics
-            }
-        }
     }
 }

@@ -92,7 +92,7 @@ Item {
         Rectangle {
             anchors.fill: parent
             visible: root.shape === "circle" || root.shape === "square"
-            radius: root.shape === "circle" ? width / 2 : width * 0.28
+            radius: root.shape === "circle" ? width / 2 : width * Theme.shape.avatarSquareRatio
             color: "white"
         }
 

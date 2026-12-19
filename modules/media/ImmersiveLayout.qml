@@ -9,6 +9,9 @@ import qs.services
 Item {
     id: root
 
+    // Versione leggera della barra di avanzamento (widget del desktop).
+    property bool frugal: false
+
     implicitHeight: Theme.media.immersiveHeight
 
     Column {
@@ -56,6 +59,7 @@ Item {
 
         MediaProgress {
             width: parent.width
+            frugal: root.frugal
             onImage: true
         }
 

@@ -7,6 +7,9 @@ import qs.services
 Column {
     id: root
 
+    // Versione leggera della barra di avanzamento (widget del desktop).
+    property bool frugal: false
+
     spacing: Theme.panel.sectionGap
 
     MediaHeader {
@@ -49,6 +52,7 @@ Column {
 
     MediaProgress {
         width: parent.width
+        frugal: root.frugal
     }
 
     MediaControls {

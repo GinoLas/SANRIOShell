@@ -2,6 +2,8 @@
 // Fluidità: MPRIS comunica la posizione al massimo una volta al secondo; qui la
 // facciamo avanzare noi a ogni fotogramma (FrameAnimation) e ci risincronizziamo col
 // lettore ogni secondo, correggendo solo se lo scarto è percepibile.
+// "frugal" (widget del desktop, visibile a lungo): niente lavoro a ogni fotogramma su uno schermo a
+// 144 Hz; la posizione avanza una volta al secondo e l'onda resta ferma.
 import QtQuick
 import Quickshell.Services.Mpris
 import qs.common
@@ -12,6 +14,7 @@ Column {
     id: root
 
     property bool onImage: false
+    property bool frugal: false
     readonly property MprisPlayer player: Media.active
     // Posizione mostrata (secondi), interpolata.
     property real position: 0
@@ -46,7 +49,7 @@ Column {
 
     // Avanzamento a ogni fotogramma (solo se visibile e in riproduzione).
     FrameAnimation {
-        running: Media.isPlaying && root.visible
+        running: Media.isPlaying && root.visible && !root.frugal
         onTriggered: root.position = Math.min(Media.length, root.position + frameTime * (root.player?.rate ?? 1))
     }
 
@@ -72,7 +75,7 @@ Column {
         onTriggered: {
             root.player?.positionChanged();
             const real = root.player?.position ?? 0;
-            if (Math.abs(real - root.position) > 0.25)
+            if (root.frugal || Math.abs(real - root.position) > 0.25)
                 root.position = real;
         }
     }
@@ -83,6 +86,7 @@ Column {
         width: parent.width
         value: Media.length > 0 ? root.position / Media.length : 0
         playing: Media.isPlaying
+        still: root.frugal
         interactive: Media.canSeek
         activeColor: root.onImage ? Media.albumLight : Theme.primary
         inactiveColor: root.onImage ? Theme.media.imageTrack : Theme.secondaryContainer
