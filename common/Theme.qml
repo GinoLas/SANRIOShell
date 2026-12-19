@@ -434,8 +434,14 @@ Singleton {
         // Dimensioni a scatti, uguali per tutti i widget (così restano proporzionati fra loro):
         // fattori rispetto alla misura di base. Si cambiano con Ctrl+rotellina o l'angolo.
         readonly property var sizeSteps: [0.6, 0.8, 1, 1.25, 1.5, 2]
-        // Al rilascio l'angolo in alto a sinistra si aggancia a questa griglia.
+        // Trascinando, l'angolo si aggancia a questa griglia (se non c'è una guida più vicina).
         readonly property int snap: 16
+        // Guide: entro questa distanza un bordo/centro si allinea a quello di un altro widget, del
+        // centro dello schermo o del margine; "gap" = spazio fra due widget messi accanto.
+        readonly property int snapDistance: 14
+        readonly property int gap: 16
+        readonly property int margin: 32
+        readonly property int guideWidth: 1
         // Maniglia di ridimensionamento nell'angolo in basso a destra.
         readonly property int gripSize: 28
         // Rotellina: angleDelta di una tacca (i touchpad mandano frazioni, che si sommano).

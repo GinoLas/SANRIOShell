@@ -8,6 +8,7 @@
 import QtQuick
 import qs.common
 import qs.components
+import "DesktopSnap.js" as DesktopSnap
 
 Item {
     id: root
@@ -31,6 +32,9 @@ Item {
     readonly property real factor: liveFactor > 0 ? liveFactor : savedFactor
     // Deve vedersi o sta ancora sfumando (indipendente dalla visibilità della finestra).
     readonly property bool present: shown || opacity > 0
+    // Guida a cui il widget è agganciato mentre lo si trascina (coordinata sullo schermo; -1 = nessuna).
+    property real guideX: -1
+    property real guideY: -1
 
     function place(): void {
         if (drag.active || resize.active || !parent)
@@ -50,13 +54,10 @@ Item {
         Settings.desktop.sizes = sizes;
     }
 
-    // Aggancia l'angolo alla griglia e salva il centro.
+    // Salva il centro (la posizione è già agganciata alle guide durante il trascinamento).
     function savePosition(): void {
         if (!parent)
             return;
-        const g = Theme.desktop.snap;
-        x = Math.max(0, Math.min(parent.width - width, Math.round(x / g) * g));
-        y = Math.max(0, Math.min(parent.height - height, Math.round(y / g) * g));
         const positions = Object.assign({}, Settings.desktop.positions);
         positions[key] = {
             x: (x + width / 2) / parent.width,
@@ -130,18 +131,34 @@ Item {
     }
 
     // Spostamento: non porta via i gesti a chi li ha già presi (pulsanti, slider, liste).
+    // Posizione calcolata a mano (coordinate dello schermo) per agganciarla alle guide.
     DragHandler {
         id: drag
 
+        property point start
+
+        target: null
         enabled: !gripHover.hovered
         grabPermissions: PointerHandler.CanTakeOverFromHandlersOfDifferentType | PointerHandler.ApprovesTakeOverByAnything
         cursorShape: active ? Qt.ClosedHandCursor : Qt.ArrowCursor
-        xAxis.minimum: 0
-        xAxis.maximum: root.parent ? root.parent.width - root.width : 0
-        yAxis.minimum: 0
-        yAxis.maximum: root.parent ? root.parent.height - root.height : 0
-        onActiveChanged: if (!active)
-            root.savePosition()
+        onActiveChanged: {
+            if (active) {
+                start = Qt.point(root.x, root.y);
+            } else {
+                root.guideX = -1;
+                root.guideY = -1;
+                root.savePosition();
+            }
+        }
+        onCentroidChanged: {
+            if (!active)
+                return;
+            const p = DesktopSnap.place(root, start.x + centroid.scenePosition.x - centroid.scenePressPosition.x, start.y + centroid.scenePosition.y - centroid.scenePressPosition.y, Theme.desktop);
+            root.x = p.x;
+            root.y = p.y;
+            root.guideX = p.guideX;
+            root.guideY = p.guideY;
+        }
     }
 
     // Rotellina: uno scatto ogni "tacca" (120); i piccoli movimenti del touchpad si sommano.
@@ -189,18 +206,21 @@ Item {
             cursorShape: Qt.SizeFDiagCursor
         }
 
+        // Misura dalla distanza del puntatore dall'angolo in alto a sinistra (fermo), in coordinate
+        // dello schermo: la maniglia si sposta mentre il widget cresce, quindi le sue coordinate
+        // non vanno bene (lo spostamento misurato tornava a zero e il widget rimbalzava indietro).
         DragHandler {
             id: resize
 
             property real startFactor: 1
-            property real baseSize: 1
+            property real startSpan: 1
 
             target: null
             grabPermissions: PointerHandler.CanTakeOverFromAnything
             onActiveChanged: {
                 if (active) {
                     startFactor = root.factor;
-                    baseSize = Math.max(1, root.width + root.height);
+                    startSpan = Math.max(1, root.width + root.height);
                     root.liveFactor = root.factor;
                 } else {
                     root.saveSize(root.liveFactor);
@@ -208,11 +228,12 @@ Item {
                     root.savePosition();
                 }
             }
-            onActiveTranslationChanged: {
+            onCentroidChanged: {
                 if (!active)
                     return;
-                const grow = (baseSize + activeTranslation.x + activeTranslation.y) / baseSize;
-                root.liveFactor = root.nearestStep(startFactor * grow);
+                const p = centroid.scenePosition;
+                const span = p.x - root.x + p.y - root.y;
+                root.liveFactor = root.nearestStep(startFactor * span / startSpan);
             }
         }
     }

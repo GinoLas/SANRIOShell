@@ -21,7 +21,9 @@ lettore.
   Va a **scatti uguali per tutti** (`Theme.desktop.sizeSteps`: 0.6, 0.8, 1, 1.25, 1.5, 2), così i widget restano
   proporzionati fra loro. Salvata in `desktop.sizes`. (Ctrl+rotellina non si può: lo strato non ha il focus della
   tastiera e Wayland non gli dice quali modificatori sono premuti.)
-- **Trascina** un widget dove vuoi (al rilascio l'angolo si aggancia a una griglia di 16 px): la posizione (centro, in frazioni dello schermo) resta in `config/settings.json`
+- **Trascina** un widget dove vuoi: mentre lo muovi si **aggancia** (con una linea guida sottile) ai bordi e ai centri
+  degli altri widget, accanto a loro con uno spazio fisso (16 px), al centro dello schermo e ai margini; lontano da
+  tutto, a una griglia di 16 px. Logica in `DesktopSnap.js` (funzioni pure, provabili con node): la posizione (centro, in frazioni dello schermo) resta in `config/settings.json`
   → `desktop.positions`. Il trascinamento parte solo muovendo il mouse: i pulsanti funzionano normalmente.
 - **Clic** sull'orologio = calendario; sul meteo = pannello meteo; su copertina o titolo = pannello musica. La pill
   ricompare nella barra e si espande; alla chiusura torna a nascondersi.

@@ -89,4 +89,23 @@ PanelWindow {
             renderScale: santino.factor
         }
     }
+
+    // Guide d'allineamento mentre si trascina un widget (linee sottili su tutto lo schermo).
+    readonly property var dragged: [clock, weather, media, santino].find(w => w.guideX >= 0 || w.guideY >= 0) ?? null
+
+    Rectangle {
+        x: (root.dragged?.guideX ?? 0) - width / 2
+        width: Theme.desktop.guideWidth
+        height: parent.height
+        visible: (root.dragged?.guideX ?? -1) >= 0
+        color: Theme.primary
+    }
+
+    Rectangle {
+        y: (root.dragged?.guideY ?? 0) - height / 2
+        width: parent.width
+        height: Theme.desktop.guideWidth
+        visible: (root.dragged?.guideY ?? -1) >= 0
+        color: Theme.primary
+    }
 }

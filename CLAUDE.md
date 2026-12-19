@@ -92,6 +92,7 @@ Sviluppo a fasi (0–10, tutte completate): a fine fase fermarsi, resoconto (§6
 - Screenshot "a schermo intero" sul workspace 9: controllare anche che non sia aperto il workspace speciale (`hyprctl monitors -j` → `specialWorkspace.name` vuoto), oltre a `windows == 0`.
 - Strati con `keyboardFocus` None non conoscono i modificatori (Ctrl ecc.): niente scorciatoie Ctrl+rotellina lì.
 - Oggetti con `layer.enabled` dentro un antenato con `scale` > 1: texture sfocate, impostare `layer.textureSize` (vedi `renderScale`).
+- DragHandler su un elemento che si sposta/ridimensiona durante il gesto: usare `centroid.scenePosition - scenePressPosition`, non `activeTranslation` (relativa all'elemento che si muove).
 - Meteo nei test: non lasciare una località di prova in settings.json (la sceglie l'utente).
 - Polkit: test con `pkexec --disable-internal-agent true &` e poi `kill` del PID (mai inserire password).
 - Misure di CPU: valide solo con il cursore fermo (`hyprctl cursorpos` uguale prima e dopo); l'utente usa il PC.
