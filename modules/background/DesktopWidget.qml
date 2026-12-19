@@ -11,6 +11,10 @@ Item {
     required property string key
     // Posizione predefinita del centro, in frazioni dello schermo.
     property point fallback: Qt.point(0.5, 0.5)
+    // Deve stare sul desktop (binding dall'esterno). "shown" lo segue un istante dopo: calcolarlo
+    // direttamente, quando compare una finestra, rilegge le finestre di Hyprland mentre si stanno
+    // aggiornando ("binding loop").
+    property bool wanted: false
     property bool shown: false
     default property alias content: holder.data
 
@@ -35,8 +39,19 @@ Item {
     onCenterChanged: place()
     onWidthChanged: place()
     onHeightChanged: place()
+    onWantedChanged: settle.restart()
     onShownChanged: place()
-    Component.onCompleted: place()
+    Component.onCompleted: {
+        shown = wanted;
+        place();
+    }
+
+    Timer {
+        id: settle
+
+        interval: 0
+        onTriggered: root.shown = root.wanted
+    }
 
     // La finestra ha la sua misura solo dopo essere comparsa: si riposiziona allora.
     Connections {

@@ -47,7 +47,7 @@ PanelWindow {
 
         key: "clock"
         fallback: Qt.point(0.5, 0.3)
-        shown: Workspaces.onDesktop("clock", root.screen)
+        wanted: Workspaces.onDesktop("clock", root.screen)
 
         DesktopClock {}
     }
@@ -57,7 +57,7 @@ PanelWindow {
 
         key: "weather"
         fallback: Qt.point(0.36, 0.62)
-        shown: Workspaces.onDesktop("weather", root.screen)
+        wanted: Workspaces.onDesktop("weather", root.screen)
 
         DesktopWeather {}
     }
@@ -67,7 +67,7 @@ PanelWindow {
 
         key: "media"
         fallback: Qt.point(0.64, 0.62)
-        shown: Workspaces.onDesktop("media", root.screen)
+        wanted: Workspaces.onDesktop("media", root.screen)
 
         DesktopMedia {
             active: media.shown
