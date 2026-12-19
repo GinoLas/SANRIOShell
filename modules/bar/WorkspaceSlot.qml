@@ -63,16 +63,23 @@ Item {
         anchors.centerIn: parent
         spacing: Theme.spacing.xs
 
-        StyledText {
+        // Larghezza fissa solo accanto alle icone (deve combaciare con WorkspacesPill.slotWidth).
+        // Nel contenitore e non sul testo: dare al testo la sua stessa implicitWidth crea un ciclo.
+        Item {
             anchors.verticalCenter: parent.verticalCenter
             visible: root.active
-            // Larghezza fissa solo accanto alle icone (deve combaciare con WorkspacesPill.slotWidth).
-            width: root.apps.length > 0 ? Theme.bar.wsNumberWidth : implicitWidth
-            horizontalAlignment: Text.AlignHCenter
-            text: root.wsId
-            color: Theme.onPrimary
-            font.pixelSize: Theme.font.labelLarge
-            font.weight: Theme.weight.bold
+            width: root.apps.length > 0 ? Theme.bar.wsNumberWidth : number.implicitWidth
+            height: number.implicitHeight
+
+            StyledText {
+                id: number
+
+                anchors.centerIn: parent
+                text: root.wsId
+                color: Theme.onPrimary
+                font.pixelSize: Theme.font.labelLarge
+                font.weight: Theme.weight.bold
+            }
         }
 
         Row {
