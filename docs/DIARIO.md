@@ -389,3 +389,4 @@ navigazione con Tab dentro i quick settings.
 - **Schermata di accesso SDDM** nello stile del blocco schermo (`sddm/`). SDDM non legge la home: lo script `sync-sddm-theme.sh` copia colori/immagini nel tema e la shell lo rilancia a ogni cambio (`SddmSync`). Trappola: un file `Palette.qml` viene oscurato dal tipo `Palette` di QtQuick (colori tutti `undefined`): rinominato `Colors.qml`.
 - **Meteo** (Open-Meteo, senza chiave): pill a destra dei workspace tinta col colore della condizione, località cercata a mano. Nuova proprietà `surfaceColor` di ExpandingPill.
 - **Testi delle canzoni** (LRCLIB): sincronizzati, riga corrente al centro, clic per saltare. Test con un VLC muto non servito: l'utente stava già ascoltando musica.
+- **Pill della musica tinta dalla copertina** (ColorQuantizer, copertine web scaricate in cache). Icona dei testi: virgolette.

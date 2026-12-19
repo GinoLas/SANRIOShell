@@ -463,6 +463,8 @@ Singleton {
         readonly property int lyricsSize: root.font.titleMedium
         readonly property real lyricsDimmed: 0.5
         readonly property color lyricsScrim: Qt.rgba(0, 0, 0, 0.45)
+        // Quanto il colore della copertina tinge pill e pannello musica (come il meteo).
+        readonly property real albumTint: root.dark ? 0.32 : 0.4
         readonly property color onImage: "#ffffff"
         readonly property color onImageVariant: Qt.rgba(1, 1, 1, 0.78)
         readonly property color imageButton: Qt.rgba(1, 1, 1, 0.2)

@@ -5,6 +5,7 @@ pragma Singleton
 // l'ultimo usato › il primo disponibile.
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Services.Mpris
 
 Singleton {
@@ -67,6 +68,59 @@ Singleton {
             root._updateLength();
         }
     }
+    // Colore della copertina, per tingere la pill: il più vivace fra gli 8 principali
+    // (saturazione × luminosità), "transparent" se non c'è. ColorQuantizer legge solo file
+    // locali: le copertine web (Metrolist, browser) si scaricano prima in cache, una per brano.
+    readonly property var albumColors: quantizer.colors
+    readonly property color albumColor: {
+        let best = "transparent", score = 0.05;
+        for (const c of albumColors) {
+            const s = c.hsvSaturation * c.hsvValue;
+            if (s > score) {
+                score = s;
+                best = c;
+            }
+        }
+        return best;
+    }
+    property string _coverFile: ""
+
+    onArtUrlChanged: {
+        if (artUrl === "" || artUrl.startsWith("file://")) {
+            _coverFile = artUrl;
+            return;
+        }
+        if (!artUrl.startsWith("http"))
+            return;
+        let h = 0;
+        for (let i = 0; i < artUrl.length; i++)
+            h = (h * 31 + artUrl.charCodeAt(i)) | 0;
+        coverDownload.target = `${Quickshell.cacheDir}/covers/${(h >>> 0).toString(16)}`;
+        coverDownload.running = false;
+        coverDownload.running = true;
+    }
+
+    // Scarica la copertina (se non c'è già) e tiene in cache solo quella corrente.
+    Process {
+        id: coverDownload
+
+        property string target: ""
+
+        command: ["sh", "-c", 'mkdir -p "${2%/*}" && find "${2%/*}" -type f ! -path "$2" -delete; [ -s "$2" ] || curl -sf --max-time 10 -o "$2" "$1"', "sh", root.artUrl, target]
+        onExited: code => {
+            if (code === 0)
+                root._coverFile = `file://${target}`;
+        }
+    }
+
+    ColorQuantizer {
+        id: quantizer
+
+        source: root._coverFile
+        depth: 3
+        rescaleSize: 64
+    }
+
     readonly property bool canSeek: (active?.canSeek ?? false) && (active?.positionSupported ?? false) && length > 0
 
     function togglePlaying(): void {

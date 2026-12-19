@@ -1,7 +1,7 @@
 // Pill della musica al centro della barra: copertina piccola, titolo · artista che scorre
 // se troppo lungo, barrette animate mentre suona. Nascosta se non c'è nessun lettore.
 // Clic (o SUPER+SHIFT+M) = si espande nel pannello multimediale; rotellina = cambia lettore;
-// clic centrale = play/pausa. Mentre è aperto un altro pannello su questo schermo la pill svanisce:
+// clic centrale = play/pausa. Pill e pannello prendono una tinta dal colore della copertina. Mentre è aperto un altro pannello su questo schermo la pill svanisce:
 // i pannelli larghi (temi, quick settings) arrivano fino al centro.
 import QtQuick
 import Quickshell
@@ -31,6 +31,12 @@ ExpandingPill {
     padding: Theme.spacing.xs
     panel: Component {
         MediaPanel {}
+    }
+    // Tinta col colore più vivace della copertina, mescolato alla superficie del tema.
+    surfaceColor: Media.albumColor.a > 0 ? Qt.tint(Theme.surfaceContainer, Qt.rgba(Media.albumColor.r, Media.albumColor.g, Media.albumColor.b, Theme.media.albumTint)) : Theme.surfaceContainer
+
+    Behavior on surfaceColor {
+        ColorAnim {}
     }
     // Nel layout "copertina intera" la copertina fa da sfondo all'intera superficie.
     backdrop: Settings.media.layout === "immersive" ? immersiveBackdrop : null

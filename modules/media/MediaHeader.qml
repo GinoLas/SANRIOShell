@@ -35,7 +35,7 @@ Item {
         // Colori gestiti qui (non checkable): sopra la copertina "acceso" è bianco pieno.
         color: root.onImage ? (Lyrics.shown ? Theme.media.onImage : Theme.media.imageButton) : (Lyrics.shown ? Theme.primary : "transparent")
         iconColor: root.onImage ? (Lyrics.shown ? Theme.scrim : Theme.media.onImage) : (Lyrics.shown ? Theme.onPrimary : Theme.onSurfaceVariant)
-        icon: "lyrics"
+        icon: "format_quote"
         onClicked: Lyrics.toggle()
     }
 

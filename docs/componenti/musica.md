@@ -83,7 +83,7 @@ aperto sullo stesso schermo la pill svanisce (`MediaPill.yielding`) e non riceve
 ![Copertina intera, quadrata](../screenshot/musica-intera-quadrata.png)
 
 ## Testi delle canzoni (`services/Lyrics.qml`, `LyricsView.qml`)
-Pulsante con l'icona dei testi nell'intestazione del pannello (accanto a quello del layout); la scelta resta in
+Pulsante con le virgolette (`format_quote`) nell'intestazione del pannello (accanto a quello del layout); la scelta resta in
 `settings.json` → `media.lyrics`. Nel layout classico i testi prendono il posto della copertina nello stesso riquadro;
 in quello a copertina intera stanno sopra la copertina (scurita di più, `Theme.media.lyricsScrim`) al posto del titolo.
 
@@ -100,3 +100,15 @@ in quello a copertina intera stanno sopra la copertina (scurita di più, `Theme.
 
 ![Testi, copertina intera](../screenshot/musica-testi-intera.png)
 ![Testi, classico](../screenshot/musica-testi-classico.png)
+
+## Pill tinta dalla copertina
+La pill (e il pannello nel layout classico) prende una tinta dal colore **più vivace** della copertina:
+`ColorQuantizer` di Quickshell ne estrae gli 8 principali e vince quello con saturazione × luminosità più alta
+(`Media.albumColor`), mescolato alla superficie del tema con `Theme.media.albumTint`. Senza copertina o con una
+copertina grigia resta il colore del tema.
+
+`ColorQuantizer` legge solo file locali: le copertine web (Metrolist, browser) vengono scaricate in
+`~/.cache/quickshell/by-shell/<id>/covers/`, che tiene solo quella del brano corrente.
+IPC: `qs ipc call media albumColors`.
+
+![Pill tinta](../screenshot/musica-pill-tinta.png)

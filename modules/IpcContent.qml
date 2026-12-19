@@ -39,6 +39,9 @@ Scope {
         function lyrics(): void {
             Lyrics.toggle();
         }
+        function albumColors(): string {
+            return `scelto ${Media.albumColor} fra ${Media.albumColors.map(c => c.toString()).join(" ")}`;
+        }
         function lyricsStatus(): string {
             return `${Lyrics.status} (${Lyrics.lines.length} righe)`;
         }
