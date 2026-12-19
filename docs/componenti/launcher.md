@@ -13,8 +13,9 @@ dove cade lo sguardo. A riposo la lente è piccola: il launcher si usa soprattut
 | `=` | **Calcolatrice** (`qalc`): `=2+2*3`, `=15% * 80`, `=sqrt(2)`, `=100 EUR to USD` | copia il risultato |
 | `:` | **Emoji**, nomi in inglese: `:cat`, `:heart`, `:star` | copia l'emoji |
 | `;` | **Cronologia appunti** (`cliphist`), filtrabile; anche con `SUPER + SHIFT + V` | rimette la voce negli appunti |
+| `@` | **Screenshot**: miniature degli ultimi 60, i più recenti prima; filtra per data o nome (`@oggi`, `@ieri`, `@13 dic`) | copia l'immagine (`Ctrl+Invio` = apri, `Maiusc+Canc` = cestino) |
 
-A campo vuoto sotto la ricerca ci sono tre "chip" che ricordano i prefissi (cliccabili).
+A campo vuoto sotto la ricerca ci sono quattro "chip" che ricordano i prefissi (cliccabili).
 Dopo una copia basta `Ctrl+V` nell'app: la shell non può "digitare" al posto tuo (servirebbe `wtype`).
 
 ## Tastiera
@@ -64,3 +65,11 @@ qs ipc call launcher toggle       # SUPER+Spazio
 qs ipc call launcher clipboard    # SUPER+SHIFT+V
 qs ipc call launcher open "=2+2"  # con un testo già scritto
 ```
+
+## Screenshot (`@`, `ScreenshotResults.qml`, servizio `ScreenshotGallery`)
+Griglia di miniature 16:9 della cartella `~/Pictures/Screenshots` (solo immagini; i video no). Frecce per muoversi,
+`Invio` copia l'immagine negli appunti, `Ctrl+Invio` (o Ctrl+clic) la apre col visualizzatore, `Maiusc+Canc` la sposta
+nel **cestino** (`gio trash`, si recupera). Una miniatura si può anche **trascinare** in un'app come file.
+La lista si rilegge entrando nella modalità e dopo ogni nuovo screenshot, non di continuo.
+
+![Screenshot nel launcher](../screenshot/launcher-screenshot.png)

@@ -20,6 +20,9 @@ Singleton {
     // Finestre visibili sul monitor scelto, per la modalità "finestra" (coordinate globali).
     property var windows: []
 
+    // Nuovo screenshot salvato su disco (la raccolta del launcher si aggiorna).
+    signal saved
+
     function _stamp(): string {
         return Qt.formatDateTime(new Date(), "yyyy-MM-dd_HH-mm-ss");
     }
@@ -88,9 +91,10 @@ Singleton {
         property string file: ""
 
         onExited: code => {
-            if (code === 0)
+            if (code === 0) {
                 root._notify(file, false);
-            else
+                root.saved();
+            } else
                 console.warn("Screenshot non riuscito, codice", code);
         }
     }

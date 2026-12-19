@@ -1,5 +1,5 @@
 // Launcher: campo di ricerca e risultati sotto. Il primo carattere sceglie la modalità:
-// nessuno = app, "=" calcolatrice, ":" emoji, ";" cronologia appunti. Tutto da tastiera:
+// nessuno = app, "=" calcolatrice, ":" emoji, ";" cronologia appunti, "@" screenshot. Tutto da tastiera:
 // ↑ ↓ (e ← → per le emoji) scelgono, Invio conferma, Esc chiude. Ogni vista di risultati
 // espone `move(dx, dy)`, `activate()` e `remove()` (Maiusc+Canc), chiamate da qui.
 import QtQuick
@@ -10,7 +10,7 @@ Item {
     id: root
 
     readonly property string text: field.text
-    readonly property string mode: text.startsWith("=") ? "calc" : text.startsWith(":") ? "emoji" : text.startsWith(";") ? "clipboard" : "apps"
+    readonly property string mode: text.startsWith("=") ? "calc" : text.startsWith(":") ? "emoji" : text.startsWith(";") ? "clipboard" : text.startsWith("@") ? "shots" : "apps"
     readonly property string query: mode === "apps" ? text : text.slice(1)
 
     implicitWidth: Theme.launcher.width
@@ -51,12 +51,13 @@ Item {
                     apps: "search",
                     calc: "calculate",
                     emoji: "mood",
-                    clipboard: "content_paste"
+                    clipboard: "content_paste",
+                    shots: "photo_library"
                 })[root.mode]
             placeholder: "Cerca un'app…"
             fontSize: Theme.font.titleMedium
             navigation: true
-            horizontalNavigation: root.mode === "emoji"
+            horizontalNavigation: root.mode === "emoji" || root.mode === "shots"
             onNavigate: (key, modifiers) => {
                 const view = results.item;
                 if (!view)
@@ -72,7 +73,8 @@ Item {
                 else if (key === Qt.Key_Left || key === Qt.Key_Right)
                     view.move(key === Qt.Key_Left ? -1 : 1, 0);
             }
-            onAccepted: results.item?.activate()
+            // I modificatori servono agli screenshot (Ctrl+Invio = apri); le altre viste li ignorano.
+            onAccepted: modifiers => results.item?.activate(modifiers)
         }
 
         // Promemoria dei prefissi, solo a campo vuoto.
@@ -97,6 +99,11 @@ Item {
                         prefix: ";",
                         label: "appunti",
                         icon: "content_paste"
+                    },
+                    {
+                        prefix: "@",
+                        label: "screenshot",
+                        icon: "photo_library"
                     }
                 ]
 
@@ -160,7 +167,8 @@ Item {
                     apps: appResults,
                     calc: calcResult,
                     emoji: emojiResults,
-                    clipboard: clipboardResults
+                    clipboard: clipboardResults,
+                    shots: screenshotResults
                 })[root.mode]
         }
     }
@@ -193,6 +201,14 @@ Item {
         id: clipboardResults
 
         ClipboardResults {
+            query: root.query
+        }
+    }
+
+    Component {
+        id: screenshotResults
+
+        ScreenshotResults {
             query: root.query
         }
     }

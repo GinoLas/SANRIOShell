@@ -414,6 +414,10 @@ Singleton {
         readonly property int emojiCell: 56
         readonly property int emojiVisibleRows: 5
         readonly property int emojiSize: 30
+        // Raccolta screenshot (prefisso "@"): miniature 16:9 in colonne, al massimo shotsMax.
+        readonly property int shotsColumns: 3
+        readonly property int shotsVisibleRows: 3
+        readonly property int shotsMax: 60
     }
 
     // Notifiche: toast in alto a destra e centro notifiche.
