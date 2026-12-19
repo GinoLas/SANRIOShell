@@ -140,7 +140,7 @@ Item {
         property point start
 
         target: null
-        enabled: !gripHover.hovered
+        enabled: !resize.containsMouse
         grabPermissions: PointerHandler.CanTakeOverFromHandlersOfDifferentType | PointerHandler.ApprovesTakeOverByAnything
         cursorShape: active ? Qt.ClosedHandCursor : Qt.ArrowCursor
         onActiveChanged: {
@@ -189,7 +189,7 @@ Item {
         height: width
         radius: width / 2
         color: Theme.surfaceContainerHighest
-        opacity: hover.hovered || resize.active ? 1 : 0
+        opacity: hover.hovered || resize.containsMouse || resize.active ? 1 : 0
 
         Behavior on opacity {
             EffectAnim {}
@@ -202,41 +202,39 @@ Item {
             color: Theme.onSurface
         }
 
-        HoverHandler {
-            id: gripHover
-
-            cursorShape: Qt.SizeFDiagCursor
-        }
-
+        // Una MouseArea (non un DragHandler) perché accetta la pressione e la tiene per sé: un clic
+        // sulla maniglia non arriva al widget sotto (l'orologio aprirebbe il calendario, ecc.).
         // Misura dalla distanza del puntatore dall'angolo in alto a sinistra (fermo), in coordinate
-        // dello schermo: la maniglia si sposta mentre il widget cresce, quindi le sue coordinate
-        // non vanno bene (lo spostamento misurato tornava a zero e il widget rimbalzava indietro).
-        DragHandler {
+        // della finestra: la maniglia si sposta mentre il widget cresce.
+        MouseArea {
             id: resize
 
+            readonly property bool active: pressed
             property real startFactor: 1
             property real startSpan: 1
 
-            target: null
-            grabPermissions: PointerHandler.CanTakeOverFromAnything
-            onActiveChanged: {
-                if (active) {
-                    startFactor = root.factor;
-                    startSpan = Math.max(1, root.width + root.height);
-                    root.liveFactor = root.factor;
-                } else {
-                    root.saveSize(root.liveFactor);
-                    root.liveFactor = -1;
-                    root.savePosition();
-                }
+            anchors.fill: parent
+            hoverEnabled: true
+            preventStealing: true
+            cursorShape: Qt.SizeFDiagCursor
+            onPressed: {
+                startFactor = root.factor;
+                startSpan = Math.max(1, root.width + root.height);
+                root.liveFactor = root.factor;
             }
-            onCentroidChanged: {
-                if (!active)
+            onPositionChanged: mouse => {
+                if (!pressed)
                     return;
-                const p = centroid.scenePosition;
+                const p = mapToItem(null, mouse.x, mouse.y);
                 const span = p.x - root.x + p.y - root.y;
                 root.liveFactor = root.nearestStep(startFactor * span / startSpan);
             }
+            onReleased: {
+                root.saveSize(root.liveFactor);
+                root.liveFactor = -1;
+                root.savePosition();
+            }
+            onCanceled: root.liveFactor = -1
         }
     }
 }
