@@ -12,6 +12,9 @@ Scope {
         target: "audio"
 
         // App che usano il microfono (indicatore privacy): "id nome tipo" per ognuna.
+        function appStreams(): string {
+            return Audio.appStreams.map(n => `${n.id} ${Audio.nodeName(n)} ${PwNodeType.toString(n.type)}`).join("; ") || "nessuna";
+        }
         function micUsers(): string {
             return Audio.micUsers.map(n => `${n.id} ${Audio.nodeName(n)} ${PwNodeType.toString(n.type)} ${n.properties["media.class"]}`).join("; ") || "nessuna";
         }

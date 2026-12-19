@@ -26,8 +26,8 @@ Singleton {
 
     // Dispositivi di uscita (casse, cuffie…): nodi "veri" (non stream) che ricevono audio.
     readonly property list<PwNode> sinks: Pipewire.nodes.values.filter(n => !n.isStream && n.isSink && n.audio)
-    // App che stanno producendo audio: stream che emettono audio verso un dispositivo.
-    readonly property list<PwNode> appStreams: Pipewire.nodes.values.filter(n => n.isStream && !n.isSink && n.audio)
+    // App che stanno producendo audio: stream in uscita (tipo esatto: isSink vale anche per loro).
+    readonly property list<PwNode> appStreams: Pipewire.nodes.values.filter(n => n.type === PwNodeType.AudioOutStream)
 
     readonly property string icon: muted || volume <= 0.001 ? "volume_off" : volume < 0.34 ? "volume_mute" : volume < 0.67 ? "volume_down" : "volume_up"
     readonly property string micIcon: micMuted ? "mic_off" : "mic"

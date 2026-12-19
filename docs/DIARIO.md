@@ -391,3 +391,4 @@ navigazione con Tab dentro i quick settings.
 - **Testi delle canzoni** (LRCLIB): sincronizzati, riga corrente al centro, clic per saltare. Test con un VLC muto non servito: l'utente stava già ascoltando musica.
 - **Pill della musica tinta dalla copertina** (ColorQuantizer, copertine web scaricate in cache). Icona dei testi: virgolette.
 - **Indicatore privacy del microfono.** Trappola: `isSink` vero anche per gli stream in uscita (Metrolist risultava "registrare"): si usa il tipo `AudioInStream`.
+- **Volumi delle app vuoti:** `appStreams` filtrava con `!isSink`, che esclude proprio gli stream in uscita: ora `type === AudioOutStream`.
