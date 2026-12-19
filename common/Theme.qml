@@ -145,6 +145,26 @@ Singleton {
     Behavior on _inversePrimary {
         ThemeColorAnim {}
     }
+    property color _primaryFixed: paletteData.adapter.primary_fixed
+    Behavior on _primaryFixed {
+        ThemeColorAnim {}
+    }
+    property color _primaryFixedDim: paletteData.adapter.primary_fixed_dim
+    Behavior on _primaryFixedDim {
+        ThemeColorAnim {}
+    }
+    property color _secondaryFixedDim: paletteData.adapter.secondary_fixed_dim
+    Behavior on _secondaryFixedDim {
+        ThemeColorAnim {}
+    }
+    property color _tertiaryFixed: paletteData.adapter.tertiary_fixed
+    Behavior on _tertiaryFixed {
+        ThemeColorAnim {}
+    }
+    property color _tertiaryFixedDim: paletteData.adapter.tertiary_fixed_dim
+    Behavior on _tertiaryFixedDim {
+        ThemeColorAnim {}
+    }
     property color _outline: paletteData.adapter.outline
     Behavior on _outline {
         ThemeColorAnim {}
@@ -192,6 +212,11 @@ Singleton {
     readonly property color inverseSurface: _inverseSurface
     readonly property color inverseOnSurface: _inverseOnSurface
     readonly property color inversePrimary: _inversePrimary
+    readonly property color primaryFixed: _primaryFixed
+    readonly property color primaryFixedDim: _primaryFixedDim
+    readonly property color secondaryFixedDim: _secondaryFixedDim
+    readonly property color tertiaryFixed: _tertiaryFixed
+    readonly property color tertiaryFixedDim: _tertiaryFixedDim
     readonly property color outline: _outline
     readonly property color outlineVariant: _outlineVariant
     readonly property color shadow: _shadow
@@ -392,6 +417,17 @@ Singleton {
         readonly property real cardOpacity: 0.94
         // Ombra del testo dell'orologio, che sta direttamente sullo sfondo.
         readonly property color textShadow: Qt.rgba(0, 0, 0, 0.55)
+        // Dimensioni dell'orologio (S/M/L) e assi di Roboto Flex (peso, larghezza) per lo stile Pixel.
+        readonly property var clockSizes: ({
+                s: 110,
+                m: 160,
+                l: 220
+            })
+        readonly property int clockWeight: 900
+        readonly property int clockWidth: 120
+        // Righe dell'orologio "stacked" sovrapposte di questa frazione della dimensione.
+        readonly property real clockStackOverlap: 0.3
+        readonly property int progressHeight: 4
     }
 
     // Timer pomodoro nel pannello del calendario.

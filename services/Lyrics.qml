@@ -1,6 +1,7 @@
 pragma Singleton
 // Testi delle canzoni da LRCLIB (gratuito, senza chiave). Il testo si cerca solo quando
-// l'utente apre i testi nel pannello musica (shown), una volta per brano, con cache in memoria.
+// servono (testi aperti nel pannello musica, o il widget del desktop che li mostra), una volta
+// per brano, con cache in memoria.
 // Prima la ricerca esatta (artista, titolo, durata), poi quella libera. Il formato LRC
 // sincronizzato diventa una lista di righe con il tempo in secondi.
 import QtQuick
@@ -13,6 +14,10 @@ Singleton {
 
     // Testi visibili nel pannello musica: scelta dell'utente, ricordata in settings.json.
     readonly property bool shown: Settings.media.lyrics
+
+    // Altri che vogliono il testo (es. il widget musica del desktop): contatore, come Performance.
+    property int users: 0
+    readonly property bool active: shown || users > 0
 
     function toggle(): void {
         Settings.media.lyrics = !Settings.media.lyrics;
@@ -85,7 +90,7 @@ Singleton {
     }
 
     function fetch(): void {
-        if (!shown || wantedKey === "" || wantedKey === _key)
+        if (!active || wantedKey === "" || wantedKey === _key)
             return;
         _key = wantedKey;
         if (_cache[_key] !== undefined) {
@@ -103,7 +108,7 @@ Singleton {
 
     // Brano cambiato o testi appena aperti: si cerca dopo un attimo (i metadati arrivano a pezzi).
     onWantedKeyChanged: debounce.restart()
-    onShownChanged: if (shown)
+    onActiveChanged: if (active)
         debounce.restart()
 
     Timer {

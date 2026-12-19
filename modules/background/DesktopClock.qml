@@ -1,6 +1,8 @@
-// Orologio del desktop: ora grande nel font del personaggio e data per esteso, direttamente
-// sullo sfondo (bianco con ombra, come la schermata di blocco). Clic = calendario (la pill
-// dell'orologio torna nella barra e si espande).
+// Orologio del desktop, tre stili (Impostazioni → Desktop):
+// "stacked" ore sopra i minuti in cifre enormi, come la schermata di blocco del Pixel;
+// "inline" su una riga; "classic" bianco con la data, come la schermata di blocco della shell.
+// Colori dal tema (ruoli "fixed", uguali in chiaro e scuro: leggibili sopra lo sfondo) o bianco.
+// Clic = calendario (la pill dell'orologio torna nella barra e si espande).
 import QtQuick
 import QtQuick.Effects
 import qs.common
@@ -8,7 +10,18 @@ import qs.components
 import qs.services
 
 Column {
-    spacing: Theme.spacing.xs
+    id: root
+
+    readonly property var opts: Settings.desktop
+    readonly property bool classic: opts.clockStyle === "classic"
+    readonly property int size: Theme.desktop.clockSizes[opts.clockSize] ?? Theme.desktop.clockSizes.m
+    readonly property string hours: Qt.locale().toString(Clock.date, Settings.clock.use24h ? "HH" : "hh")
+    readonly property string minutes: Qt.locale().toString(Clock.date, "mm")
+    readonly property color hoursColor: opts.clockColor === "white" || classic ? Theme.media.onImage : Theme.primaryFixed
+    readonly property color minutesColor: opts.clockColor === "white" || classic ? Theme.media.onImage : opts.clockColor === "duo" ? Theme.tertiaryFixedDim : Theme.primaryFixed
+
+    spacing: classic ? Theme.spacing.xs : Theme.spacing.sm
+    // Ombra morbida: le cifre stanno direttamente sullo sfondo.
     layer.enabled: true
     layer.effect: MultiEffect {
         shadowEnabled: true
@@ -17,24 +30,64 @@ Column {
         shadowVerticalOffset: Theme.spacing.xxs
     }
 
-    StyledText {
+    // Stile Pixel: due righe sovrapposte (le cifre hanno molto spazio vuoto sopra e sotto).
+    Column {
         anchors.horizontalCenter: parent.horizontalCenter
-        text: Qt.locale().toString(Clock.date, Settings.clock.use24h ? "HH:mm" : "h:mm")
-        color: Theme.media.onImage
-        font.family: Theme.titleFontFamily
-        font.pixelSize: Theme.desktop.clockSize
-        font.weight: Theme.weight.bold
+        visible: root.opts.clockStyle === "stacked"
+        spacing: -root.size * Theme.desktop.clockStackOverlap
+
+        ClockDigits {
+            classic: root.classic
+            size: root.size
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: root.hours
+            color: root.hoursColor
+        }
+        ClockDigits {
+            classic: root.classic
+            size: root.size
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: root.minutes
+            color: root.minutesColor
+        }
+    }
+
+    // Una riga: "inline" (ore e minuti nei loro colori) e "classic".
+    Row {
+        anchors.horizontalCenter: parent.horizontalCenter
+        visible: root.opts.clockStyle !== "stacked"
+
+        ClockDigits {
+            classic: root.classic
+            size: root.size
+            text: root.hours
+            color: root.hoursColor
+        }
+        ClockDigits {
+            classic: root.classic
+            size: root.size
+            text: ":"
+            color: root.minutesColor
+        }
+        ClockDigits {
+            classic: root.classic
+            size: root.size
+            text: root.minutes
+            color: root.minutesColor
+        }
     }
 
     StyledText {
         anchors.horizontalCenter: parent.horizontalCenter
+        visible: root.opts.clockDate || root.classic
         text: {
             const s = Qt.locale().toString(Clock.date, "dddd d MMMM");
             return s.charAt(0).toUpperCase() + s.slice(1);
         }
-        color: Theme.media.onImage
+        color: root.classic || root.opts.clockColor === "white" ? Theme.media.onImage : Theme.primaryFixedDim
+        font.family: root.classic ? Theme.fontFamily : Theme.titleFontFamily
         font.pixelSize: Theme.font.titleLarge
-        font.weight: Theme.weight.medium
+        font.weight: Theme.weight.semibold
     }
 
     TapHandler {

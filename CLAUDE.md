@@ -87,6 +87,8 @@ Sviluppo a fasi (0–10, tutte completate): a fine fase fermarsi, resoconto (§6
 - Test della raccolta screenshot: filtrare su uno screenshot proprio (es. `@21-02-34`), non guardare quelli dell'utente.
 - Elementi posizionati in `Component.onCompleted` di una PanelWindow: la finestra non ha ancora misura (0×0), riposizionare su `widthChanged`/`heightChanged`.
 - `visible` di una finestra calcolato dal `visible` dei suoi figli = circolo vizioso: in una finestra nascosta i figli sono sempre invisibili e non si riapre più. Usare stati propri (es. `shown || opacity > 0`).
+- `component X: …` dentro un file della config = "X is not a type" in Quickshell: un componente per file.
+- Ripristino di settings.json dopo un test: un backup senza le chiavi nuove non le azzera (l'adapter tiene i valori di prova). Scrivere i predefiniti esplicitamente.
 - Meteo nei test: non lasciare una località di prova in settings.json (la sceglie l'utente).
 - Polkit: test con `pkexec --disable-internal-agent true &` e poi `kill` del PID (mai inserire password).
 - Misure di CPU: valide solo con il cursore fermo (`hyprctl cursorpos` uguale prima e dopo); l'utente usa il PC.

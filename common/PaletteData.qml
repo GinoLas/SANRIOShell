@@ -62,6 +62,12 @@ FileView {
         property string inverse_surface: "#372e31"
         property string inverse_on_surface: "#fdedf0"
         property string inverse_primary: "#ffb0ce"
+        // Ruoli "fixed": uguali in chiaro e scuro (es. orologio del desktop sopra lo sfondo).
+        property string primary_fixed: "#ffd9e5"
+        property string primary_fixed_dim: "#ffb0ce"
+        property string secondary_fixed_dim: "#e1bdc9"
+        property string tertiary_fixed: "#ffdcc5"
+        property string tertiary_fixed_dim: "#f1bc96"
         property string outline: "#837378"
         property string outline_variant: "#d5c2c7"
         property string shadow: "#000000"

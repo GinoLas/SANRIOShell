@@ -115,6 +115,18 @@ Singleton {
                 property bool clock: true
                 property bool weather: true
                 property bool media: true
+                // Orologio: "stacked" (ore sopra i minuti, come il Pixel), "inline" (una riga),
+                // "classic" (bianco con la data, come il blocco).
+                property string clockStyle: "stacked"
+                property string clockSize: "m"
+                // "accent" (colore del tema), "duo" (ore e minuti in due toni), "white".
+                property string clockColor: "accent"
+                // "flex" (Roboto Flex pesante e largo) o "character" (font del personaggio).
+                property string clockFont: "flex"
+                property bool clockDate: true
+                // Musica: barra di avanzamento e riga del testo che si sta cantando.
+                property bool mediaProgress: true
+                property bool mediaLyrics: false
                 // Posizioni scelte trascinando: nome → {x, y} del centro, in frazioni dello schermo.
                 property var positions: ({})
             }

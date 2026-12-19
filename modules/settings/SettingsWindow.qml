@@ -32,6 +32,11 @@ FloatingWindow {
             icon: "toolbar"
         },
         {
+            id: "desktop",
+            label: "Desktop",
+            icon: "widgets"
+        },
+        {
             id: "notifications",
             label: "Notifiche",
             icon: "notifications"

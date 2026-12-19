@@ -69,6 +69,8 @@ PanelWindow {
         fallback: Qt.point(0.64, 0.62)
         shown: Workspaces.onDesktop("media", root.screen)
 
-        DesktopMedia {}
+        DesktopMedia {
+            active: media.shown
+        }
     }
 }
