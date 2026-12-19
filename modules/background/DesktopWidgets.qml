@@ -31,7 +31,15 @@ PanelWindow {
     // finestra non si riaprirebbe più.
     visible: clock.present || weather.present || media.present || santino.present
 
+    // Mentre si trascina o ridimensiona, tutto lo schermo: il puntatore esce dal widget (per
+    // ingrandirlo bisogna andare oltre il suo bordo) e fuori dalla maschera Hyprland non manda più
+    // i movimenti, quindi il widget non cresceva mai.
+    readonly property bool interacting: clock.interacting || weather.interacting || media.interacting || santino.interacting
+
     mask: Region {
+        Region {
+            item: root.interacting ? fullArea : null
+        }
         Region {
             item: clock.present ? clock : null
         }
@@ -88,6 +96,12 @@ PanelWindow {
         DesktopSantino {
             renderScale: santino.factor
         }
+    }
+
+    Item {
+        id: fullArea
+
+        anchors.fill: parent
     }
 
     // Guide d'allineamento mentre si trascina un widget (linee sottili su tutto lo schermo).

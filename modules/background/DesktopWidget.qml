@@ -33,6 +33,8 @@ Item {
     // Deve vedersi o sta ancora sfumando (indipendente dalla visibilità della finestra).
     readonly property bool present: shown || opacity > 0
     // Guida a cui il widget è agganciato mentre lo si trascina (coordinata sullo schermo; -1 = nessuna).
+    // Trascinamento o ridimensionamento in corso: la finestra deve ricevere il mouse ovunque.
+    readonly property bool interacting: drag.active || resize.active
     property real guideX: -1
     property real guideY: -1
 
