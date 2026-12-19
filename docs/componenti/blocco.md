@@ -90,3 +90,10 @@ passa la richiesta alla shell, registrata come agente con `PolkitAgent` (`Quicks
 una scheda al centro, sopra tutto, con il velo scuro: cosa viene chiesto (testo di polkit, già tradotto), utente,
 campo password. Invio conferma, Esc o clic sul velo annullano; una password errata fa scuotere il campo
 (`components/Shake.qml`). La tastiera è in esclusiva finché la richiesta è aperta.
+
+## Meteo
+Sotto la data, se nel pannello meteo è scelta una località: icona, temperatura e condizione in una pillola traslucida
+(bianco come l'orologio: sta sopra lo sfondo, non sulla palette). Dati da `Weather`, già aggiornati anche a blocco
+attivo (dopo una sospensione si aggiornano al primo minuto).
+
+![Meteo nel blocco](../screenshot/blocco-meteo.png)
