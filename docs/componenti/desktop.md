@@ -16,9 +16,12 @@ lettore.
 - **Clic** sull'orologio = calendario; sul meteo = pannello meteo; su copertina o titolo = pannello musica. La pill
   ricompare nella barra e si espande; alla chiusura torna a nascondersi.
 
-## Impostazioni (`config/settings.json` → `desktop`)
-`widgets` (tutti), `clock`, `weather`, `media` (singoli): `true`/`false`. Per tornare alle posizioni predefinite:
-svuotare `positions` (`{}`).
+## Impostazioni
+**Impostazioni → Barra → Widget del desktop**: interruttore generale, uno per widget (attenuati se quello generale è
+spento) e "Ripristina" per tornare alle posizioni predefinite. Nel file: `config/settings.json` → `desktop`
+(`widgets`, `clock`, `weather`, `media`, `positions`).
+
+![Impostazioni dei widget](../screenshot/impostazioni-widget-desktop.png)
 
 ## Come funziona
 Uno strato per monitor (`DesktopWidgets.qml`, livello Bottom, sopra lo sfondo e sotto le finestre) con la maschera di

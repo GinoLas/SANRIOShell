@@ -395,3 +395,4 @@ navigazione con Tab dentro i quick settings.
 - **Colore della copertina nel layout intero** (barra e play). Test con VLC muto e copertina generata; attenzione: in ffmpeg `-t` va dopo tutti gli `-i` (anullsrc è infinito) e la copertina va copiata (`-c:v copy`), altrimenti diventa un video da centinaia di MB.
 - **Raccolta screenshot nel launcher** (`@`): copia, apri, trascina, cestino.
 - **Widget del desktop** nei workspace vuoti (orologio, meteo, musica), trascinabili; le pill lasciano la barra (`ExpandingPill.tucked`). Trappola: posizionati a finestra ancora 0×0 finivano tutti in alto a sinistra.
+- Impostazioni → Barra: interruttori dei widget del desktop e ripristino delle posizioni. Per vedere sezioni lunghe: `hl.dsp.window.resize({ x, y, exact = true, window = "address:…" })` sulla finestra delle impostazioni (il layer non scorre da IPC).

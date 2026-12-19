@@ -9,7 +9,7 @@ A sinistra le sezioni, a destra il contenuto. Tutto è salvato in `config/settin
 | **Account** | Foto profilo: "Cambia foto" → scegli un'immagine (sfoglia `~/Pictures` e sottocartelle) → **ritaglio**: trascina per scegliere la parte, rotellina o cursore per ingrandire → "Salva". La foto precedente va in `~/.face.bak`. "Rimuovi" torna all'iniziale. **Forma**: cerchio, quadrato arrotondato, biscotto 9/12, fiore, quadrifoglio (vale ovunque compaia la foto) |
 | **Aspetto** | Modalità colori Auto/Chiara/Scura · formato ora 24/12 · sfondo (immagine scelta o del personaggio; scelta dell'immagine nell'angolo dei temi) · luce notturna e temperatura |
 | **Personaggio** | La griglia dei personaggi con l'**anteprima della palette** (quattro pallini: primary, secondary, tertiary, container) |
-| **Barra** | Altezza delle pill (36–56 px) · quali elementi mostrare (workspace, lente, musica, tray, stato, campanella) |
+| **Barra** | Altezza delle pill (36–56 px) · quali elementi mostrare (workspace, lente, musica, tray, stato, campanella) · widget del desktop (generale, orologio, meteo, musica, ripristina posizioni) |
 | **Notifiche** | Non disturbare · durata dei toast (3–15 s) · cancella la cronologia |
 | **Animazioni** | "Riduci animazioni" + anteprima che rimbalza |
 | **Info** | Versioni (shell, Quickshell, Hyprland, kernel), percorsi di configurazione e documentazione |
